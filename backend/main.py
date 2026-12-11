@@ -12,7 +12,10 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from backend.change import change_router
 from backend.config import (
+    CHANGE_MEDIA_DIR,
+    CHANGE_THRESHOLD_PATH,
     FRONTEND_DIST_DIR,
     INDEX_DIR,
     MODELS_DIR,
@@ -35,6 +38,8 @@ def create_app(
     models_dir: Path | None = None,
     index_dir: Path | None = None,
     thumbnails_dir: Path | None = None,
+    change_media_dir: Path | None = None,
+    change_threshold_path: Path | None = None,
     network_checker: Callable[[], dict[str, Any]] = check_network_status,
 ) -> FastAPI:
     """Create and configure the TerraLens FastAPI application."""
@@ -43,11 +48,14 @@ def create_app(
     resolved_models_dir = models_dir or MODELS_DIR
     resolved_index_dir = index_dir or INDEX_DIR
     resolved_thumbnails_dir = thumbnails_dir or THUMBNAILS_DIR
+    resolved_change_media_dir = change_media_dir or CHANGE_MEDIA_DIR
+    resolved_change_threshold_path = change_threshold_path or CHANGE_THRESHOLD_PATH
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         init_db(resolved_db_path)
         resolved_thumbnails_dir.mkdir(parents=True, exist_ok=True)
+        resolved_change_media_dir.mkdir(parents=True, exist_ok=True)
         embedder = select_embedder(resolved_models_dir)
         embedder_info = embedder.info()
         logger.info(
@@ -59,6 +67,8 @@ def create_app(
         app.state.db_path = resolved_db_path
         app.state.index_dir = resolved_index_dir
         app.state.thumbnails_dir = resolved_thumbnails_dir
+        app.state.change_media_dir = resolved_change_media_dir
+        app.state.change_threshold_path = resolved_change_threshold_path
         app.state.embedder = embedder
         app.state.embedder_info = embedder_info
         app.state.loaded_models = (
@@ -104,12 +114,19 @@ def create_app(
         )
 
     app.include_router(retrieval_router)
+    app.include_router(change_router)
 
     resolved_thumbnails_dir.mkdir(parents=True, exist_ok=True)
     app.mount(
         "/thumbnails",
         StaticFiles(directory=str(resolved_thumbnails_dir)),
         name="tile-thumbnails",
+    )
+    resolved_change_media_dir.mkdir(parents=True, exist_ok=True)
+    app.mount(
+        "/change-media",
+        StaticFiles(directory=str(resolved_change_media_dir)),
+        name="change-media",
     )
 
     if resolved_dist_dir.is_dir():
@@ -134,7 +151,7 @@ def create_app(
 
         @app.get("/{full_path:path}", include_in_schema=False)
         def serve_spa(full_path: str) -> FileResponse:
-            if full_path.startswith(("api/", "search/", "thumbnails/")):
+            if full_path.startswith(("api/", "search/", "thumbnails/", "change/", "change-media/")):
                 raise HTTPException(status_code=404, detail="Route not found")
             if full_path:
                 candidate = (dist_root / full_path).resolve()

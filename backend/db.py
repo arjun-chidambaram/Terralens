@@ -61,14 +61,28 @@ CREATE TABLE IF NOT EXISTS tiles (
 
 CREATE TABLE IF NOT EXISTS change_candidates (
     id TEXT PRIMARY KEY,
-    before_tile_id TEXT NOT NULL REFERENCES tiles(id) ON DELETE CASCADE,
-    after_tile_id TEXT NOT NULL REFERENCES tiles(id) ON DELETE CASCADE,
+    before_tile_id TEXT REFERENCES tiles(id) ON DELETE SET NULL,
+    after_tile_id TEXT REFERENCES tiles(id) ON DELETE SET NULL,
+    scene_before_id TEXT,
+    scene_after_id TEXT,
+    cell_id TEXT,
     change_score REAL NOT NULL,
     confidence REAL NOT NULL,
     change_type TEXT,
     status TEXT NOT NULL DEFAULT 'pending'
-        CHECK (status IN ('pending', 'approved', 'rejected', 'needs_review')),
+        CHECK (status IN ('pending', 'approved', 'rejected', 'needs_review', 'suppressed')),
+    suppression_reason TEXT,
+    before_date TEXT,
+    after_date TEXT,
+    residual_shift_px REAL,
+    bbox_json TEXT,
+    pixel_bbox_json TEXT,
     geometry_json TEXT,
+    before_image_path TEXT,
+    after_image_path TEXT,
+    mask_overlay_path TEXT,
+    explanation_json TEXT NOT NULL DEFAULT '{}',
+    config_json TEXT NOT NULL DEFAULT '{}',
     notes TEXT,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
@@ -124,6 +138,22 @@ MIGRATIONS: dict[str, list[tuple[str, str]]] = {
         ("embedding_tier", "TEXT"),
         ("faiss_id", "INTEGER"),
     ],
+    "change_candidates": [
+        ("scene_before_id", "TEXT"),
+        ("scene_after_id", "TEXT"),
+        ("cell_id", "TEXT"),
+        ("suppression_reason", "TEXT"),
+        ("before_date", "TEXT"),
+        ("after_date", "TEXT"),
+        ("residual_shift_px", "REAL"),
+        ("bbox_json", "TEXT"),
+        ("pixel_bbox_json", "TEXT"),
+        ("before_image_path", "TEXT"),
+        ("after_image_path", "TEXT"),
+        ("mask_overlay_path", "TEXT"),
+        ("explanation_json", "TEXT NOT NULL DEFAULT '{}'"),
+        ("config_json", "TEXT NOT NULL DEFAULT '{}'"),
+    ],
 }
 
 
@@ -149,11 +179,22 @@ def _apply_column_migrations(conn: sqlite3.Connection) -> None:
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_def};")
 
 
+def _upgrade_change_candidates_table(conn: sqlite3.Connection) -> None:
+    """Upgrade pre-Part-4 change_candidates table if 'suppressed' status is absent."""
+    row = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='change_candidates'"
+    ).fetchone()
+    if row and row["sql"] and "'suppressed'" not in str(row["sql"]):
+        conn.execute("DROP TABLE change_candidates;")
+        conn.executescript(SCHEMA_SQL)
+
+
 def init_db(db_path: Path) -> None:
     """Initialize SQLite schema, migrations, and append-only triggers idempotently."""
     conn = get_connection(db_path)
     try:
         conn.executescript(SCHEMA_SQL)
+        _upgrade_change_candidates_table(conn)
         _apply_column_migrations(conn)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_scenes_sha256 ON scenes(sha256);")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_tiles_cell_id ON tiles(cell_id);")
