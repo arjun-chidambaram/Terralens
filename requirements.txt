@@ -1,0 +1,12 @@
+# Pinned Python dependencies for TerraLens (CPU-only, offline runtime)
+fastapi==0.167.0
+uvicorn==0.56.0
+pydantic==2.14.4
+psutil==7.2.2
+numpy==2.5.5
+scikit-image==0.26.0
+scikit-learn==1.10.0
+rasterio==1.5.2
+faiss-cpu==1.16.1
+httpx==0.29.0
+pytest==9.2.0

@@ -1,0 +1,102 @@
+"""FastAPI entrypoint for TerraLens."""
+
+from __future__ import annotations
+
+from collections.abc import AsyncGenerator, Callable
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from backend.config import FRONTEND_DIST_DIR, get_db_path
+from backend.db import check_db_ready, init_db
+from backend.system import build_system_info, check_network_status
+
+
+def create_app(
+    *,
+    db_path: Path | None = None,
+    frontend_dist_dir: Path | None = None,
+    network_checker: Callable[[], dict[str, Any]] = check_network_status,
+) -> FastAPI:
+    """Create and configure the TerraLens FastAPI application."""
+    resolved_db_path = db_path or get_db_path()
+    resolved_dist_dir = frontend_dist_dir or FRONTEND_DIST_DIR
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+        init_db(resolved_db_path)
+        app.state.db_path = resolved_db_path
+        app.state.loaded_models = []
+        app.state.network_check = network_checker()
+        yield
+
+    app = FastAPI(
+        title="TerraLens API",
+        version="0.1.0",
+        description="Offline semantic retrieval and multi-temporal change analysis API.",
+        lifespan=lifespan,
+    )
+
+    @app.get("/health")
+    def health(request: Request) -> dict[str, Any]:
+        net_status = getattr(request.app.state, "network_check", {}).get(
+            "status", "OFFLINE"
+        )
+        return {
+            "status": "ok",
+            "service": "terralens-api",
+            "db_ready": check_db_ready(request.app.state.db_path),
+            "network_status": net_status,
+        }
+
+    @app.get("/system/info")
+    def system_info(request: Request) -> dict[str, Any]:
+        return build_system_info(
+            db_path=request.app.state.db_path,
+            network_check=request.app.state.network_check,
+            loaded_models=request.app.state.loaded_models,
+        )
+
+    if resolved_dist_dir.is_dir():
+        assets_dir = resolved_dist_dir / "assets"
+        if assets_dir.is_dir():
+            app.mount(
+                "/assets",
+                StaticFiles(directory=str(assets_dir)),
+                name="frontend-assets",
+            )
+
+        fonts_dir = resolved_dist_dir / "fonts"
+        if fonts_dir.is_dir():
+            app.mount(
+                "/fonts",
+                StaticFiles(directory=str(fonts_dir)),
+                name="frontend-fonts",
+            )
+
+        dist_root = resolved_dist_dir.resolve()
+        index_file = dist_root / "index.html"
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        def serve_spa(full_path: str) -> FileResponse:
+            if full_path.startswith("api/"):
+                raise HTTPException(status_code=404, detail="API route not found")
+            if full_path:
+                candidate = (dist_root / full_path).resolve()
+                if (
+                    candidate.is_relative_to(dist_root)
+                    and candidate.is_file()
+                ):
+                    return FileResponse(candidate)
+            if index_file.is_file():
+                return FileResponse(index_file)
+            raise HTTPException(status_code=404, detail="Frontend build not found")
+
+    return app
+
+
+app = create_app()
