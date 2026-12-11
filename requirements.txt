@@ -1,4 +1,5 @@
-# Pinned Python dependencies for TerraLens (CPU-only, offline runtime)
+# Pinned Python 3.12 dependencies for TerraLens (CPU-only, offline runtime)
+# Verified Windows cp312-win_amd64 wheels available for core + upcoming Part 1 ML stack.
 fastapi==0.167.0
 uvicorn==0.56.0
 pydantic==2.14.4
