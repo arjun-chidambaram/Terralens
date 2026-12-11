@@ -15,7 +15,7 @@ from backend.config import (
     NETWORK_CHECK_PORT,
     NETWORK_CHECK_TIMEOUT_S,
 )
-from backend.db import check_db_ready
+from backend.db import check_db_ready, get_archive_counts
 
 try:
     import psutil
@@ -89,8 +89,11 @@ def build_system_info(
     db_path: Path,
     network_check: dict[str, Any],
     loaded_models: list[dict[str, Any]] | None = None,
+    embedder_info: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Assemble the /system/info payload."""
+    counts = get_archive_counts(db_path)
+    emb = embedder_info or {}
     return {
         "service": "TerraLens",
         "python_version": platform.python_version(),
@@ -98,6 +101,10 @@ def build_system_info(
         "cpu": get_cpu_info(),
         "ram": get_ram_info(),
         "loaded_models": loaded_models if loaded_models is not None else [],
+        "active_embedder_tier": emb.get("tier", "unknown"),
+        "embedder": emb,
+        "scene_count": counts["scene_count"],
+        "tile_count": counts["tile_count"],
         "network_status": network_check.get("status", "OFFLINE"),
         "network_check": network_check,
         "db_ready": check_db_ready(db_path),

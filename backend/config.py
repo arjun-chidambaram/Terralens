@@ -8,6 +8,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
+SCENES_DIR = DATA_DIR / "scenes"
+THUMBNAILS_DIR = DATA_DIR / "thumbnails"
+INDEX_DIR = DATA_DIR / "index"
 MODELS_DIR = BASE_DIR / "models"
 REPORTS_DIR = BASE_DIR / "reports"
 FRONTEND_DIST_DIR = BASE_DIR / "frontend" / "dist"

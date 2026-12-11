@@ -123,11 +123,11 @@ export function DashboardPage({
               tone="amber"
             />
             <StatCard
-              label="Loaded Models"
-              value={systemInfo ? systemInfo.loaded_models.length : '—'}
+              label="Indexed Tiles"
+              value={systemInfo ? systemInfo.tile_count : '—'}
               subtext={
-                systemInfo?.db_ready
-                  ? 'SQLite schema & triggers ready'
+                systemInfo
+                  ? `${systemInfo.scene_count} scenes • ${systemInfo.active_embedder_tier}`
                   : 'SQLite not initialized'
               }
               icon={<Database className="h-5 w-5" />}

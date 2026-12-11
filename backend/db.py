@@ -1,4 +1,4 @@
-"""SQLite database initialization and connection helpers for TerraLens."""
+"""SQLite database initialization, migrations, and connection helpers for TerraLens."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS scenes (
     height_px INTEGER,
     bands INTEGER,
     file_path TEXT NOT NULL,
+    sha256 TEXT,
     is_synthetic INTEGER NOT NULL DEFAULT 0 CHECK (is_synthetic IN (0, 1)),
     source_label TEXT NOT NULL DEFAULT 'Local archive',
     metadata_json TEXT,
@@ -31,14 +32,29 @@ CREATE TABLE IF NOT EXISTS tiles (
     scene_id TEXT NOT NULL REFERENCES scenes(id) ON DELETE CASCADE,
     row_idx INTEGER NOT NULL,
     col_idx INTEGER NOT NULL,
+    px_x_min INTEGER NOT NULL DEFAULT 0,
+    px_y_min INTEGER NOT NULL DEFAULT 0,
+    px_x_max INTEGER NOT NULL DEFAULT 0,
+    px_y_max INTEGER NOT NULL DEFAULT 0,
+    cell_id TEXT NOT NULL DEFAULT '',
+    cells_json TEXT NOT NULL DEFAULT '[]',
+    crs TEXT NOT NULL DEFAULT '',
     x_min REAL NOT NULL,
     y_min REAL NOT NULL,
     x_max REAL NOT NULL,
     y_max REAL NOT NULL,
+    footprint_json TEXT NOT NULL DEFAULT '{}',
+    captured_at TEXT NOT NULL DEFAULT '',
+    sensor TEXT,
+    valid_pixel_fraction REAL NOT NULL DEFAULT 1.0,
+    cloud_fraction REAL NOT NULL DEFAULT 0.0,
+    source_sha256 TEXT NOT NULL DEFAULT '',
+    thumbnail_path TEXT,
     file_path TEXT,
     embedding_model TEXT,
+    embedding_tier TEXT,
     embedding_dim INTEGER,
-    cloud_fraction REAL,
+    faiss_id INTEGER UNIQUE,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     UNIQUE (scene_id, row_idx, col_idx)
 );
@@ -87,6 +103,29 @@ BEGIN
 END;
 """
 
+MIGRATIONS: dict[str, list[tuple[str, str]]] = {
+    "scenes": [
+        ("sha256", "TEXT"),
+    ],
+    "tiles": [
+        ("px_x_min", "INTEGER NOT NULL DEFAULT 0"),
+        ("px_y_min", "INTEGER NOT NULL DEFAULT 0"),
+        ("px_x_max", "INTEGER NOT NULL DEFAULT 0"),
+        ("px_y_max", "INTEGER NOT NULL DEFAULT 0"),
+        ("cell_id", "TEXT NOT NULL DEFAULT ''"),
+        ("cells_json", "TEXT NOT NULL DEFAULT '[]'"),
+        ("crs", "TEXT NOT NULL DEFAULT ''"),
+        ("footprint_json", "TEXT NOT NULL DEFAULT '{}'"),
+        ("captured_at", "TEXT NOT NULL DEFAULT ''"),
+        ("sensor", "TEXT"),
+        ("valid_pixel_fraction", "REAL NOT NULL DEFAULT 1.0"),
+        ("source_sha256", "TEXT NOT NULL DEFAULT ''"),
+        ("thumbnail_path", "TEXT"),
+        ("embedding_tier", "TEXT"),
+        ("faiss_id", "INTEGER"),
+    ],
+}
+
 
 def get_connection(db_path: Path) -> sqlite3.Connection:
     """Open a SQLite connection with foreign keys and WAL mode enabled."""
@@ -98,11 +137,27 @@ def get_connection(db_path: Path) -> sqlite3.Connection:
     return conn
 
 
+def _apply_column_migrations(conn: sqlite3.Connection) -> None:
+    """Add any newly introduced columns to pre-existing SQLite tables."""
+    for table, columns in MIGRATIONS.items():
+        existing = {
+            row["name"]
+            for row in conn.execute(f"PRAGMA table_info({table})").fetchall()
+        }
+        for col_name, col_def in columns:
+            if col_name not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_def};")
+
+
 def init_db(db_path: Path) -> None:
-    """Initialize SQLite schema and append-only triggers idempotently."""
+    """Initialize SQLite schema, migrations, and append-only triggers idempotently."""
     conn = get_connection(db_path)
     try:
         conn.executescript(SCHEMA_SQL)
+        _apply_column_migrations(conn)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_scenes_sha256 ON scenes(sha256);")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_tiles_cell_id ON tiles(cell_id);")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_tiles_faiss_id ON tiles(faiss_id);")
         conn.commit()
     finally:
         conn.close()
@@ -119,5 +174,18 @@ def check_db_ready(db_path: Path) -> bool:
             "('scenes', 'tiles', 'change_candidates', 'audit_log')"
         ).fetchall()
         return len(rows) == 4
+    finally:
+        conn.close()
+
+
+def get_archive_counts(db_path: Path) -> dict[str, int]:
+    """Return current scene and tile counts from SQLite (0 if DB not ready)."""
+    if not check_db_ready(db_path):
+        return {"scene_count": 0, "tile_count": 0}
+    conn = get_connection(db_path)
+    try:
+        scene_count = int(conn.execute("SELECT COUNT(*) FROM scenes").fetchone()[0])
+        tile_count = int(conn.execute("SELECT COUNT(*) FROM tiles").fetchone()[0])
+        return {"scene_count": scene_count, "tile_count": tile_count}
     finally:
         conn.close()

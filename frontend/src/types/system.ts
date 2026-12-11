@@ -29,6 +29,14 @@ export interface LoadedModelInfo {
   fallback?: boolean
 }
 
+export interface EmbedderInfo {
+  tier?: string
+  model_name?: string
+  dim?: number
+  checkpoint?: string | null
+  fallback_active?: boolean
+}
+
 export interface SystemInfoResponse {
   service: string
   python_version: string
@@ -36,6 +44,10 @@ export interface SystemInfoResponse {
   cpu: CpuInfo
   ram: RamInfo
   loaded_models: LoadedModelInfo[]
+  active_embedder_tier: string
+  embedder?: EmbedderInfo
+  scene_count: number
+  tile_count: number
   network_status: NetworkStatus
   network_check: NetworkCheckDetail
   db_ready: boolean

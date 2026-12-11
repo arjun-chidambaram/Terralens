@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncGenerator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -11,26 +12,51 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.config import FRONTEND_DIST_DIR, get_db_path
+from backend.config import FRONTEND_DIST_DIR, MODELS_DIR, get_db_path
 from backend.db import check_db_ready, init_db
+from backend.ingest.embedder import select_embedder
 from backend.system import build_system_info, check_network_status
+
+
+logger = logging.getLogger(__name__)
 
 
 def create_app(
     *,
     db_path: Path | None = None,
     frontend_dist_dir: Path | None = None,
+    models_dir: Path | None = None,
     network_checker: Callable[[], dict[str, Any]] = check_network_status,
 ) -> FastAPI:
     """Create and configure the TerraLens FastAPI application."""
     resolved_db_path = db_path or get_db_path()
     resolved_dist_dir = frontend_dist_dir or FRONTEND_DIST_DIR
+    resolved_models_dir = models_dir or MODELS_DIR
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         init_db(resolved_db_path)
+        embedder = select_embedder(resolved_models_dir)
+        embedder_info = embedder.info()
+        logger.info(
+            "Startup active embedder tier: %s (model=%s, dim=%s)",
+            embedder_info["tier"],
+            embedder_info["model_name"],
+            embedder_info["dim"],
+        )
         app.state.db_path = resolved_db_path
-        app.state.loaded_models = []
+        app.state.embedder_info = embedder_info
+        app.state.loaded_models = (
+            []
+            if embedder_info.get("fallback_active", True)
+            else [
+                {
+                    "name": embedder_info["model_name"],
+                    "role": embedder_info["tier"],
+                    "fallback": False,
+                }
+            ]
+        )
         app.state.network_check = network_checker()
         yield
 
@@ -59,6 +85,7 @@ def create_app(
             db_path=request.app.state.db_path,
             network_check=request.app.state.network_check,
             loaded_models=request.app.state.loaded_models,
+            embedder_info=request.app.state.embedder_info,
         )
 
     if resolved_dist_dir.is_dir():
