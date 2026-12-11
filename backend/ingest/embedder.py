@@ -257,12 +257,19 @@ class HandcraftedEmbedder:
         has_bare = bool(tokens & {"bare", "soil", "sand", "cleared", "open", "ground"})
 
         if has_bldg and has_water:
-            # e.g., "newly built structures near a river"
-            vec[55] = 3.0
-            vec[52] = 1.6
-            vec[48] = 1.2
-            vec[25] = 0.8
-            vec[23] = 0.6
+            # e.g., "newly built structures near a river":
+            # Weight built_frac (25), bright concrete/roof bands (2, 6, 10), edges (31),
+            # and riverside_bldg_score (55), while keeping water_score (48) modest so
+            # giant lakes without dense roofs do not dominate riverside structures.
+            vec[55] = 2.0
+            vec[52] = 1.8
+            vec[25] = 3.2
+            vec[10] = 2.4
+            vec[6] = 1.6
+            vec[2] = 1.6
+            vec[31] = 1.4
+            vec[48] = 0.35
+            vec[23] = 0.30
         else:
             if has_water:
                 vec[48] = 2.8
@@ -277,13 +284,15 @@ class HandcraftedEmbedder:
                 vec[21] = 1.1
                 vec[31] = 0.6
             if has_road:
-                vec[51] = 2.8
-                vec[33] = 1.2
-                vec[31] = 0.5
+                vec[51] = 3.2
+                vec[33] = 2.4
+                vec[31] = 0.8
+                vec[26] = 0.6
             if has_bldg:
                 vec[52] = 2.6
-                vec[25] = 1.1
-                vec[31] = 0.5
+                vec[25] = 1.5
+                vec[10] = 1.4
+                vec[31] = 0.6
             if has_veh:
                 vec[53] = 3.2
                 vec[24] = 1.2

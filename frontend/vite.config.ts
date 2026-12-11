@@ -9,6 +9,8 @@ export default defineConfig({
     proxy: {
       '/health': 'http://127.0.0.1:8000',
       '/system': 'http://127.0.0.1:8000',
+      '/search': 'http://127.0.0.1:8000',
+      '/thumbnails': 'http://127.0.0.1:8000',
       '/api': 'http://127.0.0.1:8000',
     },
   },

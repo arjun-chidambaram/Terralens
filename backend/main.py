@@ -12,9 +12,16 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.config import FRONTEND_DIST_DIR, MODELS_DIR, get_db_path
+from backend.config import (
+    FRONTEND_DIST_DIR,
+    INDEX_DIR,
+    MODELS_DIR,
+    THUMBNAILS_DIR,
+    get_db_path,
+)
 from backend.db import check_db_ready, init_db
 from backend.ingest.embedder import select_embedder
+from backend.retrieval import retrieval_router
 from backend.system import build_system_info, check_network_status
 
 
@@ -26,16 +33,21 @@ def create_app(
     db_path: Path | None = None,
     frontend_dist_dir: Path | None = None,
     models_dir: Path | None = None,
+    index_dir: Path | None = None,
+    thumbnails_dir: Path | None = None,
     network_checker: Callable[[], dict[str, Any]] = check_network_status,
 ) -> FastAPI:
     """Create and configure the TerraLens FastAPI application."""
     resolved_db_path = db_path or get_db_path()
     resolved_dist_dir = frontend_dist_dir or FRONTEND_DIST_DIR
     resolved_models_dir = models_dir or MODELS_DIR
+    resolved_index_dir = index_dir or INDEX_DIR
+    resolved_thumbnails_dir = thumbnails_dir or THUMBNAILS_DIR
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         init_db(resolved_db_path)
+        resolved_thumbnails_dir.mkdir(parents=True, exist_ok=True)
         embedder = select_embedder(resolved_models_dir)
         embedder_info = embedder.info()
         logger.info(
@@ -45,6 +57,9 @@ def create_app(
             embedder_info["dim"],
         )
         app.state.db_path = resolved_db_path
+        app.state.index_dir = resolved_index_dir
+        app.state.thumbnails_dir = resolved_thumbnails_dir
+        app.state.embedder = embedder
         app.state.embedder_info = embedder_info
         app.state.loaded_models = (
             []
@@ -88,6 +103,15 @@ def create_app(
             embedder_info=request.app.state.embedder_info,
         )
 
+    app.include_router(retrieval_router)
+
+    resolved_thumbnails_dir.mkdir(parents=True, exist_ok=True)
+    app.mount(
+        "/thumbnails",
+        StaticFiles(directory=str(resolved_thumbnails_dir)),
+        name="tile-thumbnails",
+    )
+
     if resolved_dist_dir.is_dir():
         assets_dir = resolved_dist_dir / "assets"
         if assets_dir.is_dir():
@@ -110,8 +134,8 @@ def create_app(
 
         @app.get("/{full_path:path}", include_in_schema=False)
         def serve_spa(full_path: str) -> FileResponse:
-            if full_path.startswith("api/"):
-                raise HTTPException(status_code=404, detail="API route not found")
+            if full_path.startswith(("api/", "search/", "thumbnails/")):
+                raise HTTPException(status_code=404, detail="Route not found")
             if full_path:
                 candidate = (dist_root / full_path).resolve()
                 if (
