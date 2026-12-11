@@ -20,6 +20,8 @@ from backend.change import (
     preprocess_scenes,
     run_change_analysis,
 )
+from backend.change.evidence import CellObservation
+from backend.change.temporal import SUPPRESSION_PRIORITY, _classify_change, _resolve_suppression_reasons
 from backend.config import CHANGE_THRESHOLD_PATH, DATA_DIR, get_db_path
 from backend.ingest import HandcraftedEmbedder, run_ingestion
 from backend.ingest.reader import SceneData, read_scene
@@ -328,6 +330,37 @@ def test_change_endpoints_and_media_serving(tmp_path: Path) -> None:
         assert analyze_resp.status_code == 200
         adata = analyze_resp.json()
         assert adata["reported_count"] == 1
+        assert adata["cached"] is False
+
+        # Second identical call hits cache and returns near-instantly with identical results
+        cached_resp = client.post(
+            "/change/analyze",
+            json={"bbox": [500000.0, 2998464.0, 501536.0, 3000000.0]},
+        )
+        assert cached_resp.status_code == 200
+        cdata = cached_resp.json()
+        assert cdata["cached"] is True
+        assert cdata["candidates"] == adata["candidates"]
+        assert cdata["latency_ms"] < adata["latency_ms"]
+
+        # Changing date window or config misses the cache
+        diff_cfg_resp = client.post(
+            "/change/analyze",
+            json={
+                "bbox": [500000.0, 2998464.0, 501536.0, 3000000.0],
+                "enable_seasonal_suppression": False,
+            },
+        )
+        assert diff_cfg_resp.status_code == 200
+        assert diff_cfg_resp.json()["cached"] is False
+
+        # Calling original params again restores SQLite & hits cache cleanly
+        rehit_resp = client.post(
+            "/change/analyze",
+            json={"bbox": [500000.0, 2998464.0, 501536.0, 3000000.0]},
+        )
+        assert rehit_resp.status_code == 200
+        assert rehit_resp.json()["cached"] is True
 
         list_resp = client.get("/change/candidates")
         assert list_resp.status_code == 200
@@ -391,3 +424,140 @@ def test_real_archive_change_detection_and_val_threshold() -> None:
             pure_nc_cells = [cell for cell in nc["cells"] if cell not in true_cells]
             for cell in pure_nc_cells:
                 assert cell not in reported_cells, f"False alarm on {nc['id']} in {cell}"
+
+
+def test_suppression_reason_priority(tmp_path: Path) -> None:
+    """Verify dominant confounder priority order and full matching reason storage."""
+    assert SUPPRESSION_PRIORITY == (
+        "cloud/shadow",
+        "haze",
+        "snow_like_bright_patch",
+        "registration",
+        "sensor",
+        "seasonal",
+        "insufficient_persistence",
+    )
+
+    # Full cascade test across every priority tier down to below_threshold
+    all_true = {r: True for r in SUPPRESSION_PRIORITY}
+    assert _resolve_suppression_reasons(all_true) == list(SUPPRESSION_PRIORITY)
+
+    remaining = dict(all_true)
+    for expected in SUPPRESSION_PRIORITY:
+        resolved = _resolve_suppression_reasons(remaining)
+        assert resolved[0] == expected
+        remaining[expected] = False
+    assert _resolve_suppression_reasons(remaining) == ["below_threshold"]
+
+    # End-to-end check on a scene series with overlapping cloud, snow patch, and seasonal veg
+    specs = [
+        ("p0", "SensorA", "2023-01-15T05:30:00Z", 1, False, False),
+        ("p1", "SensorB", "2023-04-15T05:30:00Z", 4, True, True),
+        ("p2", "SensorA", "2023-07-15T05:30:00Z", 7, False, False),
+    ]
+    scenes = [
+        _write_mini_tif(
+            tmp_path / f"{sid}.tif",
+            _make_scene_array(
+                seed=70 + i,
+                sensor=sensor,
+                month=month,
+                add_cloud_on_construction=cld,
+                add_snow_patch=snw,
+            ),
+            scene_id=sid,
+            sensor=sensor,
+            dt=dt,
+        )
+        for i, (sid, sensor, dt, month, cld, snw) in enumerate(specs)
+    ]
+    cfg = ChangeAnalysisConfig(confidence_threshold=0.35)
+    cands = analyze_timeseries(
+        preprocess_scenes(scenes, cfg), HandcraftedEmbedder(), cfg, cells_filter=[(0, 0)]
+    )
+    assert len(cands) == 1
+    cand = cands[0]
+    assert cand.status == "suppressed"
+    assert cand.suppression_reason == "cloud/shadow"
+    reasons = cand.explanation["matching_suppression_reasons"]
+    assert reasons[0] == "cloud/shadow"
+    assert "snow_like_bright_patch" in reasons
+    assert "seasonal" in reasons
+
+
+def test_water_classification_small_brightness_delta(tmp_path: Path) -> None:
+    """Verify water_extent_variation matches clear NDWI shift even with small brightness change."""
+    obs = CellObservation(
+        scene_idx=1,
+        scene_id="s1",
+        captured_at="2023-04-15T05:30:00Z",
+        sensor="SensorB",
+        cell_id="r0c0",
+        valid_fraction=1.0,
+        cloud_fraction=0.0,
+        shadow_fraction=0.0,
+        haze_fraction=0.0,
+        snow_fraction=0.0,
+        residual_shift_px=0.0,
+        change_mask=np.ones((256, 256), dtype=bool),
+        blob_area_px=3000,
+        local_bbox=(20, 20, 90, 90),
+        fused_score=0.62,
+        embedding_dist=0.18,
+        mean_d_ndvi=-0.16,
+        mean_d_ndwi=0.31,
+        mean_d_bright=-0.02,  # small brightness change (previously fell into 'other')
+        mean_d_built=0.12,
+        mean_d_red=-0.03,
+        mean_d_nir=-0.06,  # < 0.08
+        before_mean_ndvi=0.14,
+        after_mean_bright=0.15,  # >= 0.12
+        after_mean_ndvi=-0.02,
+        aspect_ratio=1.2,
+        perimeter_complexity=1.3,
+        vegetation_only_ratio=0.18,
+    )
+    assert _classify_change(obs) == "water_extent_variation"
+
+    # End-to-end mini time-series where shallow water replaces damp dark soil (small d_bright)
+    dts = [
+        "2023-01-15T05:30:00Z",
+        "2023-04-15T05:30:00Z",
+        "2023-07-15T05:30:00Z",
+        "2023-10-15T05:30:00Z",
+    ]
+    scenes = []
+    for i, dt in enumerate(dts):
+        arr = _make_scene_array(
+            seed=90 + i,
+            sensor="SensorA" if i % 2 == 0 else "SensorB",
+            month=[1, 4, 7, 10][i],
+        ).astype(np.float32)
+        # Damp dark reference substrate around [30:110, 30:110] (brightness ~ 0.14)
+        arr[0, 30:110, 30:110] = 1500.0
+        arr[1, 30:110, 30:110] = 1450.0
+        arr[2, 30:110, 30:110] = 1250.0
+        arr[3, 30:110, 30:110] = 1600.0
+        if i >= 1:
+            # Shallow turbid water: strong positive NDWI jump with small brightness delta (-0.015)
+            arr[0, 30:110, 30:110] = 1050.0
+            arr[1, 30:110, 30:110] = 1550.0
+            arr[2, 30:110, 30:110] = 1150.0
+            arr[3, 30:110, 30:110] = 650.0
+        scenes.append(
+            _write_mini_tif(
+                tmp_path / f"w{i}.tif",
+                np.clip(np.rint(arr), 0, 10000).astype(np.uint16),
+                scene_id=f"w{i}",
+                sensor="SensorA" if i % 2 == 0 else "SensorB",
+                dt=dt,
+            )
+        )
+
+    cfg = ChangeAnalysisConfig(confidence_threshold=0.35, enable_normalization=False)
+    cands = analyze_timeseries(
+        preprocess_scenes(scenes, cfg), HandcraftedEmbedder(), cfg, cells_filter=[(0, 0)]
+    )
+    assert len(cands) == 1
+    assert cands[0].status == "pending"
+    assert cands[0].change_type == "water_extent_variation"

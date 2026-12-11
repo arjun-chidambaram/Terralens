@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import copy
 import json
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -106,13 +108,36 @@ def _save_candidate_media(
     return before_path, after_path, overlay_path
 
 
-def load_scenes_from_db(
+_CACHE_LOCK = threading.Lock()
+_ANALYZE_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
+_LAST_PERSISTED_KEY: dict[str, tuple[Any, ...]] = {}
+
+_INSERT_CANDIDATE_SQL = """
+INSERT INTO change_candidates (
+    id, before_tile_id, after_tile_id,
+    scene_before_id, scene_after_id, cell_id,
+    change_score, confidence, change_type, status,
+    suppression_reason, before_date, after_date,
+    residual_shift_px, bbox_json, pixel_bbox_json,
+    geometry_json, before_image_path, after_image_path,
+    mask_overlay_path, explanation_json, config_json
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+"""
+
+
+def clear_analyze_cache() -> None:
+    """Clear in-memory /change/analyze result cache."""
+    with _CACHE_LOCK:
+        _ANALYZE_CACHE.clear()
+        _LAST_PERSISTED_KEY.clear()
+
+
+def _scene_rows_for_window(
     db_path: Path,
     *,
     date_from: str | None = None,
     date_to: str | None = None,
-) -> list[SceneData]:
-    """Load registered scenes from SQLite in chronological order (no ground-truth access)."""
+) -> list[dict[str, Any]]:
     init_db(db_path)
     conn = get_connection(db_path)
     try:
@@ -122,7 +147,7 @@ def load_scenes_from_db(
     finally:
         conn.close()
 
-    scenes: list[SceneData] = []
+    selected: list[dict[str, Any]] = []
     for row in rows:
         dt_str = str(row["captured_at"])[:10]
         if date_from and dt_str < date_from[:10]:
@@ -132,17 +157,64 @@ def load_scenes_from_db(
         p = Path(str(row["file_path"]))
         if not p.is_file():
             continue
-        scenes.append(
-            read_scene(
-                p,
-                manifest_entry={
-                    "id": str(row["id"]),
-                    "sensor": row["sensor"],
-                    "datetime": row["captured_at"],
-                },
-            )
+        selected.append(
+            {
+                "id": str(row["id"]),
+                "file_path": str(p),
+                "sensor": row["sensor"],
+                "captured_at": row["captured_at"],
+            }
         )
-    return scenes
+    return selected
+
+
+def load_scenes_from_db(
+    db_path: Path,
+    *,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> list[SceneData]:
+    """Load registered scenes from SQLite in chronological order (no ground-truth access)."""
+    rows = _scene_rows_for_window(db_path, date_from=date_from, date_to=date_to)
+    return [
+        read_scene(
+            Path(row["file_path"]),
+            manifest_entry={
+                "id": row["id"],
+                "sensor": row["sensor"],
+                "datetime": row["captured_at"],
+            },
+        )
+        for row in rows
+    ]
+
+
+def _make_analyze_cache_key(
+    *,
+    db_path: Path,
+    media_dir: Path,
+    scene_rows: list[dict[str, Any]],
+    bbox: list[float] | None,
+    date_from: str | None,
+    date_to: str | None,
+    config: ChangeAnalysisConfig,
+    persist: bool,
+) -> tuple[Any, ...]:
+    scenes_sig = tuple(
+        (r["id"], r["file_path"], str(r["captured_at"])) for r in scene_rows
+    )
+    bbox_key = tuple(round(float(v), 6) for v in bbox) if bbox is not None else None
+    cfg_key = tuple(sorted(config.to_dict().items()))
+    return (
+        str(db_path.resolve()),
+        str(media_dir.resolve()),
+        scenes_sig,
+        bbox_key,
+        date_from[:10] if date_from else None,
+        date_to[:10] if date_to else None,
+        cfg_key,
+        bool(persist),
+    )
 
 
 def run_change_analysis(
@@ -158,20 +230,81 @@ def run_change_analysis(
 ) -> dict[str, Any]:
     """Execute end-to-end change analysis on ingested scenes and optionally persist to SQLite."""
     t0 = time.perf_counter()
-    scenes = load_scenes_from_db(db_path, date_from=date_from, date_to=date_to)
-    if len(scenes) < 2:
+    scene_rows = _scene_rows_for_window(db_path, date_from=date_from, date_to=date_to)
+    if len(scene_rows) < 2:
         raise ValueError("At least 2 scenes are required in the selected window for change analysis.")
+
+    cache_key = _make_analyze_cache_key(
+        db_path=db_path,
+        media_dir=media_dir,
+        scene_rows=scene_rows,
+        bbox=bbox,
+        date_from=date_from,
+        date_to=date_to,
+        config=config,
+        persist=persist,
+    )
+    with _CACHE_LOCK:
+        cached_entry = _ANALYZE_CACHE.get(cache_key)
+
+    if cached_entry is not None:
+        media_ok = all(Path(p).is_file() for p in cached_entry["media_paths"])
+        if media_ok:
+            if persist:
+                db_key = str(db_path.resolve())
+                conn = get_connection(db_path)
+                try:
+                    existing_count = int(
+                        conn.execute("SELECT COUNT(*) FROM change_candidates").fetchone()[0]
+                    )
+                    need_restore = (
+                        _LAST_PERSISTED_KEY.get(db_key) != cache_key
+                        or existing_count != len(cached_entry["db_rows"])
+                    )
+                    if need_restore:
+                        conn.execute("DELETE FROM change_candidates;")
+                        if cached_entry["db_rows"]:
+                            conn.executemany(_INSERT_CANDIDATE_SQL, cached_entry["db_rows"])
+                        conn.commit()
+                        with _CACHE_LOCK:
+                            _LAST_PERSISTED_KEY[db_key] = cache_key
+                finally:
+                    conn.close()
+            resp_copy = copy.deepcopy(cached_entry["response"])
+            resp_copy["cached"] = True
+            resp_copy["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+            return resp_copy
+
+    scenes = [
+        read_scene(
+            Path(row["file_path"]),
+            manifest_entry={
+                "id": row["id"],
+                "sensor": row["sensor"],
+                "datetime": row["captured_at"],
+            },
+        )
+        for row in scene_rows
+    ]
 
     cells_filter = _cells_intersecting_bbox(scenes[0].transform, bbox)
     if cells_filter is not None and len(cells_filter) == 0:
-        return {
+        empty_resp = {
             "analyzed_scenes": len(scenes),
             "reported_count": 0,
             "suppressed_count": 0,
+            "cached": False,
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
             "config": config.to_dict(),
             "candidates": [],
         }
+        with _CACHE_LOCK:
+            _ANALYZE_CACHE[cache_key] = {
+                "response": copy.deepcopy(empty_resp),
+                "db_rows": [],
+                "media_paths": [],
+            }
+        return empty_resp
 
     preprocessed = preprocess_scenes(scenes, config)
     by_id = {sc.scene_id: sc for sc in preprocessed}
@@ -179,6 +312,8 @@ def run_change_analysis(
         preprocessed, embedder, config, cells_filter=cells_filter
     )
 
+    db_rows: list[tuple[Any, ...]] = []
+    media_paths: list[str] = []
     if persist:
         init_db(db_path)
         media_dir.mkdir(parents=True, exist_ok=True)
@@ -195,6 +330,7 @@ def run_change_analysis(
                 b_sc = by_id[cand.scene_before_id]
                 a_sc = by_id[cand.scene_after_id]
                 b_path, a_path, m_path = _save_candidate_media(cand, b_sc, a_sc, media_dir)
+                media_paths.extend([b_path.as_posix(), a_path.as_posix(), m_path.as_posix()])
 
                 before_tid = tile_lookup.get((cand.scene_before_id, cand.cell_id))
                 after_tid = tile_lookup.get((cand.scene_after_id, cand.cell_id))
@@ -208,43 +344,32 @@ def run_change_analysis(
                         [cand.geo_bbox[0], cand.geo_bbox[3]],
                     ]],
                 }
-                conn.execute(
-                    """
-                    INSERT INTO change_candidates (
-                        id, before_tile_id, after_tile_id,
-                        scene_before_id, scene_after_id, cell_id,
-                        change_score, confidence, change_type, status,
-                        suppression_reason, before_date, after_date,
-                        residual_shift_px, bbox_json, pixel_bbox_json,
-                        geometry_json, before_image_path, after_image_path,
-                        mask_overlay_path, explanation_json, config_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        cand.candidate_id,
-                        before_tid,
-                        after_tid,
-                        cand.scene_before_id,
-                        cand.scene_after_id,
-                        cand.cell_id,
-                        cand.change_score,
-                        cand.confidence,
-                        cand.change_type,
-                        cand.status,
-                        cand.suppression_reason,
-                        cand.before_date,
-                        cand.after_date,
-                        cand.residual_shift_px,
-                        json.dumps(cand.geo_bbox),
-                        json.dumps(list(cand.pixel_bbox)),
-                        json.dumps(footprint),
-                        b_path.as_posix(),
-                        a_path.as_posix(),
-                        m_path.as_posix(),
-                        json.dumps(cand.explanation),
-                        json.dumps(config.to_dict()),
-                    ),
+                row_vals = (
+                    cand.candidate_id,
+                    before_tid,
+                    after_tid,
+                    cand.scene_before_id,
+                    cand.scene_after_id,
+                    cand.cell_id,
+                    cand.change_score,
+                    cand.confidence,
+                    cand.change_type,
+                    cand.status,
+                    cand.suppression_reason,
+                    cand.before_date,
+                    cand.after_date,
+                    cand.residual_shift_px,
+                    json.dumps(cand.geo_bbox),
+                    json.dumps(list(cand.pixel_bbox)),
+                    json.dumps(footprint),
+                    b_path.as_posix(),
+                    a_path.as_posix(),
+                    m_path.as_posix(),
+                    json.dumps(cand.explanation),
+                    json.dumps(config.to_dict()),
                 )
+                db_rows.append(row_vals)
+                conn.execute(_INSERT_CANDIDATE_SQL, row_vals)
 
             reported = sum(1 for c in candidates if c.status == "pending")
             suppressed = sum(1 for c in candidates if c.status == "suppressed")
@@ -273,14 +398,24 @@ def run_change_analysis(
             conn.close()
 
     formatted = [format_candidate_summary(c) for c in candidates]
-    return {
+    response = {
         "analyzed_scenes": len(scenes),
         "reported_count": sum(1 for c in candidates if c.status == "pending"),
         "suppressed_count": sum(1 for c in candidates if c.status == "suppressed"),
+        "cached": False,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         "config": config.to_dict(),
         "candidates": formatted,
     }
+    with _CACHE_LOCK:
+        _ANALYZE_CACHE[cache_key] = {
+            "response": copy.deepcopy(response),
+            "db_rows": db_rows,
+            "media_paths": media_paths,
+        }
+        if persist:
+            _LAST_PERSISTED_KEY[str(db_path.resolve())] = cache_key
+    return response
 
 
 def format_candidate_summary(cand: DetectedCandidate) -> dict[str, Any]:

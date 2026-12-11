@@ -67,10 +67,35 @@ def _same_season_indices(
     return matches
 
 
+SUPPRESSION_PRIORITY: tuple[str, ...] = (
+    "cloud/shadow",
+    "haze",
+    "snow_like_bright_patch",
+    "registration",
+    "sensor",
+    "seasonal",
+    "insufficient_persistence",
+)
+
+
+def _resolve_suppression_reasons(flags: dict[str, bool], *, fallback_if_empty: bool = True) -> list[str]:
+    """Return matching suppression reasons in dominant-confounder priority order."""
+    matched = [reason for reason in SUPPRESSION_PRIORITY if flags.get(reason, False)]
+    if not matched and fallback_if_empty:
+        return ["below_threshold"]
+    return matched
+
+
 def _classify_change(obs: CellObservation) -> str:
-    # Water extent variation: strong positive/negative NDWI shift & low visible brightness (< 0.12)
-    if abs(obs.mean_d_ndwi) >= 0.25 and abs(obs.mean_d_nir) >= 0.08 and (
-        obs.after_mean_bright < 0.12 or obs.mean_d_bright <= -0.10
+    # Water extent variation: clear NDWI shift with dark water, darkening, or small brightness change
+    if abs(obs.mean_d_ndwi) >= 0.20 and (
+        (obs.after_mean_bright < 0.12 and obs.mean_d_bright <= 0.04)
+        or obs.mean_d_bright <= -0.05
+        or (
+            abs(obs.mean_d_bright) <= 0.05
+            and obs.after_mean_bright < 0.22
+            and obs.before_mean_ndvi < 0.35
+        )
     ):
         return "water_extent_variation"
 
@@ -196,25 +221,41 @@ def analyze_timeseries(
 
         if not active_obs:
             # No coherent structural change survived quality masks: record suppressed confounder if significant
-            suppressed_reason: str | None = None
-            suppressed_type = "no_change"
-            if max_snow_seen >= 0.04:
-                suppressed_reason = "cloud"
-                suppressed_type = "snow_like_bright_patch"
-            elif max_cloud_seen >= 0.10:
-                suppressed_reason = "cloud"
-                suppressed_type = "cloud_and_shadow"
-            elif max_haze_seen >= 0.25:
-                suppressed_reason = "sensor"
-                suppressed_type = "haze"
-            elif not config.enable_registration and max_shift_seen > 0.8:
-                suppressed_reason = "registration"
-                suppressed_type = "registration_shift"
-            elif any(abs(o.mean_d_ndvi) >= 0.04 for o in timeline):
-                suppressed_reason = "seasonal"
-                suppressed_type = "seasonal_vegetation"
+            max_cloud_shadow_sum = max(
+                (o.cloud_fraction + o.shadow_fraction for o in timeline), default=0.0
+            )
+            matching_reasons = _resolve_suppression_reasons(
+                {
+                    "cloud/shadow": (
+                        max_cloud_seen >= 0.10
+                        or max_shadow_seen >= 0.08
+                        or max_cloud_shadow_sum >= 0.10
+                    ),
+                    "haze": max_haze_seen >= 0.20,
+                    "snow_like_bright_patch": max_snow_seen >= 0.04,
+                    "registration": (not config.enable_registration and max_shift_seen > 0.8)
+                    or max_shift_seen > 0.8,
+                    "sensor": (
+                        not config.enable_normalization
+                        and any(o.sensor != ref_scene.sensor for o in timeline)
+                    ),
+                    "seasonal": any(abs(o.mean_d_ndvi) >= 0.04 for o in timeline),
+                    "insufficient_persistence": False,
+                },
+                fallback_if_empty=False,
+            )
 
-            if suppressed_reason is not None:
+            if matching_reasons:
+                suppressed_reason = matching_reasons[0]
+                type_map = {
+                    "cloud/shadow": "cloud_and_shadow",
+                    "haze": "haze",
+                    "snow_like_bright_patch": "snow_like_bright_patch",
+                    "registration": "registration_shift",
+                    "sensor": "sensor_difference",
+                    "seasonal": "seasonal_vegetation",
+                }
+                suppressed_type = type_map.get(suppressed_reason, "no_change")
                 worst_obs = max(timeline, key=lambda o: o.fused_score)
                 candidates.append(
                     DetectedCandidate(
@@ -240,6 +281,7 @@ def analyze_timeseries(
                             "confounders_suppressed": cell_confounders,
                             "processing_steps": _steps_list(config),
                             "suppression_reason": suppressed_reason,
+                            "matching_suppression_reasons": matching_reasons,
                             "last_clear_before_date": ref_scene.captured_at,
                             "first_visible_date": worst_obs.captured_at,
                             "supporting_later_observations": 0,
@@ -302,8 +344,16 @@ def analyze_timeseries(
                     break
         before_scene = scenes[before_idx]
 
-        # Representative observation for classification & scoring (median/best clear supported)
-        rep_obs = supporting_obs[0] if supporting_obs else first_obs
+        # Representative observation: prefer cleanest cloud/shadow-free persistent frame
+        supported_pool = [first_obs, *supporting_obs]
+        clean_pool = [
+            o for o in supported_pool if o.cloud_fraction <= 0.01 and o.shadow_fraction <= 0.01
+        ]
+        pick_pool = clean_pool or supported_pool
+        rep_obs = max(
+            pick_pool,
+            key=lambda o: (round(o.valid_fraction, 2), o.fused_score),
+        )
 
         # Step 5: Seasonal suppression check (same-season cross-year comparison)
         same_season_idxs = _same_season_indices(scenes, rep_obs.scene_idx)
@@ -326,14 +376,14 @@ def analyze_timeseries(
                         if rep_obs.vegetation_only_ratio > 0.65:
                             seasonal_similarity = max(seasonal_similarity, 0.75)
 
-        # Determine suppression vs acceptance
-        suppression_reason = None
-        if is_seasonal_only:
-            suppression_reason = "seasonal"
-        elif not config.enable_registration and rep_obs.residual_shift_px > 0.8 and rep_obs.blob_area_px < 1500:
-            suppression_reason = "registration"
-        elif config.enable_persistence and len(supporting_obs) < config.min_later_observations:
-            suppression_reason = "insufficient_persistence"
+        reg_suppressed = (
+            not config.enable_registration
+            and rep_obs.residual_shift_px > 0.8
+            and rep_obs.blob_area_px < 1500
+        )
+        persistence_suppressed = (
+            config.enable_persistence and len(supporting_obs) < config.min_later_observations
+        )
 
         # Compute confidence from change score, valid pixel fraction, registration residual,
         # seasonal similarity, and signal agreement
@@ -369,8 +419,46 @@ def analyze_timeseries(
             4,
         )
 
-        if suppression_reason is None and confidence < config.confidence_threshold:
-            suppression_reason = "below_threshold"
+        is_suppressed = (
+            is_seasonal_only
+            or reg_suppressed
+            or persistence_suppressed
+            or confidence < config.confidence_threshold
+        )
+        if is_suppressed:
+            max_cloud_shadow_sum = max(
+                (o.cloud_fraction + o.shadow_fraction for o in timeline), default=0.0
+            )
+            matching_reasons = _resolve_suppression_reasons(
+                {
+                    "cloud/shadow": (
+                        max_cloud_seen >= 0.10
+                        or max_shadow_seen >= 0.08
+                        or max_cloud_shadow_sum >= 0.10
+                    ),
+                    "haze": max_haze_seen >= 0.20,
+                    "snow_like_bright_patch": max_snow_seen >= 0.04,
+                    "registration": reg_suppressed or rep_obs.residual_shift_px > 0.8,
+                    "sensor": (
+                        not config.enable_normalization
+                        and any(o.sensor != ref_scene.sensor for o in timeline)
+                    ),
+                    "seasonal": (
+                        is_seasonal_only
+                        or (
+                            config.enable_seasonal_suppression
+                            and seasonal_similarity >= 0.65
+                            and rep_obs.vegetation_only_ratio > 0.50
+                        )
+                    ),
+                    "insufficient_persistence": persistence_suppressed,
+                },
+                fallback_if_empty=True,
+            )
+            suppression_reason: str | None = matching_reasons[0]
+        else:
+            matching_reasons = []
+            suppression_reason = None
 
         status = "pending" if suppression_reason is None else "suppressed"
         change_type = _classify_change(rep_obs)
@@ -414,6 +502,7 @@ def analyze_timeseries(
                     "blob_area_px": rep_obs.blob_area_px,
                     "residual_shift_px": rep_obs.residual_shift_px,
                     "suppression_reason": suppression_reason,
+                    "matching_suppression_reasons": matching_reasons,
                 },
             )
         )
