@@ -15,6 +15,7 @@ CHANGE_MEDIA_DIR = DATA_DIR / "change_media"
 MODELS_DIR = BASE_DIR / "models"
 CHANGE_THRESHOLD_PATH = MODELS_DIR / "change_threshold.json"
 REPORTS_DIR = BASE_DIR / "reports"
+EVAL_REPORT_PATH = REPORTS_DIR / "evaluation.json"
 FRONTEND_DIST_DIR = BASE_DIR / "frontend" / "dist"
 
 

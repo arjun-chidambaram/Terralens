@@ -1,4 +1,22 @@
-import { Cpu, Database, HardDrive, Layers, RefreshCw, ShieldAlert } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import {
+  Activity,
+  CheckCircle2,
+  Cpu,
+  Database,
+  GitCompare,
+  Layers,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+  Wifi,
+  WifiOff,
+} from 'lucide-react'
+import { fetchAuditLogs, fetchAuditProvenance } from '../api/audit'
+import { fetchChangeCandidates } from '../api/change'
+import { fetchEvaluationReport } from '../api/evaluation'
+import { fetchReviewQueue } from '../api/review'
 import {
   Badge,
   ConfidenceRing,
@@ -8,6 +26,8 @@ import {
   StatCard,
   useToast,
 } from '../components'
+import type { AuditLogEntry, AuditProvenanceResponse } from '../types/audit'
+import type { EvaluationReportResponse } from '../types/evaluation'
 import type { SystemInfoResponse } from '../types/system'
 
 interface DashboardPageProps {
@@ -24,15 +44,73 @@ export function DashboardPage({
   onRefreshSystem,
 }: DashboardPageProps) {
   const { pushToast } = useToast()
+  const shouldReduceMotion = useReducedMotion()
+
+  const [loadingExtra, setLoadingExtra] = useState(true)
+  const [candSummary, setCandSummary] = useState<{
+    reported: number
+    suppressed: number
+  }>({ reported: 0, suppressed: 0 })
+  const [reviewCounts, setReviewCounts] = useState<{
+    pending: number
+    confirmed: number
+    rejected: number
+  }>({ pending: 0, confirmed: 0, rejected: 0 })
+  const [auditEntries, setAuditEntries] = useState<AuditLogEntry[]>([])
+  const [provenance, setProvenance] = useState<AuditProvenanceResponse | null>(null)
+  const [evalReport, setEvalReport] = useState<EvaluationReportResponse | null>(null)
+
+  const loadDashboardData = useCallback(async (signal?: AbortSignal) => {
+    setLoadingExtra(true)
+    try {
+      const [candsRes, queueRes, auditRes, provRes, evalRes] = await Promise.all([
+        fetchChangeCandidates(true, signal).catch(() => null),
+        fetchReviewQueue(signal).catch(() => null),
+        fetchAuditLogs({ limit: 8 }, signal).catch(() => null),
+        fetchAuditProvenance(signal).catch(() => null),
+        fetchEvaluationReport(signal).catch(() => null),
+      ])
+
+      if (candsRes) {
+        setCandSummary({
+          reported: candsRes.reported_count,
+          suppressed: candsRes.suppressed_count,
+        })
+      }
+      if (queueRes) {
+        setReviewCounts({
+          pending: queueRes.count,
+          confirmed: queueRes.confirmed_count,
+          rejected: queueRes.rejected_count,
+        })
+      }
+      if (auditRes) {
+        setAuditEntries(auditRes.entries)
+      }
+      if (provRes) {
+        setProvenance(provRes)
+      }
+      setEvalReport(evalRes)
+    } finally {
+      setLoadingExtra(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void loadDashboardData(controller.signal)
+    return () => controller.abort()
+  }, [loadDashboardData])
 
   const handleRefresh = async () => {
-    const latest = await onRefreshSystem()
+    const [latest] = await Promise.all([
+      onRefreshSystem(),
+      loadDashboardData(),
+    ])
     if (latest) {
       pushToast({
-        title: 'System telemetry refreshed',
-        description: `Network status: ${latest.network_status} • SQLite ${
-          latest.db_ready ? 'ready' : 'unavailable'
-        }`,
+        title: 'Dashboard refreshed',
+        description: `Network: ${latest.network_status} • ${latest.tile_count} tiles indexed`,
         tone: 'teal',
       })
     } else {
@@ -44,17 +122,62 @@ export function DashboardPage({
     }
   }
 
+  const testPrecision = evalReport?.change_detection.test_split.precision
+  const testTp = evalReport?.change_detection.test_split.tp
+  const testFp = evalReport?.change_detection.test_split.fp
+  const precisionValue =
+    evalReport && testPrecision !== undefined && testTp !== undefined && testFp !== undefined
+      ? `${Math.round(testPrecision * 100)}% (${testTp}/${testTp + testFp})`
+      : 'Run eval'
+
+  const retrievalNdcgPct =
+    evalReport != null
+      ? Math.round(evalReport.retrieval.macro_avg.ndcg_at_10 * 100)
+      : null
+  const testF1Pct =
+    evalReport != null
+      ? Math.round(evalReport.change_detection.test_split.f1 * 100)
+      : null
+
+  const indexBackend =
+    provenance?.vector_index?.backend ?? 'faiss_hnsw'
+  const datasetLabel = provenance?.dataset_label ?? 'Synthetic demo archive'
+
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+      className="space-y-6"
+    >
+      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
-            Dashboard
-          </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Local runtime telemetry, archive readiness, and SQLite persistence status.
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
+              Dashboard
+            </h1>
+            <Badge tone="amber" icon={<Layers className="h-3.5 w-3.5" />}>
+              {datasetLabel}
+            </Badge>
+            <Badge
+              tone={systemInfo?.network_status === 'OFFLINE' ? 'teal' : 'amber'}
+              icon={
+                systemInfo?.network_status === 'OFFLINE' ? (
+                  <WifiOff className="h-3.5 w-3.5" />
+                ) : (
+                  <Wifi className="h-3.5 w-3.5" />
+                )
+              }
+            >
+              {systemInfo?.network_status ?? 'OFFLINE'}
+            </Badge>
+          </div>
+          <p className="mt-1 text-sm text-slate-300">
+            Offline archive telemetry, model status, verified evaluation summary, and live audit feed.
           </p>
         </div>
+
         <button
           type="button"
           onClick={() => void handleRefresh()}
@@ -67,105 +190,190 @@ export function DashboardPage({
 
       {systemError && (
         <GlassCard className="border-[#EF4444]/40 bg-[#EF4444]/10 p-4">
-          <div className="flex items-center gap-3 text-sm text-red-200">
+          <div role="alert" className="flex items-center gap-3 text-sm text-red-200">
             <ShieldAlert className="h-5 w-5 shrink-0 text-[#EF4444]" aria-hidden="true" />
             <span>Unable to reach local backend `/system/info`: {systemError}</span>
           </div>
         </GlassCard>
       )}
 
-      <section aria-label="Host telemetry" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {systemLoading && !systemInfo ? (
-          Array.from({ length: 4 }).map((_, idx) => (
-            <GlassCard key={idx} className="p-6" aria-busy="true">
+      {/* Key Archive & Evaluation Stat Cards */}
+      <section aria-label="Archive and verification metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {(systemLoading && !systemInfo) || loadingExtra ? (
+          Array.from({ length: 5 }).map((_, idx) => (
+            <GlassCard key={idx} className="p-5" aria-busy="true">
               <Skeleton className="h-3 w-24" />
-              <Skeleton className="mt-3 h-7 w-32" />
-              <Skeleton className="mt-3 h-3 w-40" />
+              <Skeleton className="mt-3 h-7 w-28" />
+              <Skeleton className="mt-3 h-3 w-36" />
             </GlassCard>
           ))
         ) : (
           <>
             <StatCard
-              label="Python Runtime"
-              value={systemInfo ? `v${systemInfo.python_version}` : '—'}
-              subtext={systemInfo ? systemInfo.cpu.architecture : 'Waiting for API'}
-              icon={<Cpu className="h-5 w-5" />}
+              label="Indexed Tiles"
+              value={systemInfo ? systemInfo.tile_count : '—'}
+              subtext={systemInfo ? `${indexBackend} index` : 'SQLite uninitialized'}
+              icon={<Database className="h-5 w-5" />}
               tone="teal"
             />
             <StatCard
-              label="Host Compute"
-              value={
-                systemInfo
-                  ? `${systemInfo.cpu.logical_cores} Cores`
-                  : '—'
-              }
+              label="Scenes"
+              value={systemInfo ? systemInfo.scene_count : '—'}
               subtext={
-                systemInfo?.cpu.percent !== null && systemInfo?.cpu.percent !== undefined
-                  ? `CPU load ${systemInfo.cpu.percent.toFixed(0)}% • CPU-only`
-                  : 'CPU-only execution'
+                evalReport
+                  ? `${evalReport.system.indexed_footprint_km2} km² footprint`
+                  : 'Local GeoTIFF archive'
               }
               icon={<Layers className="h-5 w-5" />}
               tone="neutral"
             />
             <StatCard
-              label="Host Memory"
-              value={
-                systemInfo?.ram.available_mb != null
-                  ? `${Math.round(systemInfo.ram.available_mb)} MB`
-                  : '—'
-              }
-              subtext={
-                systemInfo?.ram.total_mb != null
-                  ? `Free of ${Math.round(systemInfo.ram.total_mb)} MB total`
-                  : 'RAM telemetry unavailable'
-              }
-              icon={<HardDrive className="h-5 w-5" />}
+              label="Candidates"
+              value={candSummary.reported}
+              subtext={`${candSummary.suppressed} auto-suppressed`}
+              icon={<GitCompare className="h-5 w-5" />}
               tone="amber"
             />
             <StatCard
-              label="Indexed Tiles"
-              value={systemInfo ? systemInfo.tile_count : '—'}
-              subtext={
-                systemInfo
-                  ? `${systemInfo.scene_count} scenes • ${systemInfo.active_embedder_tier}`
-                  : 'SQLite not initialized'
-              }
-              icon={<Database className="h-5 w-5" />}
-              tone={systemInfo?.db_ready ? 'teal' : 'red'}
+              label="Confirmed Count"
+              value={reviewCounts.confirmed}
+              subtext={`${reviewCounts.pending} pending • ${reviewCounts.rejected} rejected`}
+              icon={<CheckCircle2 className="h-5 w-5" />}
+              tone="teal"
+            />
+            <StatCard
+              label="Measured Precision"
+              value={precisionValue}
+              subtext={evalReport ? 'TEST split (from evaluation.json)' : 'Run scripts/tasks.py eval'}
+              icon={<Activity className="h-5 w-5" />}
+              tone={evalReport ? 'teal' : 'neutral'}
             />
           </>
         )}
       </section>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <EmptyState
-          className="lg:col-span-2"
-          icon={<Layers className="h-6 w-6" />}
-          badgeLabel="Archive Empty"
-          title="No satellite scenes ingested yet"
-          description="Ingest GeoTIFF imagery or load the Synthetic demo archive in a later step to populate semantic tile embeddings and multi-temporal change candidates."
-        />
-
-        <GlassCard className="flex flex-col justify-between p-6">
-          <div>
+      {/* Model Status + Audit Activity Feed */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <GlassCard className="flex flex-col justify-between p-6 lg:col-span-5">
+          <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-semibold text-slate-100">
-                Verification Readiness
+                Model &amp; Runtime Status
               </h2>
-              <Badge tone={systemInfo?.network_status === 'OFFLINE' ? 'teal' : 'amber'}>
-                {systemInfo?.network_status ?? 'UNKNOWN'}
+              <Badge tone="teal" icon={<Cpu className="h-3.5 w-3.5" />}>
+                CPU-only
               </Badge>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              Startup connectivity check runs once with a 2s timeout. Metrics stay unpopulated until computed by the evaluation script.
-            </p>
+
+            <dl className="divide-y divide-white/10 text-xs">
+              <div className="flex justify-between py-2.5">
+                <dt className="text-slate-400">Embedder tier</dt>
+                <dd className="font-mono text-slate-100">
+                  {systemInfo?.active_embedder_tier ?? '—'}
+                </dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="text-slate-400">Index backend</dt>
+                <dd className="font-mono text-slate-100">
+                  {indexBackend} ({provenance?.vector_index?.ntotal ?? systemInfo?.tile_count ?? 0} vectors)
+                </dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="text-slate-400">Host hardware</dt>
+                <dd className="font-mono text-slate-100">
+                  Python {systemInfo?.python_version ?? '—'} • {systemInfo?.cpu.logical_cores ?? '—'} cores
+                </dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="text-slate-400">Available RAM</dt>
+                <dd className="font-mono text-slate-100">
+                  {systemInfo?.ram.available_mb != null
+                    ? `${Math.round(systemInfo.ram.available_mb)} / ${Math.round(systemInfo.ram.total_mb ?? 0)} MB`
+                    : '—'}
+                </dd>
+              </div>
+            </dl>
           </div>
-          <div className="mt-6 flex items-center justify-around border-t border-white/10 pt-6">
-            <ConfidenceRing value={null} label="Retrieval mAP" />
-            <ConfidenceRing value={null} label="Change F1" />
+
+          <div className="mt-6 flex items-center justify-around border-t border-white/10 pt-5">
+            <ConfidenceRing
+              value={retrievalNdcgPct}
+              label="Retrieval nDCG@10"
+            />
+            <ConfidenceRing
+              value={testF1Pct}
+              label="Change TEST F1"
+            />
           </div>
         </GlassCard>
+
+        <GlassCard className="p-6 lg:col-span-7">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-slate-100">
+                Recent Audit Activity Feed
+              </h2>
+              <p className="text-xs text-slate-400">
+                Latest append-only events from SQLite audit_log.
+              </p>
+            </div>
+            <Badge tone="teal" icon={<ShieldCheck className="h-3.5 w-3.5" />}>
+              {provenance?.audit_entry_count ?? auditEntries.length} total entries
+            </Badge>
+          </div>
+
+          {auditEntries.length === 0 ? (
+            <EmptyState
+              icon={<ShieldCheck className="h-5 w-5" />}
+              badgeLabel="No events yet"
+              title="No audit activity recorded"
+              description="Run change analysis or confirm/reject candidates in the Review Queue to record append-only audit entries."
+            />
+          ) : (
+            <ul className="divide-y divide-white/10" aria-label="Audit activity feed">
+              {auditEntries.map((entry) => (
+                <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono font-semibold text-slate-100">
+                        {entry.event_type}
+                      </span>
+                      {entry.entity_id && (
+                        <span className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
+                          {entry.entity_id}
+                        </span>
+                      )}
+                      {entry.decision && (
+                        <Badge
+                          tone={
+                            entry.decision === 'confirm'
+                              ? 'teal'
+                              : entry.decision === 'reject'
+                                ? 'red'
+                                : 'amber'
+                          }
+                        >
+                          {entry.decision}
+                        </Badge>
+                      )}
+                    </div>
+                    <p className="truncate text-slate-400">
+                      {entry.note
+                        ? entry.note
+                        : entry.previous_status && entry.new_status
+                          ? `${entry.previous_status} → ${entry.new_status}`
+                          : `Actor: ${entry.actor}`}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-mono text-[11px] text-slate-400">
+                    {entry.created_at.slice(0, 19).replace('T', ' ')}Z
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </GlassCard>
       </div>
-    </div>
+    </motion.div>
   )
 }

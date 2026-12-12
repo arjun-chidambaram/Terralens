@@ -96,7 +96,7 @@ def cmd_test(args: argparse.Namespace) -> int:
 
 def cmd_eval(_args: argparse.Namespace) -> int:
     venv_python = ensure_venv()
-    return run_cmd([str(venv_python), "scripts/eval.py"])
+    return run_cmd([str(venv_python), "scripts/evaluate.py"])
 
 
 def build_parser() -> argparse.ArgumentParser:
