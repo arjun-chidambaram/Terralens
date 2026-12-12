@@ -23,9 +23,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# OpenMP runtime needed by scikit-learn and faiss-cpu on Debian slim
+# System runtime libraries required by rasterio (libexpat1) and scikit-learn/faiss-cpu (libgomp1) on Debian slim
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libgomp1 \
+    && apt-get install -y --no-install-recommends libexpat1 libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Install pinned dependencies (no torch/open_clip; fallback to NumPy cosine if faiss-cpu fails)
@@ -34,6 +34,9 @@ RUN pip install --no-cache-dir -r requirements.txt \
     || (grep -v '^faiss-cpu' requirements.txt > /tmp/requirements-nofaiss.txt \
         && pip install --no-cache-dir -r /tmp/requirements-nofaiss.txt \
         && rm -f /tmp/requirements-nofaiss.txt)
+
+RUN echo "=== [Build 0/5] Verifying Python & native library imports ===" \
+    && python -c "import rasterio, skimage, scipy, numpy, sklearn, faiss, PIL; print('imports ok')"
 
 # Copy backend, build/ingest scripts, calibrated threshold config, and compiled frontend
 COPY backend/ ./backend/
