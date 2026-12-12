@@ -42,12 +42,23 @@ COPY models/ ./models/
 COPY README.md ./
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
-# Build synthetic archive, SQLite DB, thumbnails, vector index, cached change candidates, and evaluation report
-RUN mkdir -p data models reports \
-    && python scripts/make_demo_data.py --out data --seed 42 \
-    && python scripts/ingest.py \
-    && python -c "from backend.change.config import ChangeAnalysisConfig; from backend.change.pipeline import run_change_analysis; from backend.config import CHANGE_MEDIA_DIR, CHANGE_THRESHOLD_PATH, MODELS_DIR, get_db_path; from backend.ingest.embedder import select_embedder; run_change_analysis(db_path=get_db_path(), media_dir=CHANGE_MEDIA_DIR, embedder=select_embedder(MODELS_DIR), config=ChangeAnalysisConfig.from_threshold_file(CHANGE_THRESHOLD_PATH), persist=True)" \
+# Build archive, DB, vector index, persisted candidates, evaluation benchmarks, and verify outputs
+RUN mkdir -p data models reports
+
+RUN echo "=== [Build 1/5] Generating synthetic demo archive ===" \
+    && python scripts/make_demo_data.py --out data --seed 42
+
+RUN echo "=== [Build 2/5] Ingesting scenes, thumbnails, and vector index ===" \
+    && python scripts/ingest.py
+
+RUN echo "=== [Build 3/5] Running baseline change analysis ===" \
+    && python -c "from backend.change.config import ChangeAnalysisConfig; from backend.change.pipeline import run_change_analysis; from backend.config import CHANGE_MEDIA_DIR, CHANGE_THRESHOLD_PATH, MODELS_DIR, get_db_path; from backend.ingest.embedder import select_embedder; res = run_change_analysis(db_path=get_db_path(), media_dir=CHANGE_MEDIA_DIR, embedder=select_embedder(MODELS_DIR), config=ChangeAnalysisConfig.from_threshold_file(CHANGE_THRESHOLD_PATH), persist=True); print('Change analysis persisted:', res['reported_count'], 'reported,', res['suppressed_count'], 'suppressed')"
+
+RUN echo "=== [Build 4/5] Computing evaluation benchmarks ===" \
     && python scripts/evaluate.py
+
+RUN echo "=== [Build 5/5] Verifying built container artifacts ===" \
+    && python -c "import json, sqlite3; from pathlib import Path; assert Path('data/terralens.db').is_file(), 'Missing SQLite DB'; assert Path('data/index/tiles.faiss').is_file() or Path('data/index/tiles_vectors.npz').is_file(), 'Missing vector index'; thumbs = list(Path('data/thumbnails').rglob('*.png')); assert len(thumbs) >= 200, f'Expected >=200 thumbnails, got {len(thumbs)}'; ev = json.loads(Path('reports/evaluation.json').read_text(encoding='utf-8')); assert 'retrieval' in ev and 'change_detection' in ev; conn = sqlite3.connect('data/terralens.db'); cnt = conn.execute('SELECT COUNT(*) FROM change_candidates').fetchone()[0]; conn.close(); assert cnt > 0, 'No change candidates persisted'; print(f'Verified artifacts OK: thumbs={len(thumbs)}, candidates={cnt}')"
 
 EXPOSE 8000
 

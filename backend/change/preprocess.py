@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
+import gc
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Callable
 
 import numpy as np
+from scipy import fft as scipy_fft
 from scipy.ndimage import binary_dilation, gaussian_filter, shift as ndi_shift
 from skimage.exposure import match_histograms
-from skimage.registration import phase_cross_correlation
 
 from backend.change.config import ChangeAnalysisConfig
 from backend.ingest.reader import SceneData
@@ -94,27 +95,116 @@ def _match_band_clear_pixels(
     return np.clip(out, 0.0, 1.0)
 
 
+def _masked_cross_correlation_shift(
+    fixed: np.ndarray,
+    moving: np.ndarray,
+    fixed_mask: np.ndarray,
+    moving_mask: np.ndarray,
+    overlap_ratio: float = 0.3,
+) -> tuple[float, float]:
+    """Float32 FFT masked normalized cross-correlation (memory-lean sequential buffers)."""
+    h, w = fixed.shape
+    if h >= 640 and w >= 640:
+        cy0 = (h - 512) // 2
+        cx0 = (w - 512) // 2
+        fm_c = fixed_mask[cy0 : cy0 + 512, cx0 : cx0 + 512]
+        mm_c = moving_mask[cy0 : cy0 + 512, cx0 : cx0 + 512]
+        if float(np.mean(fm_c)) >= 0.35 and float(np.mean(mm_c)) >= 0.35:
+            fixed = fixed[cy0 : cy0 + 512, cx0 : cx0 + 512]
+            moving = moving[cy0 : cy0 + 512, cx0 : cx0 + 512]
+            fixed_mask = fm_c
+            moving_mask = mm_c
+            h, w = 512, 512
+
+    out_h, out_w = 2 * h - 1, 2 * w - 1
+    fft_shape = (scipy_fft.next_fast_len(out_h), scipy_fft.next_fast_len(out_w))
+
+    fm = fixed_mask.astype(np.float32)
+    mm_rev = moving_mask.astype(np.float32)[::-1, ::-1]
+    ff_m = scipy_fft.rfft2(fm, s=fft_shape, workers=1)
+    mm_m = scipy_fft.rfft2(mm_rev, s=fft_shape, workers=1)
+    del fm, mm_rev
+
+    overlap = scipy_fft.irfft2(ff_m * mm_m, s=fft_shape, workers=1)[:out_h, :out_w]
+    safe_overlap = np.maximum(overlap, 1e-6)
+
+    # Fixed image moments using mm_m, then release f0 and mm_m before loading moving moments
+    f0 = np.where(fixed_mask, fixed, 0.0).astype(np.float32)
+    ff_0 = scipy_fft.rfft2(f0, s=fft_shape, workers=1)
+    mean1 = scipy_fft.irfft2(ff_0 * mm_m, s=fft_shape, workers=1)[:out_h, :out_w]
+    f2_fft = scipy_fft.rfft2(f0 * f0, s=fft_shape, workers=1)
+    del f0
+    var1 = scipy_fft.irfft2(f2_fft * mm_m, s=fft_shape, workers=1)[:out_h, :out_w] - (mean1 * mean1) / safe_overlap
+    del f2_fft, mm_m
+
+    # Cross-correlation and moving image moments
+    m0_rev = np.where(moving_mask, moving, 0.0).astype(np.float32)[::-1, ::-1]
+    mm_0 = scipy_fft.rfft2(m0_rev, s=fft_shape, workers=1)
+    xcorr = scipy_fft.irfft2(ff_0 * mm_0, s=fft_shape, workers=1)[:out_h, :out_w]
+    del ff_0
+    mean2 = scipy_fft.irfft2(ff_m * mm_0, s=fft_shape, workers=1)[:out_h, :out_w]
+    del mm_0
+    m2_fft = scipy_fft.rfft2(m0_rev * m0_rev, s=fft_shape, workers=1)
+    del m0_rev
+    var2 = scipy_fft.irfft2(ff_m * m2_fft, s=fft_shape, workers=1)[:out_h, :out_w] - (mean2 * mean2) / safe_overlap
+    del m2_fft, ff_m
+
+    num = xcorr - (mean1 * mean2) / safe_overlap
+    del xcorr, mean1, mean2, safe_overlap
+    denom = np.sqrt(np.maximum(var1, 0.0) * np.maximum(var2, 0.0))
+    del var1, var2
+
+    max_ov = float(overlap.max()) if overlap.size else 0.0
+    valid = (denom > 1e-6) & (overlap >= overlap_ratio * max_ov)
+    del overlap
+    ncc = np.where(valid, num / np.maximum(denom, 1e-6), -2.0)
+    del valid, num, denom
+    iy, ix = np.unravel_index(int(np.argmax(ncc)), ncc.shape)
+    del ncc
+    return float(iy - (h - 1)), float(ix - (w - 1))
+
+
 def preprocess_scenes(
-    scenes: list[SceneData],
+    scenes: list[SceneData] | list[Callable[[], SceneData]],
     config: ChangeAnalysisConfig,
     *,
     progress_callback: Callable[[int, str, str], None] | None = None,
+    release_inputs: bool = False,
 ) -> list[ScenePreprocessed]:
     """Run co-registration, radiometric normalization, and quality masking."""
     if not scenes:
         return []
 
-    ordered = sorted(scenes, key=lambda s: _parse_dt(s.captured_at))
-    ordered_count = len(ordered)
-    ref_scene = ordered[0]
-    ref_01 = np.clip(ref_scene.array[:4].astype(np.float32) / 10000.0, 0.0, 1.0)
-    ref_lum = ref_01[:3].mean(axis=0)
-    ref_clear_init = ~_initial_bright_mask(ref_01)
+    first_item = scenes[0]
+    if callable(first_item):
+        loaders: list[Callable[[], SceneData]] = scenes  # type: ignore[assignment]
+        ordered_items: list[Any] = loaders
+        is_lazy = True
+    else:
+        ordered_items = sorted(scenes, key=lambda s: _parse_dt(s.captured_at))  # type: ignore[arg-type]
+        is_lazy = False
+
+    ordered_count = len(ordered_items)
+    ref_01: np.ndarray | None = None
+    ref_lum: np.ndarray | None = None
+    ref_clear_init: np.ndarray | None = None
+    ref_sensor = ""
 
     results: list[ScenePreprocessed] = []
 
-    for idx, scene in enumerate(ordered):
+    for idx, item in enumerate(ordered_items):
+        scene: SceneData = item() if is_lazy else item
         arr_01 = np.clip(scene.array[:4].astype(np.float32) / 10000.0, 0.0, 1.0)
+        if release_inputs or is_lazy:
+            object.__setattr__(scene, "array", np.empty((0, 0, 0), dtype=np.uint16))
+
+        if idx == 0:
+            ref_01 = arr_01.copy()
+            ref_lum = ref_01[:3].mean(axis=0)
+            ref_clear_init = ~_initial_bright_mask(ref_01)
+            ref_sensor = scene.sensor
+
+        assert ref_01 is not None and ref_lum is not None and ref_clear_init is not None
         mov_lum = arr_01[:3].mean(axis=0)
         mov_clear_init = ~_initial_bright_mask(arr_01)
 
@@ -126,35 +216,32 @@ def preprocess_scenes(
                 f"Co-registering {scene.scene_id} ({idx + 1}/{ordered_count})",
             )
 
-        # 1. Co-registration (phase cross-correlation)
+        # 1. Co-registration (float32 masked FFT cross-correlation)
         shift_applied = (0.0, 0.0)
         if idx > 0:
-            detected_shift, _, _ = phase_cross_correlation(
+            dy, dx = _masked_cross_correlation_shift(
                 ref_lum,
                 mov_lum,
-                upsample_factor=10,
-                reference_mask=ref_clear_init,
-                moving_mask=mov_clear_init,
-                normalization="phase",
+                ref_clear_init,
+                mov_clear_init,
             )
-            dy, dx = float(detected_shift[0]), float(detected_shift[1])
             if config.enable_registration and (abs(dy) <= 12.0 and abs(dx) <= 12.0):
-                shifted = np.zeros_like(arr_01)
                 for b in range(4):
-                    shifted[b] = ndi_shift(arr_01[b], shift=(dy, dx), order=1, mode="nearest")
-                arr_01 = np.clip(shifted, 0.0, 1.0)
+                    arr_01[b] = np.clip(
+                        ndi_shift(arr_01[b], shift=(dy, dx), order=1, mode="nearest"),
+                        0.0,
+                        1.0,
+                    )
                 shift_applied = (round(dy, 3), round(dx, 3))
                 aligned_lum = arr_01[:3].mean(axis=0)
                 aligned_clear = ~_initial_bright_mask(arr_01)
-                res_shift, _, _ = phase_cross_correlation(
+                res_dy, res_dx = _masked_cross_correlation_shift(
                     ref_lum,
                     aligned_lum,
-                    upsample_factor=10,
-                    reference_mask=ref_clear_init,
-                    moving_mask=aligned_clear,
-                    normalization="phase",
+                    ref_clear_init,
+                    aligned_clear,
                 )
-                residual_px = float(np.hypot(res_shift[0], res_shift[1]))
+                residual_px = float(np.hypot(res_dy, res_dx))
             else:
                 residual_px = float(np.hypot(dy, dx))
         else:
@@ -169,13 +256,11 @@ def preprocess_scenes(
                 f"Normalising radiometry for {scene.scene_id} ({idx + 1}/{ordered_count})",
             )
         mov_clear_post = ~_initial_bright_mask(arr_01)
-        if config.enable_normalization and idx > 0 and scene.sensor != ref_scene.sensor:
-            norm_arr = np.zeros_like(arr_01)
+        if config.enable_normalization and idx > 0 and scene.sensor != ref_sensor:
             for b in range(4):
-                norm_arr[b] = _match_band_clear_pixels(
+                arr_01[b] = _match_band_clear_pixels(
                     arr_01[b], ref_01[b], mov_clear_post, ref_clear_init
                 )
-            arr_01 = norm_arr
 
         # 3. Quality masks (cloud, shadow, snow-like bright patch, haze)
         if progress_callback is not None:
@@ -200,7 +285,11 @@ def preprocess_scenes(
 
             # Cloud shadow mask: abnormal darkening near a bright cloud that is NOT water (NDWI < 0.15)
             ndwi_cur = (g - nir) / (g + nir + 1e-4)
-            near_cloud = binary_dilation(cloud_mask, structure=np.ones((75, 75)))
+            # Separable 1D dilations equal np.ones((75, 75)) at ~37x lower cost
+            near_cloud = binary_dilation(
+                binary_dilation(cloud_mask, structure=np.ones((75, 1), dtype=bool)),
+                structure=np.ones((1, 75), dtype=bool),
+            )
             shadow_raw = near_cloud & (lum < 0.165) & ((ref_lum - lum) > 0.045) & (ndwi_cur < 0.15) & ~cloud_mask & ~snow_mask
             shadow_mask = binary_dilation(shadow_raw, structure=np.ones((9, 9))) & (ndwi_cur < 0.15)
 
@@ -253,5 +342,6 @@ def preprocess_scenes(
                 valid_mask=valid_mask,
             )
         )
+        gc.collect()
 
     return results

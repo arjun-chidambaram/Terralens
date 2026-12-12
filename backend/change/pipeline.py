@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import gc
 import json
 import threading
 import time
@@ -11,6 +12,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 import numpy as np
+import rasterio
 from PIL import Image, ImageDraw
 from scipy.ndimage import binary_dilation
 
@@ -379,22 +381,14 @@ def run_change_analysis(
             resp_copy["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
             return resp_copy
 
-    scenes = [
-        read_scene(
-            Path(row["file_path"]),
-            manifest_entry={
-                "id": row["id"],
-                "sensor": row["sensor"],
-                "datetime": row["captured_at"],
-            },
-        )
-        for row in scene_rows
-    ]
+    analyzed_scenes_count = len(scene_rows)
+    with rasterio.open(Path(scene_rows[0]["file_path"])) as src:
+        first_transform = src.transform
 
-    cells_filter = _cells_intersecting_bbox(scenes[0].transform, bbox)
+    cells_filter = _cells_intersecting_bbox(first_transform, bbox)
     if cells_filter is not None and len(cells_filter) == 0:
         empty_resp = {
-            "analyzed_scenes": len(scenes),
+            "analyzed_scenes": analyzed_scenes_count,
             "reported_count": 0,
             "suppressed_count": 0,
             "cached": False,
@@ -411,9 +405,23 @@ def run_change_analysis(
         _emit_progress(progress_callback, 100, "completed", "No cells overlapped selection")
         return empty_resp
 
+    scene_loaders = [
+        (
+            lambda r=row: read_scene(
+                Path(r["file_path"]),
+                manifest_entry={
+                    "id": r["id"],
+                    "sensor": r["sensor"],
+                    "datetime": r["captured_at"],
+                },
+            )
+        )
+        for row in scene_rows
+    ]
     preprocessed = preprocess_scenes(
-        scenes, config, progress_callback=progress_callback
+        scene_loaders, config, progress_callback=progress_callback, release_inputs=True
     )
+    gc.collect()
     by_id = {sc.scene_id: sc for sc in preprocessed}
     candidates = analyze_timeseries(
         preprocessed,
@@ -497,7 +505,7 @@ def run_change_analysis(
                     "batch",
                     json.dumps(
                         {
-                            "analyzed_scenes": len(scenes),
+                            "analyzed_scenes": analyzed_scenes_count,
                             "reported_count": reported,
                             "suppressed_count": suppressed,
                             "config": config.to_dict(),
@@ -511,7 +519,7 @@ def run_change_analysis(
 
     formatted = [format_candidate_summary(c) for c in candidates]
     response = {
-        "analyzed_scenes": len(scenes),
+        "analyzed_scenes": analyzed_scenes_count,
         "reported_count": sum(1 for c in candidates if c.status == "pending"),
         "suppressed_count": sum(1 for c in candidates if c.status == "suppressed"),
         "cached": False,

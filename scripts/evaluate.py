@@ -7,6 +7,7 @@ Usage:
 
 from __future__ import annotations
 
+import gc
 import json
 import math
 import platform
@@ -33,7 +34,6 @@ from backend.change.config import ChangeAnalysisConfig
 from backend.change.pipeline import (
     clear_analyze_cache,
     format_candidate_summary,
-    load_scenes_from_db,
     run_change_analysis,
 )
 from backend.change.preprocess import preprocess_scenes
@@ -48,6 +48,7 @@ from backend.config import (
 )
 from backend.db import get_connection
 from backend.ingest.embedder import EmbedderProtocol, select_embedder
+from backend.ingest.reader import read_scene
 from backend.retrieval.service import TextSearchRequest, search_by_text, search_by_tile_id
 
 
@@ -371,13 +372,6 @@ def evaluate_change_and_ablation(
     threshold_meta = json.loads(threshold_path.read_text(encoding="utf-8"))
     base_cfg = ChangeAnalysisConfig.from_threshold_file(threshold_path)
 
-    scenes = load_scenes_from_db(db_path)
-    scene_index_by_id = {sc.scene_id: idx for idx, sc in enumerate(scenes)}
-    scene_dt_by_id = {
-        sc.scene_id: datetime.fromisoformat(sc.captured_at.replace("Z", "+00:00"))
-        for sc in scenes
-    }
-
     # Measure real first-run vs cached change analysis latency on an isolated DB copy
     with tempfile.TemporaryDirectory() as td:
         tp = Path(td)
@@ -400,6 +394,33 @@ def evaluate_change_and_ablation(
             persist=True,
         )
         clear_analyze_cache()
+    gc.collect()
+
+    conn = get_connection(db_path)
+    try:
+        scene_rows = conn.execute(
+            "SELECT id, sensor, captured_at, file_path FROM scenes ORDER BY captured_at ASC"
+        ).fetchall()
+    finally:
+        conn.close()
+    scene_index_by_id = {str(r["id"]): idx for idx, r in enumerate(scene_rows)}
+    scene_dt_by_id = {
+        str(r["id"]): datetime.fromisoformat(str(r["captured_at"]).replace("Z", "+00:00"))
+        for r in scene_rows
+    }
+    scene_loaders = [
+        (
+            lambda r=row: read_scene(
+                Path(r["file_path"]),
+                manifest_entry={
+                    "id": r["id"],
+                    "sensor": r["sensor"],
+                    "datetime": r["captured_at"],
+                },
+            )
+        )
+        for row in scene_rows
+    ]
 
     ablation_specs = [
         ("baseline", "All steps ON", base_cfg),
@@ -432,25 +453,46 @@ def evaluate_change_and_ablation(
         ),
     ]
 
-    # Cache preprocess outputs when preprocessing flags match baseline
-    preprocess_cache: dict[tuple[bool, bool, bool], Any] = {}
-    ablation_rows: list[dict[str, Any]] = []
+    # Run configs sharing baseline preprocessing (True, True, True) first so baseline_pp can
+    # be freed before running single-toggle preprocessing ablations, while preserving output order.
+    indexed_specs = list(enumerate(ablation_specs))
+    ordered_exec = sorted(
+        indexed_specs,
+        key=lambda item: not (
+            item[1][2].enable_registration
+            and item[1][2].enable_normalization
+            and item[1][2].enable_quality_masks
+        ),
+    )
+
+    baseline_pp: Any = None
+    ablation_rows_by_idx: dict[int, dict[str, Any]] = {}
     baseline_test_eval: dict[str, Any] = {}
     baseline_all_eval: dict[str, Any] = {}
 
-    for key, label, cfg in ablation_specs:
-        pp_key = (
-            cfg.enable_registration,
-            cfg.enable_normalization,
-            cfg.enable_quality_masks,
+    for orig_idx, (key, label, cfg) in ordered_exec:
+        is_baseline_pp = (
+            cfg.enable_registration
+            and cfg.enable_normalization
+            and cfg.enable_quality_masks
         )
         t0 = time.perf_counter()
-        if pp_key not in preprocess_cache:
-            preprocess_cache[pp_key] = preprocess_scenes(scenes, cfg)
-        pp = preprocess_cache[pp_key]
+        if is_baseline_pp:
+            if baseline_pp is None:
+                baseline_pp = preprocess_scenes(scene_loaders, cfg)
+            pp = baseline_pp
+        else:
+            if baseline_pp is not None:
+                del baseline_pp
+                baseline_pp = None
+                gc.collect()
+            pp = preprocess_scenes(scene_loaders, cfg)
         raw_cands = analyze_timeseries(pp, embedder, cfg)
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         cands = [format_candidate_summary(c) for c in raw_cands]
+        if not is_baseline_pp:
+            del pp
+            gc.collect()
 
         test_eval = _evaluate_region_level(
             candidates=cands,
@@ -472,17 +514,20 @@ def evaluate_change_and_ablation(
             baseline_test_eval = test_eval
             baseline_all_eval = all_eval
 
-        ablation_rows.append(
-            {
-                "key": key,
-                "label": label,
-                "runtime_ms": elapsed_ms,
-                "reported_count": sum(1 for c in cands if c["status"] != "suppressed"),
-                "suppressed_count": sum(1 for c in cands if c["status"] == "suppressed"),
-                "test": test_eval,
-                "all_data": all_eval,
-            }
-        )
+        ablation_rows_by_idx[orig_idx] = {
+            "key": key,
+            "label": label,
+            "runtime_ms": elapsed_ms,
+            "reported_count": sum(1 for c in cands if c["status"] != "suppressed"),
+            "suppressed_count": sum(1 for c in cands if c["status"] == "suppressed"),
+            "test": test_eval,
+            "all_data": all_eval,
+        }
+
+    ablation_rows = [ablation_rows_by_idx[i] for i in range(len(ablation_specs))]
+
+    del baseline_pp, scene_loaders
+    gc.collect()
 
     return {
         "threshold_used": base_cfg.confidence_threshold,

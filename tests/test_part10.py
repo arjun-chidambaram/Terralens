@@ -43,10 +43,13 @@ def test_dockerfile_dockerignore_and_render_yaml_static_review() -> None:
     assert "build:preview" not in df_exec
     assert "FROM python:3.12-slim" in df_exec
 
-    # Build-time archive generation and real uvicorn module entrypoint
-    assert "scripts/make_demo_data.py" in df
-    assert "scripts/ingest.py" in df
-    assert "uvicorn backend.main:app" in df
+    # Build-time archive generation, split RUN markers, verification step, and real uvicorn module entrypoint
+    assert "scripts/make_demo_data.py" in df_exec
+    assert "scripts/ingest.py" in df_exec
+    assert "scripts/evaluate.py" in df_exec
+    assert "[Build 1/5]" in df_exec and "[Build 5/5]" in df_exec
+    assert "data/terralens.db" in df_exec and "rglob('*.png')" in df_exec
+    assert "uvicorn backend.main:app" in df_exec
     assert "--host 0.0.0.0" in df
     assert "${PORT:-8000}" in df
     assert "--workers 1" in df

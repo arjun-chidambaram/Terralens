@@ -140,11 +140,8 @@ def analyze_timeseries(
 
     if progress_callback is not None:
         progress_callback(48, "evidence", "Computing spectral indices & embeddings")
-    indices_per_scene: list[SpectralIndices] = [
-        compute_indices(sc.array_norm) for sc in scenes
-    ]
     ref_scene = scenes[0]
-    ref_idx_map = indices_per_scene[0]
+    ref_idx_map = compute_indices(ref_scene.array_norm)
 
     # Precompute per-scene, per-cell observations vs baseline scene 0
     obs_matrix: dict[str, list[CellObservation]] = {}
@@ -165,16 +162,18 @@ def analyze_timeseries(
                 "evidence",
                 f"Evaluating change evidence ({scenes[t_idx].scene_id}, {t_idx}/{total_pairs})",
             )
+        cur_idx_map = compute_indices(scenes[t_idx].array_norm)
         pair_obs = compute_pair_evidence(
             ref_scene,
             scenes[t_idx],
             ref_idx_map,
-            indices_per_scene[t_idx],
+            cur_idx_map,
             embedder,
             config,
             scene_idx=t_idx,
             cells_filter=cells_list,
         )
+        del cur_idx_map
         for cid, obs in pair_obs.items():
             obs_matrix[cid].append(obs)
 
