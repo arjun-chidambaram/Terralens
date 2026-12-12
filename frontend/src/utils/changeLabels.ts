@@ -191,3 +191,61 @@ export function formatProcessingStepPlainLanguage(step: string): string {
   }
   return map[trimmed] ?? 'Automated verification step'
 }
+
+export function formatEmbedderTier(tier?: string | null): string {
+  if (!tier) return 'Unavailable'
+  const map: Record<string, string> = {
+    tier_a_remoteclip: 'Tier A (RemoteCLIP)',
+    tier_b_openclip: 'Tier B (OpenCLIP)',
+    tier_c_handcrafted: 'Tier C (Handcrafted)',
+  }
+  return map[tier.trim().toLowerCase()] ?? tier
+}
+
+export function formatIndexBackend(backend?: string | null): string {
+  if (!backend) return 'Not indexed yet'
+  const map: Record<string, string> = {
+    faiss_hnsw: 'FAISS HNSW',
+    numpy_cosine: 'NumPy Cosine',
+  }
+  return map[backend.trim().toLowerCase()] ?? backend
+}
+
+export function formatSplitName(split?: string | null): string {
+  if (!split) return '—'
+  const map: Record<string, string> = {
+    val_only: 'Validation split',
+    val: 'Validation split',
+    test: 'Test split',
+    train: 'Training split',
+    all: 'All data',
+  }
+  return map[split.trim().toLowerCase()] ?? split
+}
+
+export function formatAuditEventType(evt?: string | null): string {
+  if (!evt) return 'System event'
+  const map: Record<string, string> = {
+    'review.decision': 'Analyst decision',
+    'review.undo': 'Decision undone',
+    'change.analyze': 'Change analysis run',
+  }
+  return map[evt.trim().toLowerCase()] ?? evt
+}
+
+export function formatFeedbackMethod(method?: string | null): string {
+  if (!method) return 'Similarity feedback'
+  const map: Record<string, string> = {
+    rocchio_hybrid: 'Rocchio similarity weighting',
+  }
+  return map[method.trim().toLowerCase()] ?? method
+}
+
+export function formatEntityType(entityType?: string | null): string {
+  if (!entityType) return ''
+  const map: Record<string, string> = {
+    change_candidate: 'Change candidate',
+    change_candidates: 'Change candidates batch',
+  }
+  return map[entityType.trim().toLowerCase()] ?? entityType
+}

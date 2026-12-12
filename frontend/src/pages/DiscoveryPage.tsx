@@ -36,7 +36,11 @@ import type {
   DiscoveryPoint,
   DiscoverySimilarResponse,
 } from '../types/discovery'
-import { formatCellName, formatShortDate } from '../utils/changeLabels'
+import {
+  formatCellName,
+  formatEmbedderTier,
+  formatShortDate,
+} from '../utils/changeLabels'
 
 const CLUSTER_PALETTE = [
   '#2DD4BF',
@@ -385,7 +389,8 @@ export function DiscoveryPage() {
               <Sparkles className="h-3.5 w-3.5 text-[#2DD4BF]" aria-hidden="true" />
               <span>
                 {clustersData.count} tiles • {clustersData.clustering_method} •{' '}
-                {clustersData.projection_method} • {clustersData.embedder_tier}
+                {clustersData.projection_method} •{' '}
+                {formatEmbedderTier(clustersData.embedder_tier)}
               </span>
             </div>
           )}

@@ -29,7 +29,7 @@ import {
   StatCard,
 } from '../components'
 import type { EvaluationReportResponse } from '../types/evaluation'
-import { formatShortDate } from '../utils/changeLabels'
+import { formatEmbedderTier, formatIndexBackend, formatShortDate } from '../utils/changeLabels'
 
 function formatBytes(bytes?: number | null): string {
   if (bytes == null) return '—'
@@ -192,7 +192,7 @@ export function EvaluationPage() {
               {report.dataset_label}
             </Badge>
             <Badge tone="teal">
-              {ret.embedder_tier} • {ret.embedding_dim}d
+              {formatEmbedderTier(ret.embedder_tier)} • {ret.embedding_dim}d
             </Badge>
           </div>
           <p className="mt-1 text-sm text-slate-300">
@@ -418,8 +418,8 @@ export function EvaluationPage() {
             <h2 className="text-sm font-semibold text-slate-100">
               Retrieval Benchmarks ({ret.query_count} Queries)
             </h2>
-            <span className="font-mono text-xs text-slate-400">
-              Embedder: {ret.embedder_tier}
+            <span className="font-mono text-xs text-slate-300">
+              Embedder: {formatEmbedderTier(ret.embedder_tier)}
             </span>
           </div>
           <div className="overflow-x-auto">
@@ -473,9 +473,9 @@ export function EvaluationPage() {
               </dd>
             </div>
             <div className="flex justify-between py-2">
-              <dt className="text-slate-400">Build time &amp; backend</dt>
+              <dt className="text-slate-300">Build time &amp; backend</dt>
               <dd className="font-mono text-slate-100">
-                {sysM.build_time_seconds ?? '—'} s • {sysM.index_backend ?? '—'}
+                {sysM.build_time_seconds ?? '—'} s • {formatIndexBackend(sysM.index_backend)}
               </dd>
             </div>
             <div className="flex justify-between py-2">

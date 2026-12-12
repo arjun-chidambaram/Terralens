@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   ListChecks,
   Menu,
+  PlayCircle,
   Search,
   ShieldCheck,
   Wifi,
@@ -76,6 +77,8 @@ interface AppShellProps {
   systemInfo: SystemInfoResponse | null
   systemLoading: boolean
   systemError: string | null
+  demoOpen?: boolean
+  onStartDemo?: () => void
 }
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -149,6 +152,8 @@ export function AppShell({
   systemInfo,
   systemLoading,
   systemError,
+  demoOpen = false,
+  onStartDemo,
 }: AppShellProps) {
   const location = useLocation()
   const prefersReducedMotion = useReducedMotion()
@@ -195,15 +200,19 @@ export function AppShell({
     }
     if (systemInfo.network_status === 'OFFLINE') {
       return (
-        <Badge tone="teal" icon={<WifiOff className="h-3.5 w-3.5" />}>
-          OFFLINE
-        </Badge>
+        <span title={systemInfo.network_check?.detail ?? 'Startup connectivity check confirmed offline'}>
+          <Badge tone="teal" icon={<WifiOff className="h-3.5 w-3.5" />}>
+            OFFLINE
+          </Badge>
+        </span>
       )
     }
     return (
-      <Badge tone="amber" icon={<Wifi className="h-3.5 w-3.5" />} pulse>
-        ONLINE
-      </Badge>
+      <span title={systemInfo.network_check?.detail ?? 'Startup connectivity probe succeeded; app uses zero runtime network'}>
+        <Badge tone="amber" icon={<Wifi className="h-3.5 w-3.5" />} pulse>
+          ONLINE
+        </Badge>
+      </span>
     )
   }
 
@@ -286,7 +295,18 @@ export function AppShell({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+            {onStartDemo && (
+              <button
+                type="button"
+                onClick={onStartDemo}
+                aria-expanded={demoOpen}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#2DD4BF]/50 bg-[#2DD4BF]/12 px-3 py-1.5 text-xs font-semibold text-[#2DD4BF] transition-colors hover:bg-[#2DD4BF]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
+              >
+                <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Demo mode</span>
+              </button>
+            )}
             {systemInfo && (
               <span className="hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-slate-300 md:inline-flex">
                 Python {systemInfo.python_version}

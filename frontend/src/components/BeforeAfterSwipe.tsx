@@ -44,7 +44,7 @@ export function BeforeAfterSwipe({
         <div className="flex items-center gap-2 text-xs text-slate-300">
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-slate-300" aria-hidden="true" />
           <span>Before: {formatShortDate(beforeDate)}</span>
-          <span className="text-slate-500" aria-hidden="true">|</span>
+          <span className="text-slate-400" aria-hidden="true">|</span>
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#2DD4BF]" aria-hidden="true" />
           <span>First seen: {formatShortDate(afterDate)}</span>
         </div>

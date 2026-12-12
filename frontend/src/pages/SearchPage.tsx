@@ -33,6 +33,7 @@ import type {
   SearchFilters,
   SearchResponse,
 } from '../types/search'
+import { formatEmbedderTier } from '../utils/changeLabels'
 
 const EXAMPLE_QUERIES = [
   'newly built structures near a river',
@@ -243,7 +244,7 @@ export function SearchPage() {
             <Sparkles className="h-3.5 w-3.5 text-[#2DD4BF]" aria-hidden="true" />
             <span>
               {response.results.length} / {response.total_candidates} matches •{' '}
-              {response.latency_ms.toFixed(2)} ms • {response.embedder_tier}
+              {response.latency_ms.toFixed(2)} ms • {formatEmbedderTier(response.embedder_tier)}
             </span>
           </div>
         )}

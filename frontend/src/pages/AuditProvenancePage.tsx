@@ -49,7 +49,15 @@ import type {
   AuditProvenanceResponse,
   ExportFormat,
 } from '../types/audit'
-import { formatChangeType, formatShortDate } from '../utils/changeLabels'
+import {
+  formatAuditEventType,
+  formatChangeType,
+  formatEmbedderTier,
+  formatEntityType,
+  formatIndexBackend,
+  formatShortDate,
+  formatSplitName,
+} from '../utils/changeLabels'
 
 const DECISION_OPTIONS = [
   { value: '', label: 'All decisions' },
@@ -486,7 +494,7 @@ export function AuditProvenancePage() {
             />
             <StatCard
               label="Embedder Tier"
-              value={provenance ? provenance.embedder.tier : '—'}
+              value={provenance ? formatEmbedderTier(provenance.embedder.tier) : '—'}
               subtext={
                 provenance
                   ? `${provenance.embedder.model_name} • ${provenance.embedder.dim}d`
@@ -505,7 +513,7 @@ export function AuditProvenancePage() {
               }
               subtext={
                 provenance?.change_threshold.split_used
-                  ? `Split: ${provenance.change_threshold.split_used}`
+                  ? formatSplitName(provenance.change_threshold.split_used)
                   : 'Active confidence cutoff'
               }
               icon={<SlidersHorizontal className="h-5 w-5" />}
@@ -533,8 +541,8 @@ export function AuditProvenancePage() {
                   </Badge>
                 )}
               </div>
-              <p className="mt-1 text-xs text-slate-400">
-                Each row chains its SHA-256 entry hash from the previous entry (`prev_hash` → `entry_hash`).
+              <p className="mt-1 text-xs text-slate-300">
+                Each entry is chained to the one before it using SHA-256 verification.
               </p>
             </div>
           </div>
@@ -781,7 +789,7 @@ export function AuditProvenancePage() {
                       Embedder tier
                     </dt>
                     <dd className="mt-1 font-mono text-sm font-medium text-slate-100">
-                      {provenance.embedder.tier}
+                      {formatEmbedderTier(provenance.embedder.tier)}
                     </dd>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-[#0B1020]/60 p-3.5">
@@ -801,16 +809,16 @@ export function AuditProvenancePage() {
                     </dd>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-[#0B1020]/60 p-3.5">
-                    <dt className="text-xs font-medium text-slate-400">
+                    <dt className="text-xs font-medium text-slate-300">
                       Vector index backend
                     </dt>
                     <dd className="mt-1 font-mono text-sm font-medium text-slate-100">
-                      {provenance.vector_index.backend ?? 'Not indexed yet'}
+                      {formatIndexBackend(provenance.vector_index.backend)}
                     </dd>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-[#0B1020]/60 p-3.5">
-                    <dt className="text-xs font-medium text-slate-400">
-                      Indexed vectors (`ntotal`)
+                    <dt className="text-xs font-medium text-slate-300">
+                      Indexed vectors
                     </dt>
                     <dd className="mt-1 font-mono text-sm font-medium text-slate-100">
                       {provenance.vector_index.ntotal !== undefined
@@ -845,7 +853,7 @@ export function AuditProvenancePage() {
                   </div>
                   {provenance.change_threshold.split_used && (
                     <Badge tone="neutral">
-                      Split: {provenance.change_threshold.split_used}
+                      {formatSplitName(provenance.change_threshold.split_used)}
                     </Badge>
                   )}
                 </div>
@@ -899,9 +907,9 @@ export function AuditProvenancePage() {
                     </dd>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-[#0B1020]/60 p-3">
-                    <dt className="text-xs text-slate-400">Split used</dt>
+                    <dt className="text-xs text-slate-300">Split used</dt>
                     <dd className="mt-1 font-mono text-sm font-medium text-slate-100">
-                      {provenance.change_threshold.split_used ?? '—'}
+                      {formatSplitName(provenance.change_threshold.split_used)}
                     </dd>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-[#0B1020]/60 p-3">
@@ -1124,12 +1132,12 @@ export function AuditProvenancePage() {
                           key={name}
                           className="transition-colors hover:bg-white/[0.03]"
                         >
-                          <td className="px-4 py-2.5 font-mono text-xs text-slate-200">
-                            {name}
+                          <td className="px-4 py-2.5 text-xs font-medium text-slate-200">
+                            {name.replace(/_/g, '-')}
                           </td>
                           <td className="px-4 py-2.5">
                             {notInstalled ? (
-                              <Badge tone="neutral">not_installed</Badge>
+                              <Badge tone="neutral">Not installed</Badge>
                             ) : (
                               <span className="font-mono text-xs text-[#2DD4BF]">
                                 {version}
@@ -1178,11 +1186,11 @@ function AuditLogRow({ entry, copiedKey, onCopy }: AuditLogRowProps) {
       </td>
 
       <td className="px-4 py-3.5">
-        <div className="font-mono text-xs font-medium text-slate-100">
-          {entry.event_type}
+        <div className="text-xs font-medium text-slate-100">
+          {formatAuditEventType(entry.event_type)}
         </div>
-        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-          <span>actor: {entry.actor}</span>
+        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-300">
+          <span>Actor: {entry.actor}</span>
           {payloadChangeType && (
             <Badge tone="neutral" className="px-2 py-0.5 text-[11px]">
               {formatChangeType(payloadChangeType)}
@@ -1198,13 +1206,13 @@ function AuditLogRow({ entry, copiedKey, onCopy }: AuditLogRowProps) {
               {entry.entity_id}
             </span>
             {entry.entity_type && (
-              <div className="mt-0.5 text-[11px] text-slate-400">
-                {entry.entity_type}
+              <div className="mt-0.5 text-[11px] text-slate-300">
+                {formatEntityType(entry.entity_type)}
               </div>
             )}
           </div>
         ) : (
-          <span className="text-slate-400">—</span>
+          <span className="text-slate-300">—</span>
         )}
       </td>
 
@@ -1247,7 +1255,7 @@ function AuditLogRow({ entry, copiedKey, onCopy }: AuditLogRowProps) {
               <>
                 <code
                   className="font-mono text-xs text-slate-200"
-                  title={`entry_hash: ${entry.entry_hash}\nprev_hash: ${entry.prev_hash ?? '—'}`}
+                  title={`Entry hash: ${entry.entry_hash}\nPrevious entry hash: ${entry.prev_hash ?? '—'}`}
                 >
                   {truncateHash(entry.entry_hash, 12, 6)}
                 </code>

@@ -29,6 +29,11 @@ import {
 import type { AuditLogEntry, AuditProvenanceResponse } from '../types/audit'
 import type { EvaluationReportResponse } from '../types/evaluation'
 import type { SystemInfoResponse } from '../types/system'
+import {
+  formatAuditEventType,
+  formatEmbedderTier,
+  formatIndexBackend,
+} from '../utils/changeLabels'
 
 interface DashboardPageProps {
   systemInfo: SystemInfoResponse | null
@@ -212,7 +217,7 @@ export function DashboardPage({
             <StatCard
               label="Indexed Tiles"
               value={systemInfo ? systemInfo.tile_count : '—'}
-              subtext={systemInfo ? `${indexBackend} index` : 'SQLite uninitialized'}
+              subtext={systemInfo ? `${formatIndexBackend(indexBackend)} index` : 'SQLite uninitialized'}
               icon={<Database className="h-5 w-5" />}
               tone="teal"
             />
@@ -267,15 +272,15 @@ export function DashboardPage({
 
             <dl className="divide-y divide-white/10 text-xs">
               <div className="flex justify-between py-2.5">
-                <dt className="text-slate-400">Embedder tier</dt>
+                <dt className="text-slate-300">Embedder tier</dt>
                 <dd className="font-mono text-slate-100">
-                  {systemInfo?.active_embedder_tier ?? '—'}
+                  {formatEmbedderTier(systemInfo?.active_embedder_tier)}
                 </dd>
               </div>
               <div className="flex justify-between py-2.5">
-                <dt className="text-slate-400">Index backend</dt>
+                <dt className="text-slate-300">Index backend</dt>
                 <dd className="font-mono text-slate-100">
-                  {indexBackend} ({provenance?.vector_index?.ntotal ?? systemInfo?.tile_count ?? 0} vectors)
+                  {formatIndexBackend(indexBackend)} ({provenance?.vector_index?.ntotal ?? systemInfo?.tile_count ?? 0} vectors)
                 </dd>
               </div>
               <div className="flex justify-between py-2.5">
@@ -335,8 +340,8 @@ export function DashboardPage({
                 <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-semibold text-slate-100">
-                        {entry.event_type}
+                      <span className="font-medium text-slate-100">
+                        {formatAuditEventType(entry.event_type)}
                       </span>
                       {entry.entity_id && (
                         <span className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">

@@ -30,20 +30,20 @@ export function StatCard({
   className = '',
 }: StatCardProps) {
   return (
-    <GlassCard className={`p-6 ${className}`.trim()}>
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0 space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+    <GlassCard className={`p-5 ${className}`.trim()}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 space-y-2">
+          <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
             {label}
           </p>
           <p
-            className={`truncate text-2xl font-semibold text-slate-50 ${
+            className={`text-lg font-semibold leading-tight text-slate-50 xl:text-xl ${
               mono ? 'font-mono tabular-nums' : ''
             }`}
           >
             {value}
           </p>
-          {subtext && <p className="text-xs text-slate-400">{subtext}</p>}
+          {subtext && <p className="text-xs leading-snug text-slate-300">{subtext}</p>}
         </div>
         {icon && (
           <div

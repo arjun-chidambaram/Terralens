@@ -42,6 +42,7 @@ import {
   formatCellName,
   formatChangeType,
   formatConfounderPlainLanguage,
+  formatFeedbackMethod,
   formatProcessingStepPlainLanguage,
   formatShortDate,
   formatSignalPlainLanguage,
@@ -367,7 +368,7 @@ export function ReviewQueuePage() {
                 icon={<Sparkles className="h-3.5 w-3.5" />}
               >
                 {feedbackActive
-                  ? `Rocchio re-ranking active (${queueData.feedback_method})`
+                  ? `Feedback re-ranking active (${formatFeedbackMethod(queueData.feedback_method)})`
                   : 'Base confidence order'}
               </Badge>
             )}

@@ -513,8 +513,8 @@ export function ChangeExplorerPage() {
                 onClick={() => setShowSuppressed((prev) => !prev)}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
                   showSuppressed
-                    ? 'border-[#F59E0B] bg-[#F59E0B]/30'
-                    : 'border-white/20 bg-white/10'
+                    ? 'border-[#FBBF24] bg-[#F59E0B]'
+                    : 'border-white/30 bg-white/15'
                 }`}
               >
                 <span className="visually-hidden">Show suppressed false alarms</span>
@@ -522,8 +522,8 @@ export function ChangeExplorerPage() {
                   aria-hidden="true"
                   className={`inline-block h-4 w-4 rounded-full transition-transform ${
                     showSuppressed
-                      ? 'translate-x-5.5 bg-[#F59E0B]'
-                      : 'translate-x-1 bg-slate-300'
+                      ? 'translate-x-5.5 bg-[#0B1020]'
+                      : 'translate-x-1 bg-slate-100'
                   }`}
                 />
               </button>

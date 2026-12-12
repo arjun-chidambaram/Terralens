@@ -1,56 +1,157 @@
 # TerraLens
 
-Offline system for semantic retrieval and multi-temporal change analysis of satellite imagery.
+Offline semantic retrieval and multi-temporal change analysis workbench for satellite imagery (CPU-only, local SQLite + local files, zero runtime internet calls).
 
-## Stack & Environment
+> [!NOTE]
+> All bundled imagery, metadata, and evaluation benchmarks belong to the **Synthetic demo archive** (`data/scenes/`, `1024x1024 px` @ `6.0 m/px`, `EPSG:32643`, `8` acquisitions, `200` tiles).
 
-- **Python:** 3.12 (CPU-only; verified on Python 3.12.10 on Windows)
-- **Backend:** FastAPI, Uvicorn, SQLite (`scenes`, `tiles`, `change_candidates`, append-only `audit_log`), `rasterio`, `numpy`, `scikit-image`, `scikit-learn`, `faiss-cpu`
-- **Frontend:** React + Vite + TypeScript + Tailwind CSS v4, Framer Motion, self-hosted `Inter` and `JetBrains Mono` fonts
+---
 
-## Architecture Principles
+## Architecture
 
-- **Zero runtime network usage:** No CDNs, Google Fonts, online map tiles, or external APIs. Self-hosted fonts (`Inter`, `JetBrains Mono`) and bundled icons only.
-- **CPU-only execution:** Designed for local CPU environments (8 GB RAM budget) with graceful fallbacks when ML model weights are absent.
-- **Honest telemetry & evaluation:** Startup performs one bounded 2s TCP check to report `OFFLINE` or `ONLINE` accurately. Metrics are only shown after computation by `scripts/eval.py`.
-- **Append-only provenance:** SQLite `audit_log` enforces immutability via `BEFORE UPDATE` and `BEFORE DELETE` triggers.
+```mermaid
+flowchart LR
+    Scenes["GeoTIFF Scenes (data/scenes)"] --> Ingest["Ingest & Tiler (256px, 32px overlap)"]
+    Ingest --> Thumbnails["RGB Thumbnails (data/thumbnails)"]
+    Ingest --> Embedder["Embedder (Tier A RemoteCLIP -> Tier B OpenCLIP -> Tier C 64d)"]
+    Embedder --> Index["Vector Index (FAISS HNSW / NumPy fallback)"]
+    Ingest --> SQLite["SQLite Store (scenes, tiles, candidates, append-only audit_log)"]
+    Index --> Retrieval["Retrieval & Discovery API (/search, /discovery)"]
+    Scenes --> Change["Multi-Temporal Change Engine (/change)"]
+    Change --> SQLite
+    Retrieval --> API["FastAPI Backend (backend/main.py)"]
+    Change --> API
+    SQLite --> API
+    API --> UI["Offline React + Vite UI (frontend/dist, self-hosted fonts & CRS.Simple Leaflet)"]
+```
 
-## Directory Layout
+---
 
-- `backend/` — FastAPI service, SQLite schema, system telemetry, static UI serving
-- `frontend/` — Vite + React + TypeScript + Tailwind CSS application shell
-- `scripts/` — Cross-platform task runner (`tasks.py`) and evaluation runner (`eval.py`)
-- `data/` — Local SQLite database and imagery archive
-- `models/` — Local model weights
-- `reports/` — Computed evaluation outputs
-- `tests/` — Automated backend & integration tests
+## Setup on Windows (Python 3.12 + `.venv` + `scripts/tasks.py`)
 
-## Commands (Cross-Platform)
-
-Use `scripts/tasks.py` on Windows (no GNU `make` required), Linux, or macOS:
+GNU `make` is not required on Windows. All lifecycle commands run through `scripts/tasks.py` (with equivalent targets in `Makefile` for Linux/macOS):
 
 ```powershell
-# Windows (using Python 3.12)
-python scripts/tasks.py setup     # Create .venv, install requirements.txt and frontend npm dependencies
-python scripts/tasks.py build-ui  # Build Vite frontend into frontend/dist
-python scripts/tasks.py run       # Build UI and launch FastAPI on http://127.0.0.1:8000
-python scripts/tasks.py test      # Run pytest suite
-python scripts/tasks.py eval      # Run evaluation script
+# 1. Create .venv, install pinned Python deps, and install frontend deps
+python scripts/tasks.py setup
+
+# 2. Build the production frontend bundle into frontend/dist/
+.\.venv\Scripts\python.exe scripts/tasks.py build-ui
+
+# 3. Run the FastAPI server (serves API + built frontend/dist/)
+.\.venv\Scripts\python.exe scripts/tasks.py run --skip-build
+
+# 4. Run the full pytest test suite
+.\.venv\Scripts\python.exe scripts/tasks.py test
+
+# 5. Run the offline evaluation suite (writes reports/evaluation.md and reports/evaluation.json)
+.\.venv\Scripts\python.exe scripts/tasks.py eval
 ```
 
-Optional flags for `run` and `test`:
+---
+
+## Offline Packaging (`wheels/`, `models/`, `frontend/dist/`)
+
+To air-gap TerraLens onto an offline Windows/Linux host:
+
+1. **Python `wheels/` folder** (on a build machine with internet):
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip download -r requirements.txt -d wheels
+   ```
+   Install offline on the target host:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install --no-index --find-links wheels -r requirements.txt
+   ```
+2. **UI bundle (`frontend/dist/`)**: Build once with `scripts/tasks.py build-ui` (embeds Inter & JetBrains Mono variable `.woff2` fonts via `@fontsource-variable` and local Leaflet assets, with zero CDN URLs or online basemaps) and copy `frontend/dist/` alongside `backend/`, `scripts/`, `data/`, and `models/`.
+3. **Optional vision-language weights (`models/`)**: Copy local checkpoints into `./models/` (details below). Without external weights, Tier (c) handcrafted embeddings run with zero downloads.
+4. **Verify air-gapped behavior**: Run the self-test (patches `socket` to block all non-loopback network connections and scans `frontend/dist/`):
+   ```powershell
+   .\.venv\Scripts\python.exe scripts/selftest.py
+   ```
+
+---
+
+## Ingesting New Imagery
+
+- **Full archive build / rebuild** (drops and rebuilds `tiles`, `scenes`, and vector index):
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/ingest.py
+  ```
+- **Incremental ingestion without rebuilding the index** (`scripts/ingest_new.py` checks source `sha256`, skips already-ingested scenes, and appends new vectors into the existing index):
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/ingest_new.py --scenes path\to\new_scene.tif
+  ```
+  Optional path overrides accepted by both CLIs: `--scenes-dir`, `--db`, `--thumbnails-dir`, `--index-dir`, `--models-dir`, `--reports-dir`.
+
+---
+
+## Model Weights (`RemoteCLIP` / `GeoRSCLIP` / `OpenCLIP`)
+
+`backend/ingest/embedder.py` checks `./models/` in strict priority order at startup and never triggers network downloads:
+
+| Tier | Identifier | Expected Checkpoint Pattern in `./models/` |
+|---|---|---|
+| Tier (a) | `tier_a_remoteclip` | `*remoteclip*.pt` or `*georsclip*.pt` (`ViT-B-32`, `RN50`, `ViT-B-16`, or `ViT-L-14` via `open_clip`) |
+| Tier (b) | `tier_b_openclip` | Any other `.pt`, `.pth`, `.bin`, or `.safetensors` OpenCLIP checkpoint |
+| Tier (c) | `tier_c_handcrafted` | Built-in deterministic 64-dim spectral/NDVI/NDWI/texture/concept embedder |
+
+See [models/MODELS.md](models/MODELS.md) for registry details.
+
+**What changes when RemoteCLIP / GeoRSCLIP weights (plus `torch` CPU and `open_clip_torch`) are placed in `./models/`:**
+1. Startup switches automatically from `tier_c_handcrafted` (`64`-dim keyword/concept fallback) to true vision-language CLIP embeddings for free-text queries, image-to-tile queries, clustering, and change evidence embeddings.
+2. Free-text search generalizes beyond the Tier (c) keyword concept vocabulary.
+3. Because `VectorIndex` persists the embedder tier/dimension in `index_meta.json` and refuses to mix embeddings from different tiers, you **must** rebuild the index once via `scripts/ingest.py` after adding weights.
+
+---
+
+## Running Evaluation
 
 ```powershell
-python scripts/tasks.py run --skip-build --port 8000
-python scripts/tasks.py test -k network
+.\.venv\Scripts\python.exe scripts/tasks.py eval
 ```
 
-On Linux/macOS with GNU `make` installed, `Makefile` delegates directly to `scripts/tasks.py`:
+Outputs [reports/evaluation.md](reports/evaluation.md) and [reports/evaluation.json](reports/evaluation.json) with retrieval Recall@K / nDCG@10 (`6` queries), `TEST`-split region-level change metrics using the fixed `VAL`-calibrated threshold (`0.42`), single-toggle ablation across `TEST` and `ALL` scopes, p50/p95 query latencies (`n=54` text + `n=54` image queries), change analysis timings, storage footprint, and machine specs.
 
-```bash
-make setup
-make build-ui
-make run
-make test
-make eval
-```
+---
+
+## Licences
+
+| Component | Package | Licence |
+|---|---|---|
+| Backend Web Framework | `fastapi`, `pydantic`, `pytest`, `faiss-cpu` | `MIT` |
+| ASGI Server / HTTP Client | `uvicorn`, `httpx` | `BSD-3-Clause` |
+| Multipart Uploads | `python-multipart` | `Apache-2.0` |
+| Geospatial & Numerics | `rasterio`, `scikit-learn`, `psutil` | `BSD-3-Clause` |
+| Array / Scientific Stack | `numpy`, `scipy`, `scikit-image` | `BSD-3-Clause` (NumPy includes bundled `0BSD`/`MIT`/`Zlib`/`CC0-1.0` notices) |
+| Imaging | `pillow` | `MIT-CMU` |
+| Frontend UI & Charts | `react`, `react-dom`, `react-router-dom`, `recharts`, `framer-motion`, `tailwindcss`, `vite` | `MIT` |
+| Map Viewer | `leaflet` | `BSD-2-Clause` |
+| Icons | `lucide-react` | `ISC` |
+| Self-Hosted Fonts | `@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono` | `OFL-1.1` |
+
+---
+
+## HONEST LIMITATIONS
+
+Measured directly from [reports/evaluation.md](reports/evaluation.md) and [reports/evaluation.json](reports/evaluation.json):
+
+- **Synthetic dataset only:** All `8` scenes and `200` tiles come from the offline **Synthetic demo archive** (`37.7487 km²` footprint, `301.9896 km²` multi-temporal). No real commercial or public satellite imagery was evaluated.
+- **Indicative change numbers (not an independent test set):** Detector rules and thresholds were developed alongside this synthetic archive, and the `TEST` split is tiny (`2` persistent positive changes, `1` late-change case, and `4` no-change confounder cases), so one prediction shifts percentages sharply.
+- **VAL calibration precision below target:** Calibration on the `VAL` split yielded `0.50` precision (`2/4` because negative case `nc_002` physically overlaps real change cells `r0c3`/`r1c3`), short of the `0.90` target precision, so the `0.42` VAL fallback threshold was retained.
+- **Tier (c) handcrafted embedder fallback:** No RemoteCLIP/GeoRSCLIP/OpenCLIP weights are bundled in `./models/`, so retrieval ran on `tier_c_handcrafted` (`64d`) with keyword-to-concept mapping (`nDCG@10 = 0.9112`, `Recall@10 = 0.2145`, `p50 = 9.77 ms` text / `46.64 ms` image). Arbitrary out-of-vocabulary phrases hash deterministically rather than understanding unseen semantics.
+- **Ablation steps with no measured effect on this archive:** Disabling radiometric `normalisation` or `seasonal` suppression produced `0` change across both `TEST` (`Precision 1.0000`, `Recall 1.0000`, `0` leaked) and `ALL` (`Precision 1.0000 (8/8)`, `Recall 1.0000 (8/8)`, `0/11` leaked) in the evaluation ablation table (whereas disabling `co-registration` drops `ALL` Recall to `0.7500 (6/8)`, disabling `quality masks` leaks `1/11`, and disabling `persistence` leaks `2/5` in `TEST` / `3/11` in `ALL`).
+- **UMAP not installed -> PCA fallback:** `umap-learn` is omitted (to avoid heavy JIT build/runtime dependencies on Windows Python 3.12), so the Discovery scatter falls back to `scikit-learn` `PCA` for 2D coordinates alongside `HDBSCAN` clustering.
+
+---
+
+## DEMO SCRIPT (~3 Minutes)
+
+Start the server (`.\.venv\Scripts\python.exe scripts/tasks.py run --skip-build`) and click **Demo mode** in the top bar (or walk manually):
+
+1. **Problem framing (0:20):** Explain TerraLens's offline air-gapped mission — semantic search, precision-first multi-temporal change screening, human verification, and tamper-evident audit trails without cloud calls. Observe the honest **OFFLINE** badge in the top bar.
+2. **Semantic Search (0:45):** Run `"newly built structures near a river"` and `"large vehicle concentrations on open ground"`. Note sub-`20 ms` local latency, CRS.Simple tile footprint highlights, and **Synthetic demo archive** labelling.
+3. **Change Explorer (0:50):** Inspect a confirmed persistent change (`r2c1`) with its `"first seen 2023-10-15, last clear before 2023-04-15"` bracket (masked earlier under cloud). Toggle **Show suppressed false alarms** to show an **Auto-suppressed** cloud/seasonal confounder and the late single-scene change suppressed as `"not enough later observations"`.
+4. **Review Queue (0:30):** Confirm one candidate (`A` key or **Confirm** button) and watch Rocchio feedback re-rank remaining candidates.
+5. **Audit & Provenance (0:20):** Show the hash-chained **Audit & Provenance** entry (`Each entry is chained to the one before it`). Export GeoJSON/CSV if needed.
+6. **Evaluation & Cleanup (0:25):** Show the `TEST`-split precision/recall and ablation chart driven live from `reports/evaluation.json`, then click **Reset demo decisions** (writes an audited `undo` entry without deleting audit rows).
