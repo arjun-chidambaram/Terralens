@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "calibrated_at": "2026-12-11T19:01:09.452328+00:00",
+  "split_used": "val_only",
+  "target_precision": 0.9,
+  "confidence_threshold": 0.42,
+  "val_summary": {
+    "val_positive_cases": [
+      "chg_002",
+      "chg_007"
+    ],
+    "val_negative_cases": [
+      "nc_002",
+      "nc_005"
+    ],
+    "val_positive_confidences": [
+      0.6855,
+      0.4739
+    ],
+    "val_negative_confidences": [
+      0.7335,
+      0.7965
+    ],
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6667,
+    "tp": 2,
+    "fp": 2,
+    "fn": 0,
+    "note": "val_negative_cases nc_002 (r0c3, r1c3) physically overlap localized non-val changes; fallback threshold used."
+  }
+}

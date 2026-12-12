@@ -35,15 +35,15 @@ RUN pip install --no-cache-dir -r requirements.txt \
         && pip install --no-cache-dir -r /tmp/requirements-nofaiss.txt \
         && rm -f /tmp/requirements-nofaiss.txt)
 
-RUN echo "=== [Build 0/5] Verifying Python & native library imports ===" \
-    && python -c "import rasterio, skimage, scipy, numpy, sklearn, faiss, PIL; print('imports ok')"
-
 # Copy backend, build/ingest scripts, calibrated threshold config, and compiled frontend
 COPY backend/ ./backend/
 COPY scripts/ ./scripts/
 COPY models/ ./models/
 COPY README.md ./
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
+
+RUN echo "=== [Build 0/5] Verifying Python imports and required image files ===" \
+    && python -c "from pathlib import Path; req = ['models/change_threshold.json', 'models/MODELS.md', 'backend/main.py', 'scripts/make_demo_data.py', 'scripts/ingest.py', 'scripts/evaluate.py', 'frontend/dist/index.html']; missing = [p for p in req if not Path(p).is_file()]; assert not missing, f'Missing required build files: {missing}'; import rasterio, skimage, scipy, numpy, sklearn, faiss, PIL; print('imports ok')"
 
 # Build archive, DB, vector index, persisted candidates, evaluation benchmarks, and verify outputs
 RUN mkdir -p data models reports

@@ -21,6 +21,8 @@ data/*
 !data/.gitkeep
 models/*
 !models/.gitkeep
+!models/change_threshold.json
+!models/MODELS.md
 reports/*
 !reports/.gitkeep
 

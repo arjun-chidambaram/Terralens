@@ -49,8 +49,12 @@ def test_dockerfile_dockerignore_and_render_yaml_static_review() -> None:
     assert "scripts/evaluate.py" in df_exec
     assert "[Build 1/5]" in df_exec and "[Build 5/5]" in df_exec
     assert "libexpat1" in df_exec and "libgomp1" in df_exec
-    assert "imports ok" in df_exec
+    assert "imports ok" in df_exec and "models/change_threshold.json" in df_exec
     assert "data/terralens.db" in df_exec and "rglob('*.png')" in df_exec
+
+    gi = (BASE_DIR / ".gitignore").read_text(encoding="utf-8")
+    assert "!models/change_threshold.json" in gi
+    assert "!models/MODELS.md" in gi
     assert "uvicorn backend.main:app" in df_exec
     assert "--host 0.0.0.0" in df
     assert "${PORT:-8000}" in df

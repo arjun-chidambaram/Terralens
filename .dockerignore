@@ -27,6 +27,7 @@ frontend/.vite/
 
 # Local weights excluded (keep only calibrated threshold json + registry doc)
 models/*
+!models/.gitkeep
 !models/change_threshold.json
 !models/MODELS.md
 
