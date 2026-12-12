@@ -1,0 +1,3909 @@
+{
+  "count": 200,
+  "clustering_method": "HDBSCAN",
+  "projection_method": "PCA",
+  "embedder_tier": "tier_c_handcrafted",
+  "dataset_label": "Synthetic demo archive",
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "label": "Cluster 1",
+      "count": 32,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r0c1"
+    },
+    {
+      "cluster_id": 1,
+      "label": "Cluster 2",
+      "count": 8,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r2c0"
+    },
+    {
+      "cluster_id": 2,
+      "label": "Cluster 3",
+      "count": 6,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r0c2"
+    },
+    {
+      "cluster_id": 3,
+      "label": "Cluster 4",
+      "count": 26,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r0c3"
+    },
+    {
+      "cluster_id": 4,
+      "label": "Cluster 5",
+      "count": 8,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r1c3"
+    },
+    {
+      "cluster_id": 5,
+      "label": "Cluster 6",
+      "count": 16,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r3c0"
+    },
+    {
+      "cluster_id": 6,
+      "label": "Cluster 7",
+      "count": 15,
+      "dominant_sensor": "SensorB",
+      "top_cell": "r2c3"
+    },
+    {
+      "cluster_id": 7,
+      "label": "Cluster 8",
+      "count": 8,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r3c1"
+    },
+    {
+      "cluster_id": 8,
+      "label": "Cluster 9",
+      "count": 16,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r3c3"
+    },
+    {
+      "cluster_id": 9,
+      "label": "Cluster 10",
+      "count": 8,
+      "dominant_sensor": "SensorB",
+      "top_cell": "r3c1"
+    },
+    {
+      "cluster_id": 10,
+      "label": "Cluster 11",
+      "count": 8,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r1c0"
+    },
+    {
+      "cluster_id": 11,
+      "label": "Cluster 12",
+      "count": 6,
+      "dominant_sensor": "SensorB",
+      "top_cell": "r3c3"
+    },
+    {
+      "cluster_id": 12,
+      "label": "Cluster 13",
+      "count": 12,
+      "dominant_sensor": "SensorB",
+      "top_cell": "r3c3"
+    },
+    {
+      "cluster_id": -1,
+      "label": "Outlier / noise",
+      "count": 31,
+      "dominant_sensor": "SensorA",
+      "top_cell": "r0c0"
+    }
+  ],
+  "points": [
+    {
+      "tile_id": "scene_001_r00c00",
+      "scene_id": "scene_001",
+      "cell_id": "r0c0",
+      "x": -0.3104,
+      "y": -0.0679,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r00c01",
+      "scene_id": "scene_001",
+      "cell_id": "r0c1",
+      "x": -0.1184,
+      "y": 0.4271,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r00c02",
+      "scene_id": "scene_001",
+      "cell_id": "r0c2",
+      "x": 0.5829,
+      "y": -0.252,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r00c03",
+      "scene_id": "scene_001",
+      "cell_id": "r0c3",
+      "x": 0.7594,
+      "y": -0.269,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r00c04",
+      "scene_id": "scene_001",
+      "cell_id": "r0c3",
+      "x": 0.7575,
+      "y": -0.2684,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r01c00",
+      "scene_id": "scene_001",
+      "cell_id": "r1c0",
+      "x": -0.3193,
+      "y": -0.1086,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r01c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r01c01",
+      "scene_id": "scene_001",
+      "cell_id": "r1c1",
+      "x": -0.0962,
+      "y": 0.4396,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r01c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r01c02",
+      "scene_id": "scene_001",
+      "cell_id": "r1c2",
+      "x": 0.0933,
+      "y": 0.4477,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r01c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r01c03",
+      "scene_id": "scene_001",
+      "cell_id": "r1c3",
+      "x": 0.5869,
+      "y": 0.0722,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r01c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r01c04",
+      "scene_id": "scene_001",
+      "cell_id": "r1c3",
+      "x": 0.7317,
+      "y": -0.271,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r01c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r02c00",
+      "scene_id": "scene_001",
+      "cell_id": "r2c0",
+      "x": 0.0872,
+      "y": 0.2159,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r02c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r02c01",
+      "scene_id": "scene_001",
+      "cell_id": "r2c1",
+      "x": -0.1562,
+      "y": 0.365,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r02c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r02c02",
+      "scene_id": "scene_001",
+      "cell_id": "r2c2",
+      "x": -0.2409,
+      "y": -0.0933,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r02c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r02c03",
+      "scene_id": "scene_001",
+      "cell_id": "r2c3",
+      "x": -0.1401,
+      "y": -0.1746,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r02c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r02c04",
+      "scene_id": "scene_001",
+      "cell_id": "r2c3",
+      "x": -0.114,
+      "y": -0.2048,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r02c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r03c00",
+      "scene_id": "scene_001",
+      "cell_id": "r3c0",
+      "x": 0.2203,
+      "y": 0.4737,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r03c01",
+      "scene_id": "scene_001",
+      "cell_id": "r3c1",
+      "x": -0.2926,
+      "y": -0.0872,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r03c02",
+      "scene_id": "scene_001",
+      "cell_id": "r3c2",
+      "x": -0.2294,
+      "y": -0.1747,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r03c03",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "x": -0.2821,
+      "y": -0.1562,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r03c04",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "x": -0.2823,
+      "y": -0.1709,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r04c00",
+      "scene_id": "scene_001",
+      "cell_id": "r3c0",
+      "x": 0.2118,
+      "y": 0.3725,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r04c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r04c01",
+      "scene_id": "scene_001",
+      "cell_id": "r3c1",
+      "x": -0.289,
+      "y": -0.0156,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r04c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r04c02",
+      "scene_id": "scene_001",
+      "cell_id": "r3c2",
+      "x": -0.2998,
+      "y": -0.1642,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r04c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r04c03",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "x": -0.3012,
+      "y": -0.1551,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r04c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_001_r04c04",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "x": -0.302,
+      "y": -0.1672,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r04c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r00c00",
+      "scene_id": "scene_002",
+      "cell_id": "r0c0",
+      "x": -0.3648,
+      "y": -0.0643,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r00c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r00c01",
+      "scene_id": "scene_002",
+      "cell_id": "r0c1",
+      "x": -0.1344,
+      "y": 0.4339,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r00c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r00c02",
+      "scene_id": "scene_002",
+      "cell_id": "r0c2",
+      "x": 0.5529,
+      "y": -0.2496,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r00c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r00c03",
+      "scene_id": "scene_002",
+      "cell_id": "r0c3",
+      "x": 0.7558,
+      "y": -0.2688,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r00c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r00c04",
+      "scene_id": "scene_002",
+      "cell_id": "r0c3",
+      "x": 0.7557,
+      "y": -0.2687,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r00c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r01c00",
+      "scene_id": "scene_002",
+      "cell_id": "r1c0",
+      "x": -0.3485,
+      "y": -0.1002,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r01c01",
+      "scene_id": "scene_002",
+      "cell_id": "r1c1",
+      "x": -0.1608,
+      "y": 0.4232,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r01c02",
+      "scene_id": "scene_002",
+      "cell_id": "r1c2",
+      "x": 0.0453,
+      "y": 0.4303,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r01c03",
+      "scene_id": "scene_002",
+      "cell_id": "r1c3",
+      "x": 0.5684,
+      "y": 0.0903,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r01c04",
+      "scene_id": "scene_002",
+      "cell_id": "r1c3",
+      "x": 0.7292,
+      "y": -0.2726,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r02c00",
+      "scene_id": "scene_002",
+      "cell_id": "r2c0",
+      "x": 0.1116,
+      "y": 0.1781,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r02c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r02c01",
+      "scene_id": "scene_002",
+      "cell_id": "r2c1",
+      "x": -0.1886,
+      "y": 0.3715,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r02c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r02c02",
+      "scene_id": "scene_002",
+      "cell_id": "r2c2",
+      "x": -0.1849,
+      "y": -0.1082,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r02c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r02c03",
+      "scene_id": "scene_002",
+      "cell_id": "r2c3",
+      "x": -0.17,
+      "y": -0.1715,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r02c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r02c04",
+      "scene_id": "scene_002",
+      "cell_id": "r2c3",
+      "x": -0.1719,
+      "y": -0.1901,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r02c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r03c00",
+      "scene_id": "scene_002",
+      "cell_id": "r3c0",
+      "x": 0.3262,
+      "y": 0.4165,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r03c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r03c01",
+      "scene_id": "scene_002",
+      "cell_id": "r3c1",
+      "x": -0.3196,
+      "y": -0.0801,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r03c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r03c02",
+      "scene_id": "scene_002",
+      "cell_id": "r3c2",
+      "x": -0.2393,
+      "y": -0.1695,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r03c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r03c03",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "x": -0.2877,
+      "y": -0.1587,
+      "cluster_id": 11,
+      "cluster_label": "Cluster 12",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r03c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r03c04",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "x": -0.3557,
+      "y": -0.1536,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r03c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r04c00",
+      "scene_id": "scene_002",
+      "cell_id": "r3c0",
+      "x": 0.3153,
+      "y": 0.4373,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r04c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r04c01",
+      "scene_id": "scene_002",
+      "cell_id": "r3c1",
+      "x": -0.3097,
+      "y": 0.0018,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r04c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r04c02",
+      "scene_id": "scene_002",
+      "cell_id": "r3c2",
+      "x": -0.3542,
+      "y": -0.1477,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r04c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r04c03",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "x": -0.3393,
+      "y": -0.1455,
+      "cluster_id": 11,
+      "cluster_label": "Cluster 12",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r04c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_002_r04c04",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "x": -0.3534,
+      "y": -0.1544,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r04c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r00c00",
+      "scene_id": "scene_003",
+      "cell_id": "r0c0",
+      "x": -0.3101,
+      "y": -0.0679,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r00c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r00c01",
+      "scene_id": "scene_003",
+      "cell_id": "r0c1",
+      "x": -0.1186,
+      "y": 0.4271,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r00c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r00c02",
+      "scene_id": "scene_003",
+      "cell_id": "r0c2",
+      "x": 0.2383,
+      "y": -0.2089,
+      "cluster_id": 2,
+      "cluster_label": "Cluster 3",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r00c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r00c03",
+      "scene_id": "scene_003",
+      "cell_id": "r0c3",
+      "x": 0.7093,
+      "y": -0.2695,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r00c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r00c04",
+      "scene_id": "scene_003",
+      "cell_id": "r0c3",
+      "x": 0.7523,
+      "y": -0.2686,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r00c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r01c00",
+      "scene_id": "scene_003",
+      "cell_id": "r1c0",
+      "x": -0.3193,
+      "y": -0.1086,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r01c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r01c01",
+      "scene_id": "scene_003",
+      "cell_id": "r1c1",
+      "x": -0.0929,
+      "y": 0.4571,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r01c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r01c02",
+      "scene_id": "scene_003",
+      "cell_id": "r1c2",
+      "x": 0.0989,
+      "y": 0.4465,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r01c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r01c03",
+      "scene_id": "scene_003",
+      "cell_id": "r1c3",
+      "x": 0.5857,
+      "y": 0.0681,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r01c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r01c04",
+      "scene_id": "scene_003",
+      "cell_id": "r1c3",
+      "x": 0.7311,
+      "y": -0.272,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r01c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r02c00",
+      "scene_id": "scene_003",
+      "cell_id": "r2c0",
+      "x": 0.2776,
+      "y": 0.1142,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r02c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r02c01",
+      "scene_id": "scene_003",
+      "cell_id": "r2c1",
+      "x": -0.1186,
+      "y": 0.3481,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r02c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.1031,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r02c02",
+      "scene_id": "scene_003",
+      "cell_id": "r2c2",
+      "x": -0.0691,
+      "y": -0.1543,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r02c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r02c03",
+      "scene_id": "scene_003",
+      "cell_id": "r2c3",
+      "x": -0.0954,
+      "y": -0.19,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r02c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r02c04",
+      "scene_id": "scene_003",
+      "cell_id": "r2c3",
+      "x": -0.1064,
+      "y": -0.2044,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r02c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r03c00",
+      "scene_id": "scene_003",
+      "cell_id": "r3c0",
+      "x": 0.4833,
+      "y": 0.3044,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r03c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r03c01",
+      "scene_id": "scene_003",
+      "cell_id": "r3c1",
+      "x": -0.277,
+      "y": -0.0987,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r03c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0149,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r03c02",
+      "scene_id": "scene_003",
+      "cell_id": "r3c2",
+      "x": -0.1104,
+      "y": -0.2128,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r03c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r03c03",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "x": -0.2395,
+      "y": -0.171,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r03c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r03c04",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "x": -0.2822,
+      "y": -0.171,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r03c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r04c00",
+      "scene_id": "scene_003",
+      "cell_id": "r3c0",
+      "x": 0.4723,
+      "y": 0.2128,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r04c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r04c01",
+      "scene_id": "scene_003",
+      "cell_id": "r3c1",
+      "x": -0.2732,
+      "y": -0.0209,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r04c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r04c02",
+      "scene_id": "scene_003",
+      "cell_id": "r3c2",
+      "x": -0.2996,
+      "y": -0.1643,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r04c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r04c03",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "x": -0.301,
+      "y": -0.1552,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r04c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_003_r04c04",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "x": -0.3017,
+      "y": -0.1674,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r04c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r00c00",
+      "scene_id": "scene_004",
+      "cell_id": "r0c0",
+      "x": -0.2697,
+      "y": -0.0703,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r00c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r00c01",
+      "scene_id": "scene_004",
+      "cell_id": "r0c1",
+      "x": -0.0569,
+      "y": 0.4487,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r00c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r00c02",
+      "scene_id": "scene_004",
+      "cell_id": "r0c2",
+      "x": 0.2703,
+      "y": -0.2132,
+      "cluster_id": 2,
+      "cluster_label": "Cluster 3",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r00c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r00c03",
+      "scene_id": "scene_004",
+      "cell_id": "r0c3",
+      "x": 0.7133,
+      "y": -0.2696,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r00c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r00c04",
+      "scene_id": "scene_004",
+      "cell_id": "r0c3",
+      "x": 0.7546,
+      "y": -0.2686,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r00c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r01c00",
+      "scene_id": "scene_004",
+      "cell_id": "r1c0",
+      "x": -0.2742,
+      "y": -0.0993,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r01c01",
+      "scene_id": "scene_004",
+      "cell_id": "r1c1",
+      "x": -0.089,
+      "y": 0.4281,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r01c02",
+      "scene_id": "scene_004",
+      "cell_id": "r1c2",
+      "x": 0.1302,
+      "y": 0.4513,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r01c03",
+      "scene_id": "scene_004",
+      "cell_id": "r1c3",
+      "x": 0.5786,
+      "y": 0.0552,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r01c04",
+      "scene_id": "scene_004",
+      "cell_id": "r1c3",
+      "x": 0.7314,
+      "y": -0.2725,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r02c00",
+      "scene_id": "scene_004",
+      "cell_id": "r2c0",
+      "x": 0.125,
+      "y": 0.182,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r02c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r02c01",
+      "scene_id": "scene_004",
+      "cell_id": "r2c1",
+      "x": -0.156,
+      "y": 0.3842,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r02c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r02c02",
+      "scene_id": "scene_004",
+      "cell_id": "r2c2",
+      "x": -0.1004,
+      "y": -0.0576,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r02c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r02c03",
+      "scene_id": "scene_004",
+      "cell_id": "r2c3",
+      "x": -0.1581,
+      "y": -0.174,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r02c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r02c04",
+      "scene_id": "scene_004",
+      "cell_id": "r2c3",
+      "x": -0.1599,
+      "y": -0.1926,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r02c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r03c00",
+      "scene_id": "scene_004",
+      "cell_id": "r3c0",
+      "x": 0.3845,
+      "y": 0.3792,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r03c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r03c01",
+      "scene_id": "scene_004",
+      "cell_id": "r3c1",
+      "x": -0.3253,
+      "y": -0.0843,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r03c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r03c02",
+      "scene_id": "scene_004",
+      "cell_id": "r3c2",
+      "x": -0.2076,
+      "y": -0.1795,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r03c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r03c03",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "x": -0.2855,
+      "y": -0.1598,
+      "cluster_id": 11,
+      "cluster_label": "Cluster 12",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r03c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r03c04",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "x": -0.356,
+      "y": -0.1534,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r03c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r04c00",
+      "scene_id": "scene_004",
+      "cell_id": "r3c0",
+      "x": 0.3653,
+      "y": 0.4088,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r04c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r04c01",
+      "scene_id": "scene_004",
+      "cell_id": "r3c1",
+      "x": -0.3212,
+      "y": -0.0197,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r04c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r04c02",
+      "scene_id": "scene_004",
+      "cell_id": "r3c2",
+      "x": -0.3542,
+      "y": -0.1507,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r04c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r04c03",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "x": -0.3402,
+      "y": -0.146,
+      "cluster_id": 11,
+      "cluster_label": "Cluster 12",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r04c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_004_r04c04",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "x": -0.3537,
+      "y": -0.154,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r04c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r00c00",
+      "scene_id": "scene_005",
+      "cell_id": "r0c0",
+      "x": -0.31,
+      "y": -0.0678,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r00c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r00c01",
+      "scene_id": "scene_005",
+      "cell_id": "r0c1",
+      "x": -0.1184,
+      "y": 0.4271,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r00c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r00c02",
+      "scene_id": "scene_005",
+      "cell_id": "r0c2",
+      "x": 0.2337,
+      "y": -0.2099,
+      "cluster_id": 2,
+      "cluster_label": "Cluster 3",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r00c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r00c03",
+      "scene_id": "scene_005",
+      "cell_id": "r0c3",
+      "x": 0.7141,
+      "y": -0.2686,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r00c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r00c04",
+      "scene_id": "scene_005",
+      "cell_id": "r0c3",
+      "x": 0.75,
+      "y": -0.2716,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r00c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r01c00",
+      "scene_id": "scene_005",
+      "cell_id": "r1c0",
+      "x": -0.3193,
+      "y": -0.1086,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r01c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r01c01",
+      "scene_id": "scene_005",
+      "cell_id": "r1c1",
+      "x": -0.0925,
+      "y": 0.4573,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r01c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r01c02",
+      "scene_id": "scene_005",
+      "cell_id": "r1c2",
+      "x": 0.0688,
+      "y": 0.3948,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r01c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0649,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r01c03",
+      "scene_id": "scene_005",
+      "cell_id": "r1c3",
+      "x": 0.3772,
+      "y": 0.0847,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r01c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r01c04",
+      "scene_id": "scene_005",
+      "cell_id": "r1c3",
+      "x": 0.5052,
+      "y": -0.2588,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r01c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r02c00",
+      "scene_id": "scene_005",
+      "cell_id": "r2c0",
+      "x": 0.0872,
+      "y": 0.2149,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r02c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r02c01",
+      "scene_id": "scene_005",
+      "cell_id": "r2c1",
+      "x": -0.1501,
+      "y": 0.3736,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r02c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r02c02",
+      "scene_id": "scene_005",
+      "cell_id": "r2c2",
+      "x": -0.2212,
+      "y": -0.0312,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r02c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r02c03",
+      "scene_id": "scene_005",
+      "cell_id": "r2c3",
+      "x": -0.1399,
+      "y": -0.1746,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r02c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r02c04",
+      "scene_id": "scene_005",
+      "cell_id": "r2c3",
+      "x": -0.114,
+      "y": -0.2048,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r02c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r03c00",
+      "scene_id": "scene_005",
+      "cell_id": "r3c0",
+      "x": 0.2207,
+      "y": 0.4744,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r03c01",
+      "scene_id": "scene_005",
+      "cell_id": "r3c1",
+      "x": -0.2964,
+      "y": -0.0915,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r03c02",
+      "scene_id": "scene_005",
+      "cell_id": "r3c2",
+      "x": -0.2381,
+      "y": -0.1789,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0441,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r03c03",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "x": -0.2832,
+      "y": -0.1607,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0002,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r03c04",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "x": -0.2824,
+      "y": -0.171,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r04c00",
+      "scene_id": "scene_005",
+      "cell_id": "r3c0",
+      "x": 0.2122,
+      "y": 0.3719,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r04c01",
+      "scene_id": "scene_005",
+      "cell_id": "r3c1",
+      "x": -0.2911,
+      "y": -0.0188,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r04c02",
+      "scene_id": "scene_005",
+      "cell_id": "r3c2",
+      "x": -0.3121,
+      "y": -0.1687,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0441,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r04c03",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "x": -0.3021,
+      "y": -0.1596,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0002,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_005_r04c04",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "x": -0.3018,
+      "y": -0.1673,
+      "cluster_id": 8,
+      "cluster_label": "Cluster 9",
+      "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r00c00",
+      "scene_id": "scene_006",
+      "cell_id": "r0c0",
+      "x": -0.3642,
+      "y": -0.0622,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r00c01",
+      "scene_id": "scene_006",
+      "cell_id": "r0c1",
+      "x": -0.0784,
+      "y": 0.4716,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r00c02",
+      "scene_id": "scene_006",
+      "cell_id": "r0c2",
+      "x": 0.2325,
+      "y": -0.2098,
+      "cluster_id": 2,
+      "cluster_label": "Cluster 3",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r00c03",
+      "scene_id": "scene_006",
+      "cell_id": "r0c3",
+      "x": 0.7061,
+      "y": -0.2681,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r00c04",
+      "scene_id": "scene_006",
+      "cell_id": "r0c3",
+      "x": 0.7445,
+      "y": -0.2722,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r01c00",
+      "scene_id": "scene_006",
+      "cell_id": "r1c0",
+      "x": -0.3489,
+      "y": -0.0986,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r01c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r01c01",
+      "scene_id": "scene_006",
+      "cell_id": "r1c1",
+      "x": -0.1603,
+      "y": 0.4241,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r01c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r01c02",
+      "scene_id": "scene_006",
+      "cell_id": "r1c2",
+      "x": 0.1115,
+      "y": 0.4521,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r01c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r01c03",
+      "scene_id": "scene_006",
+      "cell_id": "r1c3",
+      "x": 0.3734,
+      "y": 0.1158,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r01c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r01c04",
+      "scene_id": "scene_006",
+      "cell_id": "r1c3",
+      "x": 0.4992,
+      "y": -0.2584,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r01c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r02c00",
+      "scene_id": "scene_006",
+      "cell_id": "r2c0",
+      "x": 0.1012,
+      "y": 0.1737,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r02c01",
+      "scene_id": "scene_006",
+      "cell_id": "r2c1",
+      "x": -0.1728,
+      "y": 0.3858,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r02c02",
+      "scene_id": "scene_006",
+      "cell_id": "r2c2",
+      "x": -0.2358,
+      "y": -0.04,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0847,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r02c03",
+      "scene_id": "scene_006",
+      "cell_id": "r2c3",
+      "x": -0.1677,
+      "y": -0.1758,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0057,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r02c04",
+      "scene_id": "scene_006",
+      "cell_id": "r2c3",
+      "x": -0.1593,
+      "y": -0.1932,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r03c00",
+      "scene_id": "scene_006",
+      "cell_id": "r3c0",
+      "x": 0.332,
+      "y": 0.4137,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r03c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r03c01",
+      "scene_id": "scene_006",
+      "cell_id": "r3c1",
+      "x": -0.3204,
+      "y": -0.0849,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r03c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r03c02",
+      "scene_id": "scene_006",
+      "cell_id": "r3c2",
+      "x": -0.2335,
+      "y": -0.1745,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r03c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r03c03",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "x": -0.2854,
+      "y": -0.1599,
+      "cluster_id": 11,
+      "cluster_label": "Cluster 12",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r03c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r03c04",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "x": -0.3553,
+      "y": -0.1538,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r03c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r04c00",
+      "scene_id": "scene_006",
+      "cell_id": "r3c0",
+      "x": 0.3222,
+      "y": 0.4363,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r04c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r04c01",
+      "scene_id": "scene_006",
+      "cell_id": "r3c1",
+      "x": -0.3171,
+      "y": -0.0132,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r04c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r04c02",
+      "scene_id": "scene_006",
+      "cell_id": "r3c2",
+      "x": -0.3539,
+      "y": -0.1509,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r04c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r04c03",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "x": -0.339,
+      "y": -0.1457,
+      "cluster_id": 11,
+      "cluster_label": "Cluster 12",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r04c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_006_r04c04",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "x": -0.3535,
+      "y": -0.1544,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r04c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r00c00",
+      "scene_id": "scene_007",
+      "cell_id": "r0c0",
+      "x": -0.3096,
+      "y": -0.0679,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r00c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r00c01",
+      "scene_id": "scene_007",
+      "cell_id": "r0c1",
+      "x": -0.0452,
+      "y": 0.4844,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r00c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r00c02",
+      "scene_id": "scene_007",
+      "cell_id": "r0c2",
+      "x": 0.2384,
+      "y": -0.209,
+      "cluster_id": 2,
+      "cluster_label": "Cluster 3",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r00c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r00c03",
+      "scene_id": "scene_007",
+      "cell_id": "r0c3",
+      "x": 0.7093,
+      "y": -0.267,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r00c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r00c04",
+      "scene_id": "scene_007",
+      "cell_id": "r0c3",
+      "x": 0.745,
+      "y": -0.2715,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r00c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r01c00",
+      "scene_id": "scene_007",
+      "cell_id": "r1c0",
+      "x": -0.3192,
+      "y": -0.1086,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r01c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r01c01",
+      "scene_id": "scene_007",
+      "cell_id": "r1c1",
+      "x": -0.0924,
+      "y": 0.4573,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r01c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r01c02",
+      "scene_id": "scene_007",
+      "cell_id": "r1c2",
+      "x": 0.1461,
+      "y": 0.4662,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r01c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r01c03",
+      "scene_id": "scene_007",
+      "cell_id": "r1c3",
+      "x": 0.3852,
+      "y": 0.1027,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r01c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r01c04",
+      "scene_id": "scene_007",
+      "cell_id": "r1c3",
+      "x": 0.5119,
+      "y": -0.2588,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r01c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r02c00",
+      "scene_id": "scene_007",
+      "cell_id": "r2c0",
+      "x": 0.2779,
+      "y": 0.1144,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r02c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r02c01",
+      "scene_id": "scene_007",
+      "cell_id": "r2c1",
+      "x": -0.1418,
+      "y": 0.3701,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r02c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r02c02",
+      "scene_id": "scene_007",
+      "cell_id": "r2c2",
+      "x": -0.0816,
+      "y": -0.0676,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r02c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r02c03",
+      "scene_id": "scene_007",
+      "cell_id": "r2c3",
+      "x": -0.1423,
+      "y": -0.1691,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r02c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r02c04",
+      "scene_id": "scene_007",
+      "cell_id": "r2c3",
+      "x": -0.1147,
+      "y": -0.1967,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r02c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r03c00",
+      "scene_id": "scene_007",
+      "cell_id": "r3c0",
+      "x": 0.4835,
+      "y": 0.3035,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r03c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r03c01",
+      "scene_id": "scene_007",
+      "cell_id": "r3c1",
+      "x": -0.2814,
+      "y": -0.097,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r03c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r03c02",
+      "scene_id": "scene_007",
+      "cell_id": "r3c2",
+      "x": -0.1774,
+      "y": -0.1946,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r03c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r03c03",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "x": -0.2322,
+      "y": -0.1653,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r03c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r03c04",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "x": -0.299,
+      "y": -0.1635,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r03c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r04c00",
+      "scene_id": "scene_007",
+      "cell_id": "r3c0",
+      "x": 0.4724,
+      "y": 0.2124,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r04c00.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r04c01",
+      "scene_id": "scene_007",
+      "cell_id": "r3c1",
+      "x": -0.2754,
+      "y": -0.0241,
+      "cluster_id": 7,
+      "cluster_label": "Cluster 8",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r04c01.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r04c02",
+      "scene_id": "scene_007",
+      "cell_id": "r3c2",
+      "x": -0.3297,
+      "y": -0.1613,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r04c02.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r04c03",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "x": -0.269,
+      "y": -0.1572,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r04c03.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_007_r04c04",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "x": -0.292,
+      "y": -0.1659,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r04c04.webp",
+      "sensor": "SensorA",
+      "captured_at": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r00c00",
+      "scene_id": "scene_008",
+      "cell_id": "r0c0",
+      "x": -0.3643,
+      "y": -0.0629,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r00c01",
+      "scene_id": "scene_008",
+      "cell_id": "r0c1",
+      "x": -0.0784,
+      "y": 0.4718,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r00c02",
+      "scene_id": "scene_008",
+      "cell_id": "r0c2",
+      "x": 0.2397,
+      "y": -0.2106,
+      "cluster_id": 2,
+      "cluster_label": "Cluster 3",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r00c03",
+      "scene_id": "scene_008",
+      "cell_id": "r0c3",
+      "x": 0.7011,
+      "y": -0.2725,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r00c04",
+      "scene_id": "scene_008",
+      "cell_id": "r0c3",
+      "x": 0.7428,
+      "y": -0.2722,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r01c00",
+      "scene_id": "scene_008",
+      "cell_id": "r1c0",
+      "x": -0.3486,
+      "y": -0.101,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r01c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r01c01",
+      "scene_id": "scene_008",
+      "cell_id": "r1c1",
+      "x": -0.1605,
+      "y": 0.4232,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r01c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r01c02",
+      "scene_id": "scene_008",
+      "cell_id": "r1c2",
+      "x": 0.0973,
+      "y": 0.4517,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r01c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r01c03",
+      "scene_id": "scene_008",
+      "cell_id": "r1c3",
+      "x": 0.3628,
+      "y": 0.0999,
+      "cluster_id": 4,
+      "cluster_label": "Cluster 5",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r01c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r01c04",
+      "scene_id": "scene_008",
+      "cell_id": "r1c3",
+      "x": 0.5013,
+      "y": -0.2584,
+      "cluster_id": 3,
+      "cluster_label": "Cluster 4",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r01c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r02c00",
+      "scene_id": "scene_008",
+      "cell_id": "r2c0",
+      "x": 0.1374,
+      "y": 0.1756,
+      "cluster_id": 1,
+      "cluster_label": "Cluster 2",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r02c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r02c01",
+      "scene_id": "scene_008",
+      "cell_id": "r2c1",
+      "x": -0.178,
+      "y": 0.3714,
+      "cluster_id": 0,
+      "cluster_label": "Cluster 1",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r02c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r02c02",
+      "scene_id": "scene_008",
+      "cell_id": "r2c2",
+      "x": -0.1087,
+      "y": -0.0789,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r02c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r02c03",
+      "scene_id": "scene_008",
+      "cell_id": "r2c3",
+      "x": -0.166,
+      "y": -0.1721,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r02c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r02c04",
+      "scene_id": "scene_008",
+      "cell_id": "r2c3",
+      "x": -0.1725,
+      "y": -0.1893,
+      "cluster_id": 6,
+      "cluster_label": "Cluster 7",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r02c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r03c00",
+      "scene_id": "scene_008",
+      "cell_id": "r3c0",
+      "x": 0.3793,
+      "y": 0.3815,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r03c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r03c01",
+      "scene_id": "scene_008",
+      "cell_id": "r3c1",
+      "x": -0.3234,
+      "y": -0.0847,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r03c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r03c02",
+      "scene_id": "scene_008",
+      "cell_id": "r3c2",
+      "x": -0.2147,
+      "y": -0.1781,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r03c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r03c03",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "x": -0.2641,
+      "y": -0.1199,
+      "cluster_id": -1,
+      "cluster_label": "Outlier / noise",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r03c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r03c04",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "x": -0.3528,
+      "y": -0.1325,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r03c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r04c00",
+      "scene_id": "scene_008",
+      "cell_id": "r3c0",
+      "x": 0.3582,
+      "y": 0.4104,
+      "cluster_id": 5,
+      "cluster_label": "Cluster 6",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r04c00.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r04c01",
+      "scene_id": "scene_008",
+      "cell_id": "r3c1",
+      "x": -0.3164,
+      "y": -0.0087,
+      "cluster_id": 9,
+      "cluster_label": "Cluster 10",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r04c01.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r04c02",
+      "scene_id": "scene_008",
+      "cell_id": "r3c2",
+      "x": -0.3545,
+      "y": -0.1503,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r04c02.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r04c03",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "x": -0.3198,
+      "y": -0.1074,
+      "cluster_id": 10,
+      "cluster_label": "Cluster 11",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r04c03.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ]
+    },
+    {
+      "tile_id": "scene_008_r04c04",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "x": -0.3508,
+      "y": -0.133,
+      "cluster_id": 12,
+      "cluster_label": "Cluster 13",
+      "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r04c04.webp",
+      "sensor": "SensorB",
+      "captured_at": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0,
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ]
+    }
+  ]
+}

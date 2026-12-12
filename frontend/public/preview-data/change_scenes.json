@@ -1,0 +1,125 @@
+{
+  "count": 8,
+  "scenes": [
+    {
+      "scene_id": "scene_001",
+      "date": "2023-01-15T05:30:00Z",
+      "sensor": "SensorA",
+      "cloud_fraction": 0.0,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    },
+    {
+      "scene_id": "scene_002",
+      "date": "2023-04-15T05:30:00Z",
+      "sensor": "SensorB",
+      "cloud_fraction": 0.0,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    },
+    {
+      "scene_id": "scene_003",
+      "date": "2023-07-15T05:30:00Z",
+      "sensor": "SensorA",
+      "cloud_fraction": 0.0047,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    },
+    {
+      "scene_id": "scene_004",
+      "date": "2023-10-15T05:30:00Z",
+      "sensor": "SensorB",
+      "cloud_fraction": 0.0,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    },
+    {
+      "scene_id": "scene_005",
+      "date": "2024-01-15T05:30:00Z",
+      "sensor": "SensorA",
+      "cloud_fraction": 0.0061,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    },
+    {
+      "scene_id": "scene_006",
+      "date": "2024-04-15T05:30:00Z",
+      "sensor": "SensorB",
+      "cloud_fraction": 0.0036,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    },
+    {
+      "scene_id": "scene_007",
+      "date": "2024-07-15T05:30:00Z",
+      "sensor": "SensorA",
+      "cloud_fraction": 0.0,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    },
+    {
+      "scene_id": "scene_008",
+      "date": "2024-10-15T05:30:00Z",
+      "sensor": "SensorB",
+      "cloud_fraction": 0.0,
+      "tile_count": 25,
+      "bounds": [
+        500000.0,
+        2993856.0,
+        506144.0,
+        3000000.0
+      ],
+      "is_synthetic": true,
+      "source_label": "Synthetic demo archive"
+    }
+  ]
+}

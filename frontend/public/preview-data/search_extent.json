@@ -1,0 +1,2820 @@
+{
+  "crs": "EPSG:32643",
+  "bounds": [
+    500000.0,
+    2993856.0,
+    506144.0,
+    3000000.0
+  ],
+  "sensors": [
+    "SensorA",
+    "SensorB"
+  ],
+  "date_min": "2023-01-15",
+  "date_max": "2024-10-15",
+  "datasets": [
+    "Synthetic demo archive"
+  ],
+  "tiles": [
+    {
+      "tile_id": "scene_001_r00c00",
+      "scene_id": "scene_001",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r00c01",
+      "scene_id": "scene_001",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r00c02",
+      "scene_id": "scene_001",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r00c03",
+      "scene_id": "scene_001",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r00c04",
+      "scene_id": "scene_001",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r01c00",
+      "scene_id": "scene_001",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r01c01",
+      "scene_id": "scene_001",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r01c02",
+      "scene_id": "scene_001",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r01c03",
+      "scene_id": "scene_001",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r01c04",
+      "scene_id": "scene_001",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r02c00",
+      "scene_id": "scene_001",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r02c01",
+      "scene_id": "scene_001",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r02c02",
+      "scene_id": "scene_001",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r02c03",
+      "scene_id": "scene_001",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r02c04",
+      "scene_id": "scene_001",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r03c00",
+      "scene_id": "scene_001",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r03c01",
+      "scene_id": "scene_001",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r03c02",
+      "scene_id": "scene_001",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r03c03",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r03c04",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r04c00",
+      "scene_id": "scene_001",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r04c01",
+      "scene_id": "scene_001",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r04c02",
+      "scene_id": "scene_001",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r04c03",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_001_r04c04",
+      "scene_id": "scene_001",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r00c00",
+      "scene_id": "scene_002",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r00c01",
+      "scene_id": "scene_002",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r00c02",
+      "scene_id": "scene_002",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r00c03",
+      "scene_id": "scene_002",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r00c04",
+      "scene_id": "scene_002",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r01c00",
+      "scene_id": "scene_002",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r01c01",
+      "scene_id": "scene_002",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r01c02",
+      "scene_id": "scene_002",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r01c03",
+      "scene_id": "scene_002",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r01c04",
+      "scene_id": "scene_002",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r02c00",
+      "scene_id": "scene_002",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r02c01",
+      "scene_id": "scene_002",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r02c02",
+      "scene_id": "scene_002",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r02c03",
+      "scene_id": "scene_002",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r02c04",
+      "scene_id": "scene_002",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r03c00",
+      "scene_id": "scene_002",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r03c01",
+      "scene_id": "scene_002",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r03c02",
+      "scene_id": "scene_002",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r03c03",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r03c04",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r04c00",
+      "scene_id": "scene_002",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r04c01",
+      "scene_id": "scene_002",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r04c02",
+      "scene_id": "scene_002",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r04c03",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_002_r04c04",
+      "scene_id": "scene_002",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r00c00",
+      "scene_id": "scene_003",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r00c01",
+      "scene_id": "scene_003",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r00c02",
+      "scene_id": "scene_003",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r00c03",
+      "scene_id": "scene_003",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r00c04",
+      "scene_id": "scene_003",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r01c00",
+      "scene_id": "scene_003",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r01c01",
+      "scene_id": "scene_003",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r01c02",
+      "scene_id": "scene_003",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r01c03",
+      "scene_id": "scene_003",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r01c04",
+      "scene_id": "scene_003",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r02c00",
+      "scene_id": "scene_003",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r02c01",
+      "scene_id": "scene_003",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.103058
+    },
+    {
+      "tile_id": "scene_003_r02c02",
+      "scene_id": "scene_003",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r02c03",
+      "scene_id": "scene_003",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r02c04",
+      "scene_id": "scene_003",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r03c00",
+      "scene_id": "scene_003",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r03c01",
+      "scene_id": "scene_003",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.014893
+    },
+    {
+      "tile_id": "scene_003_r03c02",
+      "scene_id": "scene_003",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r03c03",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r03c04",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r04c00",
+      "scene_id": "scene_003",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r04c01",
+      "scene_id": "scene_003",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r04c02",
+      "scene_id": "scene_003",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r04c03",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_003_r04c04",
+      "scene_id": "scene_003",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2023-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r00c00",
+      "scene_id": "scene_004",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r00c01",
+      "scene_id": "scene_004",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r00c02",
+      "scene_id": "scene_004",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r00c03",
+      "scene_id": "scene_004",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r00c04",
+      "scene_id": "scene_004",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r01c00",
+      "scene_id": "scene_004",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r01c01",
+      "scene_id": "scene_004",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r01c02",
+      "scene_id": "scene_004",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r01c03",
+      "scene_id": "scene_004",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r01c04",
+      "scene_id": "scene_004",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r02c00",
+      "scene_id": "scene_004",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r02c01",
+      "scene_id": "scene_004",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r02c02",
+      "scene_id": "scene_004",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r02c03",
+      "scene_id": "scene_004",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r02c04",
+      "scene_id": "scene_004",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r03c00",
+      "scene_id": "scene_004",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r03c01",
+      "scene_id": "scene_004",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r03c02",
+      "scene_id": "scene_004",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r03c03",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r03c04",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r04c00",
+      "scene_id": "scene_004",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r04c01",
+      "scene_id": "scene_004",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r04c02",
+      "scene_id": "scene_004",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r04c03",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_004_r04c04",
+      "scene_id": "scene_004",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2023-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r00c00",
+      "scene_id": "scene_005",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r00c01",
+      "scene_id": "scene_005",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r00c02",
+      "scene_id": "scene_005",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r00c03",
+      "scene_id": "scene_005",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r00c04",
+      "scene_id": "scene_005",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r01c00",
+      "scene_id": "scene_005",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r01c01",
+      "scene_id": "scene_005",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r01c02",
+      "scene_id": "scene_005",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.064911
+    },
+    {
+      "tile_id": "scene_005_r01c03",
+      "scene_id": "scene_005",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r01c04",
+      "scene_id": "scene_005",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r02c00",
+      "scene_id": "scene_005",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r02c01",
+      "scene_id": "scene_005",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r02c02",
+      "scene_id": "scene_005",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r02c03",
+      "scene_id": "scene_005",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r02c04",
+      "scene_id": "scene_005",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r03c00",
+      "scene_id": "scene_005",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r03c01",
+      "scene_id": "scene_005",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r03c02",
+      "scene_id": "scene_005",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.044052
+    },
+    {
+      "tile_id": "scene_005_r03c03",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.000153
+    },
+    {
+      "tile_id": "scene_005_r03c04",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r04c00",
+      "scene_id": "scene_005",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r04c01",
+      "scene_id": "scene_005",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_005_r04c02",
+      "scene_id": "scene_005",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.044052
+    },
+    {
+      "tile_id": "scene_005_r04c03",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.000153
+    },
+    {
+      "tile_id": "scene_005_r04c04",
+      "scene_id": "scene_005",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-01-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r00c00",
+      "scene_id": "scene_006",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r00c01",
+      "scene_id": "scene_006",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r00c02",
+      "scene_id": "scene_006",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r00c03",
+      "scene_id": "scene_006",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r00c04",
+      "scene_id": "scene_006",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r01c00",
+      "scene_id": "scene_006",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r01c01",
+      "scene_id": "scene_006",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r01c02",
+      "scene_id": "scene_006",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r01c03",
+      "scene_id": "scene_006",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r01c04",
+      "scene_id": "scene_006",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r02c00",
+      "scene_id": "scene_006",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r02c01",
+      "scene_id": "scene_006",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r02c02",
+      "scene_id": "scene_006",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.084686
+    },
+    {
+      "tile_id": "scene_006_r02c03",
+      "scene_id": "scene_006",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.005737
+    },
+    {
+      "tile_id": "scene_006_r02c04",
+      "scene_id": "scene_006",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r03c00",
+      "scene_id": "scene_006",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r03c01",
+      "scene_id": "scene_006",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r03c02",
+      "scene_id": "scene_006",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r03c03",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r03c04",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r04c00",
+      "scene_id": "scene_006",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r04c01",
+      "scene_id": "scene_006",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r04c02",
+      "scene_id": "scene_006",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r04c03",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_006_r04c04",
+      "scene_id": "scene_006",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-04-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r00c00",
+      "scene_id": "scene_007",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r00c01",
+      "scene_id": "scene_007",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r00c02",
+      "scene_id": "scene_007",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r00c03",
+      "scene_id": "scene_007",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r00c04",
+      "scene_id": "scene_007",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r01c00",
+      "scene_id": "scene_007",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r01c01",
+      "scene_id": "scene_007",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r01c02",
+      "scene_id": "scene_007",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r01c03",
+      "scene_id": "scene_007",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r01c04",
+      "scene_id": "scene_007",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r02c00",
+      "scene_id": "scene_007",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r02c01",
+      "scene_id": "scene_007",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r02c02",
+      "scene_id": "scene_007",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r02c03",
+      "scene_id": "scene_007",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r02c04",
+      "scene_id": "scene_007",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r03c00",
+      "scene_id": "scene_007",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r03c01",
+      "scene_id": "scene_007",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r03c02",
+      "scene_id": "scene_007",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r03c03",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r03c04",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r04c00",
+      "scene_id": "scene_007",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r04c01",
+      "scene_id": "scene_007",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r04c02",
+      "scene_id": "scene_007",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r04c03",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_007_r04c04",
+      "scene_id": "scene_007",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorA",
+      "acquisition_date": "2024-07-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r00c00",
+      "scene_id": "scene_008",
+      "cell_id": "r0c0",
+      "bounds": [
+        500000.0,
+        2998464.0,
+        501536.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r00c01",
+      "scene_id": "scene_008",
+      "cell_id": "r0c1",
+      "bounds": [
+        501344.0,
+        2998464.0,
+        502880.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r00c02",
+      "scene_id": "scene_008",
+      "cell_id": "r0c2",
+      "bounds": [
+        502688.0,
+        2998464.0,
+        504224.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r00c03",
+      "scene_id": "scene_008",
+      "cell_id": "r0c3",
+      "bounds": [
+        504032.0,
+        2998464.0,
+        505568.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r00c04",
+      "scene_id": "scene_008",
+      "cell_id": "r0c3",
+      "bounds": [
+        504608.0,
+        2998464.0,
+        506144.0,
+        3000000.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r01c00",
+      "scene_id": "scene_008",
+      "cell_id": "r1c0",
+      "bounds": [
+        500000.0,
+        2997120.0,
+        501536.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r01c01",
+      "scene_id": "scene_008",
+      "cell_id": "r1c1",
+      "bounds": [
+        501344.0,
+        2997120.0,
+        502880.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r01c02",
+      "scene_id": "scene_008",
+      "cell_id": "r1c2",
+      "bounds": [
+        502688.0,
+        2997120.0,
+        504224.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r01c03",
+      "scene_id": "scene_008",
+      "cell_id": "r1c3",
+      "bounds": [
+        504032.0,
+        2997120.0,
+        505568.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r01c04",
+      "scene_id": "scene_008",
+      "cell_id": "r1c3",
+      "bounds": [
+        504608.0,
+        2997120.0,
+        506144.0,
+        2998656.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r02c00",
+      "scene_id": "scene_008",
+      "cell_id": "r2c0",
+      "bounds": [
+        500000.0,
+        2995776.0,
+        501536.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r02c01",
+      "scene_id": "scene_008",
+      "cell_id": "r2c1",
+      "bounds": [
+        501344.0,
+        2995776.0,
+        502880.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r02c02",
+      "scene_id": "scene_008",
+      "cell_id": "r2c2",
+      "bounds": [
+        502688.0,
+        2995776.0,
+        504224.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r02c03",
+      "scene_id": "scene_008",
+      "cell_id": "r2c3",
+      "bounds": [
+        504032.0,
+        2995776.0,
+        505568.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r02c04",
+      "scene_id": "scene_008",
+      "cell_id": "r2c3",
+      "bounds": [
+        504608.0,
+        2995776.0,
+        506144.0,
+        2997312.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r03c00",
+      "scene_id": "scene_008",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2994432.0,
+        501536.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r03c01",
+      "scene_id": "scene_008",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2994432.0,
+        502880.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r03c02",
+      "scene_id": "scene_008",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2994432.0,
+        504224.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r03c03",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2994432.0,
+        505568.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r03c04",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2994432.0,
+        506144.0,
+        2995968.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r04c00",
+      "scene_id": "scene_008",
+      "cell_id": "r3c0",
+      "bounds": [
+        500000.0,
+        2993856.0,
+        501536.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r04c01",
+      "scene_id": "scene_008",
+      "cell_id": "r3c1",
+      "bounds": [
+        501344.0,
+        2993856.0,
+        502880.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r04c02",
+      "scene_id": "scene_008",
+      "cell_id": "r3c2",
+      "bounds": [
+        502688.0,
+        2993856.0,
+        504224.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r04c03",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "bounds": [
+        504032.0,
+        2993856.0,
+        505568.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    },
+    {
+      "tile_id": "scene_008_r04c04",
+      "scene_id": "scene_008",
+      "cell_id": "r3c3",
+      "bounds": [
+        504608.0,
+        2993856.0,
+        506144.0,
+        2995392.0
+      ],
+      "sensor": "SensorB",
+      "acquisition_date": "2024-10-15T05:30:00Z",
+      "cloud_fraction": 0.0
+    }
+  ]
+}

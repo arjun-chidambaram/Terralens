@@ -38,6 +38,9 @@ python scripts/tasks.py setup
 # 2. Build the production frontend bundle into frontend/dist/
 .\.venv\Scripts\python.exe scripts/tasks.py build-ui
 
+# (Optional) Build the static read-only preview into frontend/dist-preview/
+.\.venv\Scripts\python.exe scripts/tasks.py build-preview
+
 # 3. Run the FastAPI server (serves API + built frontend/dist/)
 .\.venv\Scripts\python.exe scripts/tasks.py run --skip-build
 
@@ -155,3 +158,23 @@ Start the server (`.\.venv\Scripts\python.exe scripts/tasks.py run --skip-build`
 4. **Review Queue (0:30):** Confirm one candidate (`A` key or **Confirm** button) and watch Rocchio feedback re-rank remaining candidates.
 5. **Audit & Provenance (0:20):** Show the hash-chained **Audit & Provenance** entry (`Each entry is chained to the one before it`). Export GeoJSON/CSV if needed.
 6. **Evaluation & Cleanup (0:25):** Show the `TEST`-split precision/recall and ablation chart driven live from `reports/evaluation.json`, then click **Reset demo decisions** (writes an audited `undo` entry without deleting audit rows).
+
+---
+
+## Online preview (Vercel)
+
+> [!IMPORTANT]
+> The deployed Vercel preview is **optional**, static, and strictly read-only. It is **never part of the offline TerraLens product** and contains no backend, database, cloud storage, or serverless functions. TerraLens itself runs 100% locally and offline on the analyst's own machine.
+
+- **Snapshot data:** Precomputed results and downscaled WebP media live in [frontend/public/preview-data/](frontend/public/preview-data/) (`2.79 MB` total, exported from local SQLite + [reports/evaluation.json](reports/evaluation.json)).
+- **Vercel project settings** (matching [frontend/vercel.json](frontend/vercel.json)):
+  - **Root Directory:** `frontend`
+  - **Framework Preset:** `Vite`
+  - **Build Command:** `npm run build:preview` (runs `tsc -b && vite build --mode preview`, equivalent to `.\.venv\Scripts\python.exe scripts/tasks.py build-preview`)
+  - **Output Directory:** `dist-preview`
+- **SPA rewrites:** Handled by [frontend/vercel.json](frontend/vercel.json) so deep links such as `/change-explorer` resolve cleanly to `index.html`.
+- **Refreshing the snapshot:** Run offline evaluation and export locally, then commit and push `frontend/public/preview-data/`:
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/tasks.py eval
+  .\.venv\Scripts\python.exe scripts/export_preview.py
+  ```

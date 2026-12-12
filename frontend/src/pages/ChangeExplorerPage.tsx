@@ -32,6 +32,7 @@ import {
 import { AcquisitionTimeline } from '../components/AcquisitionTimeline'
 import { BeforeAfterSwipe } from '../components/BeforeAfterSwipe'
 import { ChangeExplorerMap } from '../components/ChangeExplorerMap'
+import { IS_PREVIEW_MODE } from '../config/preview'
 import type {
   ChangeAnalyzeResponse,
   ChangeCandidate,
@@ -581,16 +582,30 @@ export function ChangeExplorerPage() {
             )}
           </div>
 
-          <div className="mt-5 pt-3 border-t border-white/10">
+          <div className="mt-5 pt-3 border-t border-white/10 space-y-2">
             <button
               type="button"
               onClick={() => void handleRunAnalysis()}
-              disabled={scenesLoading || isRunning || scenes.length < 2}
+              disabled={IS_PREVIEW_MODE || scenesLoading || isRunning || scenes.length < 2}
+              title={
+                IS_PREVIEW_MODE
+                  ? 'Live change analysis is disabled in the static preview; displaying saved snapshot results.'
+                  : undefined
+              }
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] px-4 py-2.5 text-sm font-semibold text-[#0B1020] transition-colors hover:bg-[#5EEAD4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Play className="h-4 w-4" aria-hidden="true" />
-              {isRunning ? 'Analyzing time series...' : 'Run analysis'}
+              {IS_PREVIEW_MODE
+                ? 'Run analysis (disabled in preview)'
+                : isRunning
+                  ? 'Analyzing time series...'
+                  : 'Run analysis'}
             </button>
+            {IS_PREVIEW_MODE && (
+              <p className="text-xs text-amber-200/90">
+                Read-only online preview: live pipeline execution is disabled. Showing the saved offline snapshot result below.
+              </p>
+            )}
           </div>
         </GlassCard>
       </div>

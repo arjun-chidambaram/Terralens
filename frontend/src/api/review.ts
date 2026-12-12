@@ -1,3 +1,4 @@
+import { fetchPreviewJson } from '../config/preview'
 import type {
   ReviewDecisionRequest,
   ReviewDecisionResponse,
@@ -21,6 +22,10 @@ async function extractErrorDetail(response: Response): Promise<string> {
 export async function fetchReviewQueue(
   signal?: AbortSignal,
 ): Promise<ReviewQueueResponse> {
+  if (import.meta.env.VITE_PREVIEW === '1') {
+    return fetchPreviewJson<ReviewQueueResponse>('review_queue.json', signal)
+  }
+
   const response = await fetch('/review/queue', {
     method: 'GET',
     headers: { Accept: 'application/json' },
@@ -37,6 +42,15 @@ export async function submitReviewDecision(
   payload: ReviewDecisionRequest,
   signal?: AbortSignal,
 ): Promise<ReviewDecisionResponse> {
+  if (import.meta.env.VITE_PREVIEW === '1') {
+    void candidateId
+    void payload
+    void signal
+    throw new Error(
+      'Review actions (Confirm, Reject, Undo) are disabled in the read-only online preview.',
+    )
+  }
+
   const body: ReviewDecisionRequest = {
     decision: payload.decision,
   }

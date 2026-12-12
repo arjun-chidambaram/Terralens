@@ -1,3 +1,4 @@
+import { fetchPreviewJson } from '../config/preview'
 import type {
   AuditLogsFilters,
   AuditLogsResponse,
@@ -24,6 +25,42 @@ export async function fetchAuditLogs(
   filters: AuditLogsFilters = {},
   signal?: AbortSignal,
 ): Promise<AuditLogsResponse> {
+  if (import.meta.env.VITE_PREVIEW === '1') {
+    const snap = await fetchPreviewJson<AuditLogsResponse>('audit_logs.json', signal)
+    const filtered = snap.entries.filter((entry) => {
+      if (filters.decision?.trim() && entry.decision !== filters.decision.trim()) {
+        return false
+      }
+      if (
+        filters.candidate_id?.trim() &&
+        entry.entity_id !== filters.candidate_id.trim()
+      ) {
+        return false
+      }
+      if (
+        filters.event_type?.trim() &&
+        entry.event_type !== filters.event_type.trim()
+      ) {
+        return false
+      }
+      const day = entry.created_at.slice(0, 10)
+      if (filters.date_from?.trim() && day < filters.date_from.trim()) {
+        return false
+      }
+      if (filters.date_to?.trim() && day > filters.date_to.trim()) {
+        return false
+      }
+      return true
+    })
+    const limit = filters.limit ?? 200
+    const sliced = filtered.slice(0, limit)
+    return {
+      ...snap,
+      count: sliced.length,
+      entries: sliced,
+    }
+  }
+
   const params = new URLSearchParams()
   if (filters.decision?.trim()) {
     params.set('decision', filters.decision.trim())
@@ -56,6 +93,10 @@ export async function fetchAuditLogs(
 export async function fetchAuditProvenance(
   signal?: AbortSignal,
 ): Promise<AuditProvenanceResponse> {
+  if (import.meta.env.VITE_PREVIEW === '1') {
+    return fetchPreviewJson<AuditProvenanceResponse>('audit_provenance.json', signal)
+  }
+
   const response = await fetch('/audit/provenance', {
     method: 'GET',
     headers: { Accept: 'application/json' },
@@ -84,7 +125,12 @@ export async function downloadAuditExport(
   format: ExportFormat,
   signal?: AbortSignal,
 ): Promise<ExportDownloadResult> {
-  const response = await fetch(`/export?format=${encodeURIComponent(format)}`, {
+  const endpoint =
+    import.meta.env.VITE_PREVIEW === '1'
+      ? `/preview-data/exports/terralens_export.${format}`
+      : `/export?format=${encodeURIComponent(format)}`
+
+  const response = await fetch(endpoint, {
     method: 'GET',
     signal,
   })

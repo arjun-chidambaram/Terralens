@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "exported_at": "2026-12-12T05:35:30.087777+00:00",
+  "git_commit": "0fc1fe938ac0943ef60fb84f1722323f0cde451c",
+  "description": "Snapshot of results computed offline on the Synthetic demo archive",
+  "dataset_label": "Synthetic demo archive",
+  "precomputed_queries": [
+    "newly built structures near a river",
+    "large vehicle concentrations on open ground",
+    "water bodies",
+    "dense forest",
+    "road network",
+    "farmland"
+  ],
+  "counts": {
+    "scenes": 8,
+    "tiles": 200,
+    "candidates_reported": 9,
+    "candidates_suppressed": 5,
+    "audit_entries": 29,
+    "discovery_points": 200,
+    "search_similar_tiles": 64,
+    "discovery_similar_tiles": 200,
+    "exported_media_files": 42,
+    "exported_thumbnail_files": 200
+  },
+  "total_bytes": 2924167,
+  "total_mb": 2.789
+}

@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import {
   Activity,
   Compass,
+  Eye,
   GitCompare,
   Layers,
   LayoutDashboard,
@@ -18,6 +19,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Badge } from './Badge'
 import { Skeleton } from './Skeleton'
+import { IS_PREVIEW_MODE, PREVIEW_BANNER_TEXT } from '../config/preview'
 import type { SystemInfoResponse } from '../types/system'
 
 export interface NavItem {
@@ -188,6 +190,15 @@ export function AppShell({
   }
 
   const renderNetworkBadge = () => {
+    if (IS_PREVIEW_MODE) {
+      return (
+        <span title="Static online snapshot exported from offline TerraLens">
+          <Badge tone="amber" icon={<Eye className="h-3.5 w-3.5" />}>
+            Preview (static snapshot)
+          </Badge>
+        </span>
+      )
+    }
     if (systemLoading && !systemInfo) {
       return <Skeleton className="h-7 w-28 rounded-full" />
     }
@@ -236,7 +247,7 @@ export function AppShell({
           <div className="rounded-xl border border-white/10 bg-white/5 p-3">
             <p className="text-xs font-medium text-slate-300">Execution Mode</p>
             <p className="mt-1 font-mono text-[11px] text-slate-400">
-              CPU-only • Local SQLite
+              {IS_PREVIEW_MODE ? 'Static snapshot • Read-only' : 'CPU-only • Local SQLite'}
             </p>
           </div>
         </div>
@@ -315,6 +326,19 @@ export function AppShell({
             {renderNetworkBadge()}
           </div>
         </header>
+
+        {IS_PREVIEW_MODE && (
+          <div
+            role="region"
+            aria-label="Static online preview notice"
+            className="border-b border-[#F59E0B]/35 bg-[#F59E0B]/12 px-4 py-2.5 text-xs font-medium text-amber-100 sm:px-6"
+          >
+            <div className="mx-auto flex max-w-7xl items-center gap-2.5">
+              <Eye className="h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
+              <span>{PREVIEW_BANNER_TEXT}</span>
+            </div>
+          </div>
+        )}
 
         <main id="main-content" className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
           <AnimatePresence mode="wait">

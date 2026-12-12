@@ -67,6 +67,11 @@ def cmd_build_ui(_args: argparse.Namespace) -> int:
     return run_cmd([npm, "run", "build"], cwd=FRONTEND_DIR)
 
 
+def cmd_build_preview(_args: argparse.Namespace) -> int:
+    npm = get_npm_executable()
+    return run_cmd([npm, "run", "build:preview"], cwd=FRONTEND_DIR)
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     if not args.skip_build:
         rc = cmd_build_ui(args)
@@ -111,6 +116,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_build = sub.add_parser("build-ui", help="Build frontend into frontend/dist")
     p_build.set_defaults(func=cmd_build_ui)
+
+    p_preview = sub.add_parser("build-preview", help="Build static snapshot preview into frontend/dist-preview")
+    p_preview.set_defaults(func=cmd_build_preview)
 
     p_run = sub.add_parser("run", help="Build UI (unless --skip-build) and start FastAPI")
     p_run.add_argument("--host", default=os.environ.get("TERRALENS_HOST", "127.0.0.1"))

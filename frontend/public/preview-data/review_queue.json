@@ -1,0 +1,966 @@
+{
+  "count": 9,
+  "dataset_label": "Synthetic demo archive",
+  "feedback_active": false,
+  "feedback_method": "rocchio_hybrid",
+  "confirmed_count": 0,
+  "rejected_count": 0,
+  "items": [
+    {
+      "id": "cand_002",
+      "before_tile_id": "scene_002_r00c02",
+      "after_tile_id": "scene_003_r00c02",
+      "scene_before_id": "scene_002",
+      "scene_after_id": "scene_003",
+      "cell_id": "r0c2",
+      "before_date": "2023-04-15T05:30:00Z",
+      "after_date": "2023-07-15T05:30:00Z",
+      "change_type": "clearance",
+      "change_score": 0.8623,
+      "confidence": 0.8003,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        503330.0,
+        2998962.0,
+        504230.0,
+        2999742.0
+      ],
+      "pixel_bbox": [
+        555,
+        43,
+        705,
+        173
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              503330.0,
+              2999742.0
+            ],
+            [
+              504230.0,
+              2999742.0
+            ],
+            [
+              504230.0,
+              2998962.0
+            ],
+            [
+              503330.0,
+              2998962.0
+            ],
+            [
+              503330.0,
+              2999742.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_002/before.webp",
+      "after_image_url": "/preview-data/media/cand_002/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_002/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.443)",
+          "ndwi_delta (+0.288)",
+          "brightness_delta (+0.097)",
+          "built_up_delta (+0.383)",
+          "embedding_dist (0.023)"
+        ],
+        "confounders_suppressed": [
+          "haze veil attenuated",
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-04-15T05:30:00Z",
+        "first_visible_date": "2023-07-15T05:30:00Z",
+        "supporting_later_observations": 5,
+        "blob_area_px": 19500,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:04.934Z",
+      "base_confidence": 0.8003,
+      "reranked_score": 0.8003,
+      "feedback_delta": 0.0,
+      "base_rank": 1,
+      "rank": 1
+    },
+    {
+      "id": "cand_006",
+      "before_tile_id": "scene_004_r01c03",
+      "after_tile_id": "scene_005_r01c03",
+      "scene_before_id": "scene_004",
+      "scene_after_id": "scene_005",
+      "cell_id": "r1c3",
+      "before_date": "2023-10-15T05:30:00Z",
+      "after_date": "2024-01-15T05:30:00Z",
+      "change_type": "clearance",
+      "change_score": 0.8597,
+      "confidence": 0.7965,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        505010.0,
+        2997522.0,
+        505862.0,
+        2998278.0
+      ],
+      "pixel_bbox": [
+        835,
+        287,
+        977,
+        413
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              505010.0,
+              2998278.0
+            ],
+            [
+              505862.0,
+              2998278.0
+            ],
+            [
+              505862.0,
+              2997522.0
+            ],
+            [
+              505010.0,
+              2997522.0
+            ],
+            [
+              505010.0,
+              2998278.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_006/before.webp",
+      "after_image_url": "/preview-data/media/cand_006/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_006/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.437)",
+          "ndwi_delta (+0.299)",
+          "brightness_delta (+0.098)",
+          "built_up_delta (+0.378)",
+          "embedding_dist (0.018)"
+        ],
+        "confounders_suppressed": [
+          "haze veil attenuated",
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-10-15T05:30:00Z",
+        "first_visible_date": "2024-01-15T05:30:00Z",
+        "supporting_later_observations": 3,
+        "blob_area_px": 17892,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:05.066Z",
+      "base_confidence": 0.7965,
+      "reranked_score": 0.7965,
+      "feedback_delta": 0.0,
+      "base_rank": 2,
+      "rank": 2
+    },
+    {
+      "id": "cand_001",
+      "before_tile_id": "scene_005_r00c01",
+      "after_tile_id": "scene_006_r00c01",
+      "scene_before_id": "scene_005",
+      "scene_after_id": "scene_006",
+      "cell_id": "r0c1",
+      "before_date": "2024-01-15T05:30:00Z",
+      "after_date": "2024-04-15T05:30:00Z",
+      "change_type": "water_extent_variation",
+      "change_score": 0.8578,
+      "confidence": 0.7938,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        501578.0,
+        2998650.0,
+        502196.0,
+        2999430.0
+      ],
+      "pixel_bbox": [
+        263,
+        95,
+        366,
+        225
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              501578.0,
+              2999430.0
+            ],
+            [
+              502196.0,
+              2999430.0
+            ],
+            [
+              502196.0,
+              2998650.0
+            ],
+            [
+              501578.0,
+              2998650.0
+            ],
+            [
+              501578.0,
+              2999430.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_001/before.webp",
+      "after_image_url": "/preview-data/media/cand_001/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_001/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.245)",
+          "ndwi_delta (+0.494)",
+          "brightness_delta (-0.177)",
+          "built_up_delta (+0.438)",
+          "embedding_dist (0.015)"
+        ],
+        "confounders_suppressed": [
+          "haze veil attenuated",
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2024-01-15T05:30:00Z",
+        "first_visible_date": "2024-04-15T05:30:00Z",
+        "supporting_later_observations": 2,
+        "blob_area_px": 6243,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:04.900Z",
+      "base_confidence": 0.7938,
+      "reranked_score": 0.7938,
+      "feedback_delta": 0.0,
+      "base_rank": 3,
+      "rank": 3
+    },
+    {
+      "id": "cand_005",
+      "before_tile_id": "scene_003_r01c02",
+      "after_tile_id": "scene_004_r01c02",
+      "scene_before_id": "scene_003",
+      "scene_after_id": "scene_004",
+      "cell_id": "r1c2",
+      "before_date": "2023-07-15T05:30:00Z",
+      "after_date": "2023-10-15T05:30:00Z",
+      "change_type": "water_extent_variation",
+      "change_score": 0.856,
+      "confidence": 0.7912,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        503168.0,
+        2997204.0,
+        503756.0,
+        2998008.0
+      ],
+      "pixel_bbox": [
+        528,
+        332,
+        626,
+        466
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              503168.0,
+              2998008.0
+            ],
+            [
+              503756.0,
+              2998008.0
+            ],
+            [
+              503756.0,
+              2997204.0
+            ],
+            [
+              503168.0,
+              2997204.0
+            ],
+            [
+              503168.0,
+              2998008.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_005/before.webp",
+      "after_image_url": "/preview-data/media/cand_005/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_005/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.341)",
+          "ndwi_delta (+0.587)",
+          "brightness_delta (-0.152)",
+          "built_up_delta (+0.546)",
+          "embedding_dist (0.011)"
+        ],
+        "confounders_suppressed": [
+          "cloud 7% masked",
+          "haze veil attenuated",
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-07-15T05:30:00Z",
+        "first_visible_date": "2023-10-15T05:30:00Z",
+        "supporting_later_observations": 4,
+        "blob_area_px": 4960,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:05.033Z",
+      "base_confidence": 0.7912,
+      "reranked_score": 0.7912,
+      "feedback_delta": 0.0,
+      "base_rank": 4,
+      "rank": 4
+    },
+    {
+      "id": "cand_004",
+      "before_tile_id": "scene_001_r01c01",
+      "after_tile_id": "scene_002_r01c01",
+      "scene_before_id": "scene_001",
+      "scene_after_id": "scene_002",
+      "cell_id": "r1c1",
+      "before_date": "2023-01-15T05:30:00Z",
+      "after_date": "2023-04-15T05:30:00Z",
+      "change_type": "construction",
+      "change_score": 0.7637,
+      "confidence": 0.7386,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        502094.0,
+        2997846.0,
+        502724.0,
+        2998182.0
+      ],
+      "pixel_bbox": [
+        349,
+        303,
+        454,
+        359
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              502094.0,
+              2998182.0
+            ],
+            [
+              502724.0,
+              2998182.0
+            ],
+            [
+              502724.0,
+              2997846.0
+            ],
+            [
+              502094.0,
+              2997846.0
+            ],
+            [
+              502094.0,
+              2998182.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_004/before.webp",
+      "after_image_url": "/preview-data/media/cand_004/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_004/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.214)",
+          "ndwi_delta (+0.270)",
+          "brightness_delta (+0.099)",
+          "built_up_delta (+0.278)",
+          "embedding_dist (0.007)"
+        ],
+        "confounders_suppressed": [
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-01-15T05:30:00Z",
+        "first_visible_date": "2023-04-15T05:30:00Z",
+        "supporting_later_observations": 3,
+        "blob_area_px": 2936,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:05.000Z",
+      "base_confidence": 0.7386,
+      "reranked_score": 0.7386,
+      "feedback_delta": 0.0,
+      "base_rank": 5,
+      "rank": 5
+    },
+    {
+      "id": "cand_003",
+      "before_tile_id": "scene_004_r00c03",
+      "after_tile_id": "scene_005_r00c03",
+      "scene_before_id": "scene_004",
+      "scene_after_id": "scene_005",
+      "cell_id": "r0c3",
+      "before_date": "2023-10-15T05:30:00Z",
+      "after_date": "2024-01-15T05:30:00Z",
+      "change_type": "road_development",
+      "change_score": 0.759,
+      "confidence": 0.7335,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        504698.0,
+        2998716.0,
+        505742.0,
+        2998878.0
+      ],
+      "pixel_bbox": [
+        783,
+        187,
+        957,
+        214
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              504698.0,
+              2998878.0
+            ],
+            [
+              505742.0,
+              2998878.0
+            ],
+            [
+              505742.0,
+              2998716.0
+            ],
+            [
+              504698.0,
+              2998716.0
+            ],
+            [
+              504698.0,
+              2998878.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_003/before.webp",
+      "after_image_url": "/preview-data/media/cand_003/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_003/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.542)",
+          "ndwi_delta (+0.439)",
+          "brightness_delta (+0.070)",
+          "built_up_delta (+0.547)",
+          "embedding_dist (0.002)"
+        ],
+        "confounders_suppressed": [
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-10-15T05:30:00Z",
+        "first_visible_date": "2024-01-15T05:30:00Z",
+        "supporting_later_observations": 3,
+        "blob_area_px": 2482,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:04.968Z",
+      "base_confidence": 0.7335,
+      "reranked_score": 0.7335,
+      "feedback_delta": 0.0,
+      "base_rank": 6,
+      "rank": 6
+    },
+    {
+      "id": "cand_008",
+      "before_tile_id": "scene_002_r02c01",
+      "after_tile_id": "scene_004_r02c01",
+      "scene_before_id": "scene_002",
+      "scene_after_id": "scene_004",
+      "cell_id": "r2c1",
+      "before_date": "2023-04-15T05:30:00Z",
+      "after_date": "2023-10-15T05:30:00Z",
+      "change_type": "construction",
+      "change_score": 0.6868,
+      "confidence": 0.6855,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        502334.0,
+        2995776.0,
+        502664.0,
+        2996244.0
+      ],
+      "pixel_bbox": [
+        389,
+        626,
+        444,
+        704
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              502334.0,
+              2996244.0
+            ],
+            [
+              502664.0,
+              2996244.0
+            ],
+            [
+              502664.0,
+              2995776.0
+            ],
+            [
+              502334.0,
+              2995776.0
+            ],
+            [
+              502334.0,
+              2996244.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_008/before.webp",
+      "after_image_url": "/preview-data/media/cand_008/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_008/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.161)",
+          "ndwi_delta (+0.221)",
+          "brightness_delta (+0.078)",
+          "built_up_delta (+0.220)",
+          "embedding_dist (0.003)"
+        ],
+        "confounders_suppressed": [
+          "cloud 13% masked",
+          "shadow 5% masked",
+          "haze veil attenuated",
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-04-15T05:30:00Z",
+        "first_visible_date": "2023-10-15T05:30:00Z",
+        "supporting_later_observations": 4,
+        "blob_area_px": 2898,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:05.134Z",
+      "base_confidence": 0.6855,
+      "reranked_score": 0.6855,
+      "feedback_delta": 0.0,
+      "base_rank": 7,
+      "rank": 7
+    },
+    {
+      "id": "cand_013",
+      "before_tile_id": "scene_003_r03c02",
+      "after_tile_id": "scene_004_r03c02",
+      "scene_before_id": "scene_003",
+      "scene_after_id": "scene_004",
+      "cell_id": "r3c2",
+      "before_date": "2023-07-15T05:30:00Z",
+      "after_date": "2023-10-15T05:30:00Z",
+      "change_type": "road_development",
+      "change_score": 0.3912,
+      "confidence": 0.4739,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        503072.0,
+        2994660.0,
+        503366.0,
+        2994780.0
+      ],
+      "pixel_bbox": [
+        512,
+        870,
+        561,
+        890
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              503072.0,
+              2994780.0
+            ],
+            [
+              503366.0,
+              2994780.0
+            ],
+            [
+              503366.0,
+              2994660.0
+            ],
+            [
+              503072.0,
+              2994660.0
+            ],
+            [
+              503072.0,
+              2994780.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_013/before.webp",
+      "after_image_url": "/preview-data/media/cand_013/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_013/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.073)",
+          "ndwi_delta (+0.124)",
+          "brightness_delta (-0.045)",
+          "built_up_delta (+0.136)",
+          "embedding_dist (0.096)"
+        ],
+        "confounders_suppressed": [
+          "haze veil attenuated",
+          "snow-like bright patch masked",
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-07-15T05:30:00Z",
+        "first_visible_date": "2023-10-15T05:30:00Z",
+        "supporting_later_observations": 4,
+        "blob_area_px": 792,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:05.317Z",
+      "base_confidence": 0.4739,
+      "reranked_score": 0.4739,
+      "feedback_delta": 0.0,
+      "base_rank": 8,
+      "rank": 8
+    },
+    {
+      "id": "cand_012",
+      "before_tile_id": "scene_003_r03c01",
+      "after_tile_id": "scene_004_r03c01",
+      "scene_before_id": "scene_003",
+      "scene_after_id": "scene_004",
+      "cell_id": "r3c1",
+      "before_date": "2023-07-15T05:30:00Z",
+      "after_date": "2023-10-15T05:30:00Z",
+      "change_type": "road_development",
+      "change_score": 0.3817,
+      "confidence": 0.4208,
+      "status": "pending",
+      "suppression_reason": null,
+      "residual_shift_px": 0.0,
+      "bbox": [
+        502154.0,
+        2994660.0,
+        503072.0,
+        2994822.0
+      ],
+      "pixel_bbox": [
+        359,
+        863,
+        512,
+        890
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              502154.0,
+              2994822.0
+            ],
+            [
+              503072.0,
+              2994822.0
+            ],
+            [
+              503072.0,
+              2994660.0
+            ],
+            [
+              502154.0,
+              2994660.0
+            ],
+            [
+              502154.0,
+              2994822.0
+            ]
+          ]
+        ]
+      },
+      "before_image_url": "/preview-data/media/cand_012/before.webp",
+      "after_image_url": "/preview-data/media/cand_012/after.webp",
+      "mask_overlay_url": "/preview-data/media/cand_012/mask_overlay.webp",
+      "explanation": {
+        "signals_used": [
+          "ndvi_delta (-0.018)",
+          "ndwi_delta (+0.067)",
+          "brightness_delta (-0.076)",
+          "built_up_delta (+0.078)",
+          "embedding_dist (0.001)"
+        ],
+        "confounders_suppressed": [
+          "registration shift corrected",
+          "sensor histogram matched",
+          "seasonal vegetation cycle checked"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "last_clear_before_date": "2023-07-15T05:30:00Z",
+        "first_visible_date": "2023-10-15T05:30:00Z",
+        "supporting_later_observations": 4,
+        "blob_area_px": 2470,
+        "residual_shift_px": 0.0,
+        "suppression_reason": null,
+        "matching_suppression_reasons": []
+      },
+      "config": {
+        "enable_registration": true,
+        "enable_normalization": true,
+        "enable_quality_masks": true,
+        "enable_seasonal_suppression": true,
+        "enable_persistence": true,
+        "min_blob_area_px": 450,
+        "min_later_observations": 2,
+        "min_valid_cell_fraction": 0.55,
+        "confidence_threshold": 0.42
+      },
+      "notes": null,
+      "created_at": "2026-12-12T05:09:05.283Z",
+      "base_confidence": 0.4208,
+      "reranked_score": 0.4208,
+      "feedback_delta": 0.0,
+      "base_rank": 9,
+      "rank": 9
+    }
+  ],
+  "reviewed_items": []
+}

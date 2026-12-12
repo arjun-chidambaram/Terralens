@@ -31,6 +31,7 @@ import {
   useToast,
 } from '../components'
 import { BeforeAfterSwipe } from '../components/BeforeAfterSwipe'
+import { IS_PREVIEW_MODE } from '../config/preview'
 import type {
   ReviewDecisionType,
   ReviewedQueueItem,
@@ -321,12 +322,12 @@ export function ReviewQueuePage() {
           handleSelectPrev()
         }
       } else if (key === 'a') {
-        if (activeCandidate && submittingId === null) {
+        if (!IS_PREVIEW_MODE && activeCandidate && submittingId === null) {
           event.preventDefault()
           void handleDecision(activeCandidate.id, 'confirm', noteText)
         }
       } else if (key === 'r') {
-        if (activeCandidate && submittingId === null) {
+        if (!IS_PREVIEW_MODE && activeCandidate && submittingId === null) {
           event.preventDefault()
           void handleDecision(activeCandidate.id, 'reject', noteText)
         }
@@ -1000,11 +1001,21 @@ export function ReviewQueuePage() {
                           maxLength={1000}
                           value={noteText}
                           onChange={(e) => setNoteText(e.target.value)}
-                          disabled={submittingId !== null}
-                          placeholder="Document rationale for confirmation or rejection (stored in the append-only audit log)..."
+                          disabled={IS_PREVIEW_MODE || submittingId !== null}
+                          placeholder={
+                            IS_PREVIEW_MODE
+                              ? 'Read-only preview — analyst notes and review mutations require the local backend.'
+                              : 'Document rationale for confirmation or rejection (stored in the append-only audit log)...'
+                          }
                           className="mt-2 w-full rounded-xl border border-white/15 bg-[#070B16] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:opacity-50"
                         />
                       </div>
+
+                      {IS_PREVIEW_MODE && (
+                        <p className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-3 py-2 text-xs text-amber-100">
+                          Read-only online preview: Confirm, Reject, and Undo are disabled because static hosting has no writeable SQLite audit backend. You can still inspect all candidates with Prev/Next (K/J).
+                        </p>
+                      )}
 
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-3">
@@ -1017,7 +1028,7 @@ export function ReviewQueuePage() {
                                 noteText,
                               )
                             }
-                            disabled={submittingId !== null}
+                            disabled={IS_PREVIEW_MODE || submittingId !== null}
                             className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#2DD4BF] px-4 py-2 text-sm font-semibold text-[#0B1020] transition-colors hover:bg-[#5EEAD4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <CheckCircle2
@@ -1043,7 +1054,7 @@ export function ReviewQueuePage() {
                                 noteText,
                               )
                             }
-                            disabled={submittingId !== null}
+                            disabled={IS_PREVIEW_MODE || submittingId !== null}
                             className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#EF4444]/60 bg-[#EF4444]/20 px-4 py-2 text-sm font-semibold text-red-100 transition-colors hover:bg-[#EF4444]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <XCircle
@@ -1068,7 +1079,7 @@ export function ReviewQueuePage() {
                               void handleDecision(lastUndoTargetId, 'undo')
                             }
                           }}
-                          disabled={!lastUndoTargetId || submittingId !== null}
+                          disabled={IS_PREVIEW_MODE || !lastUndoTargetId || submittingId !== null}
                           className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-[#F59E0B]/50 hover:bg-[#F59E0B]/15 hover:text-[#F59E0B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <RotateCcw className="h-4 w-4" aria-hidden="true" />

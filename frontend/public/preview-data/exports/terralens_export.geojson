@@ -1,0 +1,731 @@
+{
+  "type": "FeatureCollection",
+  "name": "TerraLens Change Candidates Export",
+  "dataset_label": "Synthetic demo archive",
+  "exported_at": "2026-12-12T05:35:27.000970+00:00",
+  "count": 9,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "cand_002",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              503330.0,
+              2999742.0
+            ],
+            [
+              504230.0,
+              2999742.0
+            ],
+            [
+              504230.0,
+              2998962.0
+            ],
+            [
+              503330.0,
+              2998962.0
+            ],
+            [
+              503330.0,
+              2999742.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_002",
+        "cell_id": "r0c2",
+        "change_type": "clearance",
+        "earliest_observation": "2023-07-15T05:30:00Z",
+        "before_date": "2023-04-15T05:30:00Z",
+        "before_scene_id": "scene_002",
+        "after_scene_id": "scene_003",
+        "source_scene_ids": [
+          "scene_002",
+          "scene_003"
+        ],
+        "source_sha256": [
+          "4d6045bce0511f2756abd5aec18f3895d354030b86d2fc2c29a20f76f0a61fb8",
+          "c10413318f3453109ce128b8f61e6d4c93e64eda143b59a921b50a6834465ad9"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.8003,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          503330.0,
+          2998962.0,
+          504230.0,
+          2999742.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_006",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              505010.0,
+              2998278.0
+            ],
+            [
+              505862.0,
+              2998278.0
+            ],
+            [
+              505862.0,
+              2997522.0
+            ],
+            [
+              505010.0,
+              2997522.0
+            ],
+            [
+              505010.0,
+              2998278.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_006",
+        "cell_id": "r1c3",
+        "change_type": "clearance",
+        "earliest_observation": "2024-01-15T05:30:00Z",
+        "before_date": "2023-10-15T05:30:00Z",
+        "before_scene_id": "scene_004",
+        "after_scene_id": "scene_005",
+        "source_scene_ids": [
+          "scene_004",
+          "scene_005"
+        ],
+        "source_sha256": [
+          "d4c66e521eca113016c89fdef434ee64807bd05d480964bafb7a1a6d118bddc7",
+          "a896ceb942efc9017266fadb211e71c8053c373ba8270a0f9c7a6a744e19467a"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.7965,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          505010.0,
+          2997522.0,
+          505862.0,
+          2998278.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_001",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              501578.0,
+              2999430.0
+            ],
+            [
+              502196.0,
+              2999430.0
+            ],
+            [
+              502196.0,
+              2998650.0
+            ],
+            [
+              501578.0,
+              2998650.0
+            ],
+            [
+              501578.0,
+              2999430.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_001",
+        "cell_id": "r0c1",
+        "change_type": "water_extent_variation",
+        "earliest_observation": "2024-04-15T05:30:00Z",
+        "before_date": "2024-01-15T05:30:00Z",
+        "before_scene_id": "scene_005",
+        "after_scene_id": "scene_006",
+        "source_scene_ids": [
+          "scene_005",
+          "scene_006"
+        ],
+        "source_sha256": [
+          "a896ceb942efc9017266fadb211e71c8053c373ba8270a0f9c7a6a744e19467a",
+          "4299fdc22abed78a758221694ea594ab60f3129f19d213abe230f83389bf9e7a"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.7938,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          501578.0,
+          2998650.0,
+          502196.0,
+          2999430.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_005",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              503168.0,
+              2998008.0
+            ],
+            [
+              503756.0,
+              2998008.0
+            ],
+            [
+              503756.0,
+              2997204.0
+            ],
+            [
+              503168.0,
+              2997204.0
+            ],
+            [
+              503168.0,
+              2998008.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_005",
+        "cell_id": "r1c2",
+        "change_type": "water_extent_variation",
+        "earliest_observation": "2023-10-15T05:30:00Z",
+        "before_date": "2023-07-15T05:30:00Z",
+        "before_scene_id": "scene_003",
+        "after_scene_id": "scene_004",
+        "source_scene_ids": [
+          "scene_003",
+          "scene_004"
+        ],
+        "source_sha256": [
+          "c10413318f3453109ce128b8f61e6d4c93e64eda143b59a921b50a6834465ad9",
+          "d4c66e521eca113016c89fdef434ee64807bd05d480964bafb7a1a6d118bddc7"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.7912,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          503168.0,
+          2997204.0,
+          503756.0,
+          2998008.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_004",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              502094.0,
+              2998182.0
+            ],
+            [
+              502724.0,
+              2998182.0
+            ],
+            [
+              502724.0,
+              2997846.0
+            ],
+            [
+              502094.0,
+              2997846.0
+            ],
+            [
+              502094.0,
+              2998182.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_004",
+        "cell_id": "r1c1",
+        "change_type": "construction",
+        "earliest_observation": "2023-04-15T05:30:00Z",
+        "before_date": "2023-01-15T05:30:00Z",
+        "before_scene_id": "scene_001",
+        "after_scene_id": "scene_002",
+        "source_scene_ids": [
+          "scene_001",
+          "scene_002"
+        ],
+        "source_sha256": [
+          "974b48ac9c9baa74aac049671f7e4b7251abefc8e5a5a79c66d2a7c8abd8a545",
+          "4d6045bce0511f2756abd5aec18f3895d354030b86d2fc2c29a20f76f0a61fb8"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.7386,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          502094.0,
+          2997846.0,
+          502724.0,
+          2998182.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_003",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              504698.0,
+              2998878.0
+            ],
+            [
+              505742.0,
+              2998878.0
+            ],
+            [
+              505742.0,
+              2998716.0
+            ],
+            [
+              504698.0,
+              2998716.0
+            ],
+            [
+              504698.0,
+              2998878.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_003",
+        "cell_id": "r0c3",
+        "change_type": "road_development",
+        "earliest_observation": "2024-01-15T05:30:00Z",
+        "before_date": "2023-10-15T05:30:00Z",
+        "before_scene_id": "scene_004",
+        "after_scene_id": "scene_005",
+        "source_scene_ids": [
+          "scene_004",
+          "scene_005"
+        ],
+        "source_sha256": [
+          "d4c66e521eca113016c89fdef434ee64807bd05d480964bafb7a1a6d118bddc7",
+          "a896ceb942efc9017266fadb211e71c8053c373ba8270a0f9c7a6a744e19467a"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.7335,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          504698.0,
+          2998716.0,
+          505742.0,
+          2998878.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_008",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              502334.0,
+              2996244.0
+            ],
+            [
+              502664.0,
+              2996244.0
+            ],
+            [
+              502664.0,
+              2995776.0
+            ],
+            [
+              502334.0,
+              2995776.0
+            ],
+            [
+              502334.0,
+              2996244.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_008",
+        "cell_id": "r2c1",
+        "change_type": "construction",
+        "earliest_observation": "2023-10-15T05:30:00Z",
+        "before_date": "2023-04-15T05:30:00Z",
+        "before_scene_id": "scene_002",
+        "after_scene_id": "scene_004",
+        "source_scene_ids": [
+          "scene_002",
+          "scene_003",
+          "scene_004"
+        ],
+        "source_sha256": [
+          "4d6045bce0511f2756abd5aec18f3895d354030b86d2fc2c29a20f76f0a61fb8",
+          "c10413318f3453109ce128b8f61e6d4c93e64eda143b59a921b50a6834465ad9",
+          "d4c66e521eca113016c89fdef434ee64807bd05d480964bafb7a1a6d118bddc7"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.6855,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          502334.0,
+          2995776.0,
+          502664.0,
+          2996244.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_013",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              503072.0,
+              2994780.0
+            ],
+            [
+              503366.0,
+              2994780.0
+            ],
+            [
+              503366.0,
+              2994660.0
+            ],
+            [
+              503072.0,
+              2994660.0
+            ],
+            [
+              503072.0,
+              2994780.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_013",
+        "cell_id": "r3c2",
+        "change_type": "road_development",
+        "earliest_observation": "2023-10-15T05:30:00Z",
+        "before_date": "2023-07-15T05:30:00Z",
+        "before_scene_id": "scene_003",
+        "after_scene_id": "scene_004",
+        "source_scene_ids": [
+          "scene_003",
+          "scene_004"
+        ],
+        "source_sha256": [
+          "c10413318f3453109ce128b8f61e6d4c93e64eda143b59a921b50a6834465ad9",
+          "d4c66e521eca113016c89fdef434ee64807bd05d480964bafb7a1a6d118bddc7"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.4739,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          503072.0,
+          2994660.0,
+          503366.0,
+          2994780.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cand_012",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              502154.0,
+              2994822.0
+            ],
+            [
+              503072.0,
+              2994822.0
+            ],
+            [
+              503072.0,
+              2994660.0
+            ],
+            [
+              502154.0,
+              2994660.0
+            ],
+            [
+              502154.0,
+              2994822.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "cand_012",
+        "cell_id": "r3c1",
+        "change_type": "road_development",
+        "earliest_observation": "2023-10-15T05:30:00Z",
+        "before_date": "2023-07-15T05:30:00Z",
+        "before_scene_id": "scene_003",
+        "after_scene_id": "scene_004",
+        "source_scene_ids": [
+          "scene_003",
+          "scene_004"
+        ],
+        "source_sha256": [
+          "c10413318f3453109ce128b8f61e6d4c93e64eda143b59a921b50a6834465ad9",
+          "d4c66e521eca113016c89fdef434ee64807bd05d480964bafb7a1a6d118bddc7"
+        ],
+        "processing_steps": [
+          "co_registration_phase_correlation",
+          "radiometric_histogram_matching",
+          "quality_masks_cloud_shadow_haze_snow",
+          "fused_index_and_embedding_evidence",
+          "seasonal_cycle_suppression",
+          "temporal_persistence_min_2_obs"
+        ],
+        "model_versions": {
+          "embedder_tier": "tier_c_handcrafted",
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "python": "3.12.10",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "scikit_learn": "1.10.0",
+          "scikit_image": "0.26.0",
+          "rasterio": "1.5.2",
+          "faiss_cpu": "1.16.1",
+          "umap_learn": "not_installed"
+        },
+        "confidence": 0.4208,
+        "decision": "pending",
+        "status": "pending",
+        "note": "",
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "dataset_label": "Synthetic demo archive",
+        "bbox": [
+          502154.0,
+          2994660.0,
+          503072.0,
+          2994822.0
+        ]
+      }
+    }
+  ]
+}

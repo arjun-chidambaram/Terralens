@@ -28,6 +28,7 @@ import {
   useToast,
 } from '../components'
 import { SearchFootprintMap } from '../components/SearchFootprintMap'
+import { IS_PREVIEW_MODE } from '../config/preview'
 import type {
   ArchiveExtentResponse,
   SearchFilters,
@@ -298,11 +299,17 @@ export function SearchPage() {
             />
             <button
               type="button"
+              disabled={IS_PREVIEW_MODE}
+              title={
+                IS_PREVIEW_MODE
+                  ? 'Image upload is disabled in static preview — run TerraLens locally for uploaded chip search.'
+                  : 'Upload image chip for visual search'
+              }
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-[#2DD4BF]/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-[#2DD4BF]/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Upload className="h-4 w-4 text-[#2DD4BF]" aria-hidden="true" />
-              <span>Image Query</span>
+              <span>{IS_PREVIEW_MODE ? 'Image Upload (disabled)' : 'Image Query'}</span>
             </button>
 
             <button
@@ -323,9 +330,12 @@ export function SearchPage() {
         </form>
 
         {/* Example query chips */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-slate-300">Examples:</span>
-          {EXAMPLE_QUERIES.map((example) => {
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-300">
+              {IS_PREVIEW_MODE ? 'Precomputed queries:' : 'Examples:'}
+            </span>
+            {EXAMPLE_QUERIES.map((example) => {
             const isSelected =
               activeMode?.kind === 'text' && activeMode.query === example
             return (
@@ -346,6 +356,12 @@ export function SearchPage() {
               </button>
             )
           })}
+          </div>
+          {IS_PREVIEW_MODE && (
+            <p className="text-xs text-amber-200/90">
+              Online preview serves only these 6 precomputed queries and &ldquo;More like this&rdquo; on their shown tiles. Arbitrary free-text search and image upload require the local backend.
+            </p>
+          )}
         </div>
 
         {/* Collapsible Filter Drawer */}

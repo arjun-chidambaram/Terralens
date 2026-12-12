@@ -1,3 +1,4 @@
+import { fetchPreviewJson } from '../config/preview'
 import type {
   DiscoveryClustersResponse,
   DiscoverySimilarResponse,
@@ -21,6 +22,26 @@ export async function fetchDiscoveryClusters(
   params?: { scene_id?: string | null; sensor?: string | null },
   signal?: AbortSignal,
 ): Promise<DiscoveryClustersResponse> {
+  if (import.meta.env.VITE_PREVIEW === '1') {
+    const snap = await fetchPreviewJson<DiscoveryClustersResponse>(
+      'discovery_clusters.json',
+      signal,
+    )
+    if (!params?.scene_id && !params?.sensor) {
+      return snap
+    }
+    const filteredPoints = snap.points.filter((pt) => {
+      if (params?.scene_id && pt.scene_id !== params.scene_id) return false
+      if (params?.sensor && pt.sensor !== params.sensor) return false
+      return true
+    })
+    return {
+      ...snap,
+      count: filteredPoints.length,
+      points: filteredPoints,
+    }
+  }
+
   const search = new URLSearchParams()
   if (params?.scene_id) search.set('scene_id', params.scene_id)
   if (params?.sensor) search.set('sensor', params.sensor)
@@ -43,6 +64,21 @@ export async function fetchSimilarSites(
   topK = 8,
   signal?: AbortSignal,
 ): Promise<DiscoverySimilarResponse> {
+  if (import.meta.env.VITE_PREVIEW === '1') {
+    const map = await fetchPreviewJson<Record<string, DiscoverySimilarResponse>>(
+      'discovery_similar.json',
+      signal,
+    )
+    const hit = map[tileId]
+    if (!hit) {
+      throw new Error(`No precomputed similar sites for tile "${tileId}" in preview snapshot.`)
+    }
+    return {
+      ...hit,
+      results: hit.results.slice(0, topK),
+    }
+  }
+
   const search = new URLSearchParams({
     tile_id: tileId,
     top_k: String(topK),

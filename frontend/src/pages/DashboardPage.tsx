@@ -5,11 +5,13 @@ import {
   CheckCircle2,
   Cpu,
   Database,
+  Eye,
   GitCompare,
   Layers,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
+  Upload,
   Wifi,
   WifiOff,
 } from 'lucide-react'
@@ -26,6 +28,7 @@ import {
   StatCard,
   useToast,
 } from '../components'
+import { IS_PREVIEW_MODE } from '../config/preview'
 import type { AuditLogEntry, AuditProvenanceResponse } from '../types/audit'
 import type { EvaluationReportResponse } from '../types/evaluation'
 import type { SystemInfoResponse } from '../types/system'
@@ -166,16 +169,26 @@ export function DashboardPage({
               {datasetLabel}
             </Badge>
             <Badge
-              tone={systemInfo?.network_status === 'OFFLINE' ? 'teal' : 'amber'}
+              tone={
+                IS_PREVIEW_MODE
+                  ? 'amber'
+                  : systemInfo?.network_status === 'OFFLINE'
+                    ? 'teal'
+                    : 'amber'
+              }
               icon={
-                systemInfo?.network_status === 'OFFLINE' ? (
+                IS_PREVIEW_MODE ? (
+                  <Eye className="h-3.5 w-3.5" />
+                ) : systemInfo?.network_status === 'OFFLINE' ? (
                   <WifiOff className="h-3.5 w-3.5" />
                 ) : (
                   <Wifi className="h-3.5 w-3.5" />
                 )
               }
             >
-              {systemInfo?.network_status ?? 'OFFLINE'}
+              {IS_PREVIEW_MODE
+                ? 'Preview (static snapshot)'
+                : (systemInfo?.network_status ?? 'OFFLINE')}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-slate-300">
@@ -310,6 +323,25 @@ export function DashboardPage({
               label="Change TEST F1"
             />
           </div>
+
+          {IS_PREVIEW_MODE && (
+            <div className="mt-5 rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-3 text-xs text-amber-100">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-medium">
+                  Archive writes (ingestion, live analysis, review) are disabled in static preview.
+                </span>
+                <button
+                  type="button"
+                  disabled
+                  title="Scene ingestion requires the local offline TerraLens CLI/backend."
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300 opacity-60 cursor-not-allowed"
+                >
+                  <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Ingest imagery (disabled)</span>
+                </button>
+              </div>
+            </div>
+          )}
         </GlassCard>
 
         <GlassCard className="p-6 lg:col-span-7">

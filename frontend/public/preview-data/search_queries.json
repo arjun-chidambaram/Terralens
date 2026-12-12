@@ -1,0 +1,1862 @@
+{
+  "newly built structures near a river": {
+    "query": "newly built structures near a river",
+    "mode": "text",
+    "embedder_tier": "tier_c_handcrafted",
+    "index_backend": "faiss_hnsw",
+    "total_candidates": 200,
+    "latency_ms": 7.0,
+    "results": [
+      {
+        "tile_id": "scene_004_r00c01",
+        "scene_id": "scene_004",
+        "cell_id": "r0c1",
+        "score": 0.509687,
+        "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r00c01.webp",
+        "bounds": [
+          501344.0,
+          2998464.0,
+          502880.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          224,
+          0,
+          480,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_004_r01c01",
+        "scene_id": "scene_004",
+        "cell_id": "r1c1",
+        "score": 0.494471,
+        "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c01.webp",
+        "bounds": [
+          501344.0,
+          2997120.0,
+          502880.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          224,
+          224,
+          480,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_004_r02c01",
+        "scene_id": "scene_004",
+        "cell_id": "r2c1",
+        "score": 0.454809,
+        "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r02c01.webp",
+        "bounds": [
+          501344.0,
+          2995776.0,
+          502880.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          224,
+          448,
+          480,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r00c01",
+        "scene_id": "scene_002",
+        "cell_id": "r0c1",
+        "score": 0.443097,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r00c01.webp",
+        "bounds": [
+          501344.0,
+          2998464.0,
+          502880.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          224,
+          0,
+          480,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r02c01",
+        "scene_id": "scene_006",
+        "cell_id": "r2c1",
+        "score": 0.440906,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c01.webp",
+        "bounds": [
+          501344.0,
+          2995776.0,
+          502880.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          224,
+          448,
+          480,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r00c01",
+        "scene_id": "scene_006",
+        "cell_id": "r0c1",
+        "score": 0.440003,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c01.webp",
+        "bounds": [
+          501344.0,
+          2998464.0,
+          502880.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          224,
+          0,
+          480,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_008_r00c01",
+        "scene_id": "scene_008",
+        "cell_id": "r0c1",
+        "score": 0.439711,
+        "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c01.webp",
+        "bounds": [
+          501344.0,
+          2998464.0,
+          502880.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          224,
+          0,
+          480,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_008_r02c01",
+        "scene_id": "scene_008",
+        "cell_id": "r2c1",
+        "score": 0.438918,
+        "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r02c01.webp",
+        "bounds": [
+          501344.0,
+          2995776.0,
+          502880.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          224,
+          448,
+          480,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_004_r01c02",
+        "scene_id": "scene_004",
+        "cell_id": "r1c2",
+        "score": 0.431214,
+        "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_008_r01c01",
+        "scene_id": "scene_008",
+        "cell_id": "r1c1",
+        "score": 0.420383,
+        "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r01c01.webp",
+        "bounds": [
+          501344.0,
+          2997120.0,
+          502880.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          224,
+          224,
+          480,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r01c01",
+        "scene_id": "scene_006",
+        "cell_id": "r1c1",
+        "score": 0.420011,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r01c01.webp",
+        "bounds": [
+          501344.0,
+          2997120.0,
+          502880.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          224,
+          224,
+          480,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r01c01",
+        "scene_id": "scene_002",
+        "cell_id": "r1c1",
+        "score": 0.419894,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c01.webp",
+        "bounds": [
+          501344.0,
+          2997120.0,
+          502880.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          224,
+          224,
+          480,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      }
+    ]
+  },
+  "large vehicle concentrations on open ground": {
+    "query": "large vehicle concentrations on open ground",
+    "mode": "text",
+    "embedder_tier": "tier_c_handcrafted",
+    "index_backend": "faiss_hnsw",
+    "total_candidates": 200,
+    "latency_ms": 5.94,
+    "results": [
+      {
+        "tile_id": "scene_003_r03c04",
+        "scene_id": "scene_003",
+        "cell_id": "r3c3",
+        "score": 0.328484,
+        "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r03c04",
+        "scene_id": "scene_001",
+        "cell_id": "r3c3",
+        "score": 0.328482,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r03c04",
+        "scene_id": "scene_005",
+        "cell_id": "r3c3",
+        "score": 0.328358,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r03c02",
+        "scene_id": "scene_005",
+        "cell_id": "r3c2",
+        "score": 0.326112,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c02.webp",
+        "bounds": [
+          502688.0,
+          2994432.0,
+          504224.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          448,
+          672,
+          704,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.044052,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r04c02",
+        "scene_id": "scene_005",
+        "cell_id": "r3c2",
+        "score": 0.319665,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c02.webp",
+        "bounds": [
+          502688.0,
+          2993856.0,
+          504224.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          448,
+          768,
+          704,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.044052,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r04c04",
+        "scene_id": "scene_001",
+        "cell_id": "r3c3",
+        "score": 0.312828,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r04c04.webp",
+        "bounds": [
+          504608.0,
+          2993856.0,
+          506144.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          768,
+          768,
+          1024,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_003_r04c04",
+        "scene_id": "scene_003",
+        "cell_id": "r3c3",
+        "score": 0.312784,
+        "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r04c04.webp",
+        "bounds": [
+          504608.0,
+          2993856.0,
+          506144.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          768,
+          768,
+          1024,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r04c04",
+        "scene_id": "scene_005",
+        "cell_id": "r3c3",
+        "score": 0.312766,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c04.webp",
+        "bounds": [
+          504608.0,
+          2993856.0,
+          506144.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          768,
+          768,
+          1024,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_007_r03c04",
+        "scene_id": "scene_007",
+        "cell_id": "r3c3",
+        "score": 0.310042,
+        "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_007_r04c04",
+        "scene_id": "scene_007",
+        "cell_id": "r3c3",
+        "score": 0.305533,
+        "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r04c04.webp",
+        "bounds": [
+          504608.0,
+          2993856.0,
+          506144.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          768,
+          768,
+          1024,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r03c02",
+        "scene_id": "scene_001",
+        "cell_id": "r3c2",
+        "score": 0.303918,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c02.webp",
+        "bounds": [
+          502688.0,
+          2994432.0,
+          504224.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          448,
+          672,
+          704,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r03c04",
+        "scene_id": "scene_006",
+        "cell_id": "r3c3",
+        "score": 0.30339,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      }
+    ]
+  },
+  "water bodies": {
+    "query": "water bodies",
+    "mode": "text",
+    "embedder_tier": "tier_c_handcrafted",
+    "index_backend": "faiss_hnsw",
+    "total_candidates": 200,
+    "latency_ms": 6.13,
+    "results": [
+      {
+        "tile_id": "scene_007_r01c02",
+        "scene_id": "scene_007",
+        "cell_id": "r1c2",
+        "score": 0.378013,
+        "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_004_r01c02",
+        "scene_id": "scene_004",
+        "cell_id": "r1c2",
+        "score": 0.371971,
+        "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_008_r01c02",
+        "scene_id": "scene_008",
+        "cell_id": "r1c2",
+        "score": 0.36829,
+        "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r01c02",
+        "scene_id": "scene_006",
+        "cell_id": "r1c2",
+        "score": 0.367849,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_007_r00c01",
+        "scene_id": "scene_007",
+        "cell_id": "r0c1",
+        "score": 0.321709,
+        "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r00c01.webp",
+        "bounds": [
+          501344.0,
+          2998464.0,
+          502880.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          224,
+          0,
+          480,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r00c01",
+        "scene_id": "scene_006",
+        "cell_id": "r0c1",
+        "score": 0.313359,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c01.webp",
+        "bounds": [
+          501344.0,
+          2998464.0,
+          502880.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          224,
+          0,
+          480,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_008_r00c01",
+        "scene_id": "scene_008",
+        "cell_id": "r0c1",
+        "score": 0.313177,
+        "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c01.webp",
+        "bounds": [
+          501344.0,
+          2998464.0,
+          502880.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          224,
+          0,
+          480,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r01c02",
+        "scene_id": "scene_001",
+        "cell_id": "r1c2",
+        "score": 0.309247,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_003_r01c02",
+        "scene_id": "scene_003",
+        "cell_id": "r1c2",
+        "score": 0.308742,
+        "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r01c02",
+        "scene_id": "scene_002",
+        "cell_id": "r1c2",
+        "score": 0.296177,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r01c02",
+        "scene_id": "scene_005",
+        "cell_id": "r1c2",
+        "score": 0.255332,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r01c02.webp",
+        "bounds": [
+          502688.0,
+          2997120.0,
+          504224.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          448,
+          224,
+          704,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.064911,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r04c00",
+        "scene_id": "scene_005",
+        "cell_id": "r3c0",
+        "score": 0.246332,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c00.webp",
+        "bounds": [
+          500000.0,
+          2993856.0,
+          501536.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          0,
+          768,
+          256,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      }
+    ]
+  },
+  "dense forest": {
+    "query": "dense forest",
+    "mode": "text",
+    "embedder_tier": "tier_c_handcrafted",
+    "index_backend": "faiss_hnsw",
+    "total_candidates": 200,
+    "latency_ms": 6.14,
+    "results": [
+      {
+        "tile_id": "scene_001_r00c02",
+        "scene_id": "scene_001",
+        "cell_id": "r0c2",
+        "score": 0.560782,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c02.webp",
+        "bounds": [
+          502688.0,
+          2998464.0,
+          504224.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          448,
+          0,
+          704,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r00c02",
+        "scene_id": "scene_002",
+        "cell_id": "r0c2",
+        "score": 0.556285,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r00c02.webp",
+        "bounds": [
+          502688.0,
+          2998464.0,
+          504224.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          448,
+          0,
+          704,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r00c03",
+        "scene_id": "scene_005",
+        "cell_id": "r0c3",
+        "score": 0.55561,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r00c03.webp",
+        "bounds": [
+          504032.0,
+          2998464.0,
+          505568.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          672,
+          0,
+          928,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r00c03",
+        "scene_id": "scene_006",
+        "cell_id": "r0c3",
+        "score": 0.555085,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c03.webp",
+        "bounds": [
+          504032.0,
+          2998464.0,
+          505568.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          672,
+          0,
+          928,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r01c04",
+        "scene_id": "scene_001",
+        "cell_id": "r1c3",
+        "score": 0.546048,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r01c04.webp",
+        "bounds": [
+          504608.0,
+          2997120.0,
+          506144.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          768,
+          224,
+          1024,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r00c04",
+        "scene_id": "scene_005",
+        "cell_id": "r0c3",
+        "score": 0.545835,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r00c04.webp",
+        "bounds": [
+          504608.0,
+          2998464.0,
+          506144.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          768,
+          0,
+          1024,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_007_r00c03",
+        "scene_id": "scene_007",
+        "cell_id": "r0c3",
+        "score": 0.545586,
+        "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r00c03.webp",
+        "bounds": [
+          504032.0,
+          2998464.0,
+          505568.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          672,
+          0,
+          928,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_008_r00c03",
+        "scene_id": "scene_008",
+        "cell_id": "r0c3",
+        "score": 0.543237,
+        "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r00c03.webp",
+        "bounds": [
+          504032.0,
+          2998464.0,
+          505568.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          672,
+          0,
+          928,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r00c04",
+        "scene_id": "scene_006",
+        "cell_id": "r0c3",
+        "score": 0.543072,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r00c04.webp",
+        "bounds": [
+          504608.0,
+          2998464.0,
+          506144.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          768,
+          0,
+          1024,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r00c04",
+        "scene_id": "scene_001",
+        "cell_id": "r0c3",
+        "score": 0.542866,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c04.webp",
+        "bounds": [
+          504608.0,
+          2998464.0,
+          506144.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          768,
+          0,
+          1024,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r01c04",
+        "scene_id": "scene_002",
+        "cell_id": "r1c3",
+        "score": 0.54106,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r01c04.webp",
+        "bounds": [
+          504608.0,
+          2997120.0,
+          506144.0,
+          2998656.0
+        ],
+        "pixel_bounds": [
+          768,
+          224,
+          1024,
+          480
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r00c03",
+        "scene_id": "scene_001",
+        "cell_id": "r0c3",
+        "score": 0.540937,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r00c03.webp",
+        "bounds": [
+          504032.0,
+          2998464.0,
+          505568.0,
+          3000000.0
+        ],
+        "pixel_bounds": [
+          672,
+          0,
+          928,
+          256
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      }
+    ]
+  },
+  "road network": {
+    "query": "road network",
+    "mode": "text",
+    "embedder_tier": "tier_c_handcrafted",
+    "index_backend": "faiss_hnsw",
+    "total_candidates": 200,
+    "latency_ms": 5.96,
+    "results": [
+      {
+        "tile_id": "scene_003_r03c04",
+        "scene_id": "scene_003",
+        "cell_id": "r3c3",
+        "score": 0.180975,
+        "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r03c04",
+        "scene_id": "scene_001",
+        "cell_id": "r3c3",
+        "score": 0.180973,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r03c04",
+        "scene_id": "scene_005",
+        "cell_id": "r3c3",
+        "score": 0.180906,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r02c04",
+        "scene_id": "scene_001",
+        "cell_id": "r2c3",
+        "score": 0.178437,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r02c04",
+        "scene_id": "scene_005",
+        "cell_id": "r2c3",
+        "score": 0.178401,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_003_r02c04",
+        "scene_id": "scene_003",
+        "cell_id": "r2c3",
+        "score": 0.176772,
+        "thumbnail_url": "/preview-data/thumbnails/scene_003/scene_003_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_007_r03c04",
+        "scene_id": "scene_007",
+        "cell_id": "r3c3",
+        "score": 0.173128,
+        "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r03c04.webp",
+        "bounds": [
+          504608.0,
+          2994432.0,
+          506144.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          768,
+          672,
+          1024,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_007_r02c04",
+        "scene_id": "scene_007",
+        "cell_id": "r2c3",
+        "score": 0.172385,
+        "thumbnail_url": "/preview-data/thumbnails/scene_007/scene_007_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-07-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r02c04",
+        "scene_id": "scene_002",
+        "cell_id": "r2c3",
+        "score": 0.171985,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r02c04",
+        "scene_id": "scene_006",
+        "cell_id": "r2c3",
+        "score": 0.171731,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_004_r02c04",
+        "scene_id": "scene_004",
+        "cell_id": "r2c3",
+        "score": 0.171478,
+        "thumbnail_url": "/preview-data/thumbnails/scene_004/scene_004_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_008_r02c04",
+        "scene_id": "scene_008",
+        "cell_id": "r2c3",
+        "score": 0.171264,
+        "thumbnail_url": "/preview-data/thumbnails/scene_008/scene_008_r02c04.webp",
+        "bounds": [
+          504608.0,
+          2995776.0,
+          506144.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          768,
+          448,
+          1024,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-10-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      }
+    ]
+  },
+  "farmland": {
+    "query": "farmland",
+    "mode": "text",
+    "embedder_tier": "tier_c_handcrafted",
+    "index_backend": "faiss_hnsw",
+    "total_candidates": 200,
+    "latency_ms": 5.89,
+    "results": [
+      {
+        "tile_id": "scene_001_r02c00",
+        "scene_id": "scene_001",
+        "cell_id": "r2c0",
+        "score": 0.138902,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r02c00.webp",
+        "bounds": [
+          500000.0,
+          2995776.0,
+          501536.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          0,
+          448,
+          256,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r03c00",
+        "scene_id": "scene_006",
+        "cell_id": "r3c0",
+        "score": 0.138659,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r03c00.webp",
+        "bounds": [
+          500000.0,
+          2994432.0,
+          501536.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          0,
+          672,
+          256,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r02c00",
+        "scene_id": "scene_005",
+        "cell_id": "r2c0",
+        "score": 0.138656,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r02c00.webp",
+        "bounds": [
+          500000.0,
+          2995776.0,
+          501536.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          0,
+          448,
+          256,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r03c00",
+        "scene_id": "scene_002",
+        "cell_id": "r3c0",
+        "score": 0.138149,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r03c00.webp",
+        "bounds": [
+          500000.0,
+          2994432.0,
+          501536.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          0,
+          672,
+          256,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r04c00",
+        "scene_id": "scene_005",
+        "cell_id": "r3c0",
+        "score": 0.128891,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r04c00.webp",
+        "bounds": [
+          500000.0,
+          2993856.0,
+          501536.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          0,
+          768,
+          256,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r04c00",
+        "scene_id": "scene_001",
+        "cell_id": "r3c0",
+        "score": 0.128883,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r04c00.webp",
+        "bounds": [
+          500000.0,
+          2993856.0,
+          501536.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          0,
+          768,
+          256,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_001_r03c00",
+        "scene_id": "scene_001",
+        "cell_id": "r3c0",
+        "score": 0.125272,
+        "thumbnail_url": "/preview-data/thumbnails/scene_001/scene_001_r03c00.webp",
+        "bounds": [
+          500000.0,
+          2994432.0,
+          501536.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          0,
+          672,
+          256,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_005_r03c00",
+        "scene_id": "scene_005",
+        "cell_id": "r3c0",
+        "score": 0.12519,
+        "thumbnail_url": "/preview-data/thumbnails/scene_005/scene_005_r03c00.webp",
+        "bounds": [
+          500000.0,
+          2994432.0,
+          501536.0,
+          2995968.0
+        ],
+        "pixel_bounds": [
+          0,
+          672,
+          256,
+          928
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-01-15T05:30:00Z",
+        "sensor": "SensorA",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r02c00",
+        "scene_id": "scene_002",
+        "cell_id": "r2c0",
+        "score": 0.124069,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r02c00.webp",
+        "bounds": [
+          500000.0,
+          2995776.0,
+          501536.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          0,
+          448,
+          256,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r02c00",
+        "scene_id": "scene_006",
+        "cell_id": "r2c0",
+        "score": 0.121933,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r02c00.webp",
+        "bounds": [
+          500000.0,
+          2995776.0,
+          501536.0,
+          2997312.0
+        ],
+        "pixel_bounds": [
+          0,
+          448,
+          256,
+          704
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_006_r04c00",
+        "scene_id": "scene_006",
+        "cell_id": "r3c0",
+        "score": 0.120071,
+        "thumbnail_url": "/preview-data/thumbnails/scene_006/scene_006_r04c00.webp",
+        "bounds": [
+          500000.0,
+          2993856.0,
+          501536.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          0,
+          768,
+          256,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2024-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      },
+      {
+        "tile_id": "scene_002_r04c00",
+        "scene_id": "scene_002",
+        "cell_id": "r3c0",
+        "score": 0.118469,
+        "thumbnail_url": "/preview-data/thumbnails/scene_002/scene_002_r04c00.webp",
+        "bounds": [
+          500000.0,
+          2993856.0,
+          501536.0,
+          2995392.0
+        ],
+        "pixel_bounds": [
+          0,
+          768,
+          256,
+          1024
+        ],
+        "crs": "EPSG:32643",
+        "acquisition_date": "2023-04-15T05:30:00Z",
+        "sensor": "SensorB",
+        "cloud_fraction": 0.0,
+        "valid_pixel_fraction": 1.0,
+        "dataset": "Synthetic demo archive"
+      }
+    ]
+  }
+}

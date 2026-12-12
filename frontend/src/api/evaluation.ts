@@ -1,8 +1,17 @@
+import { fetchPreviewJson } from '../config/preview'
 import type { EvaluationReportResponse } from '../types/evaluation'
 
 export async function fetchEvaluationReport(
   signal?: AbortSignal,
 ): Promise<EvaluationReportResponse | null> {
+  if (import.meta.env.VITE_PREVIEW === '1') {
+    try {
+      return await fetchPreviewJson<EvaluationReportResponse>('evaluation.json', signal)
+    } catch {
+      return null
+    }
+  }
+
   const response = await fetch('/eval/report', {
     method: 'GET',
     headers: { Accept: 'application/json' },

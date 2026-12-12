@@ -1,0 +1,960 @@
+{
+  "count": 29,
+  "dataset_label": "Synthetic demo archive",
+  "entries": [
+    {
+      "id": 29,
+      "created_at": "2026-12-12T05:09:05.350Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 28,
+      "created_at": "2026-12-12T05:04:52.060Z",
+      "event_type": "review.undo",
+      "actor": "analyst",
+      "entity_type": "change_candidate",
+      "entity_id": "cand_002",
+      "decision": "undo",
+      "note": "Reset demo decisions (audited undo)",
+      "previous_status": "approved",
+      "new_status": "pending",
+      "payload": {
+        "change_type": "clearance",
+        "confidence": 0.8003,
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "decision": "undo",
+        "model_versions": {
+          "embedder_dim": 64,
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "embedder_tier": "tier_c_handcrafted",
+          "faiss_cpu": "1.16.1",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "python": "3.12.10",
+          "rasterio": "1.5.2",
+          "scikit_image": "0.26.0",
+          "scikit_learn": "1.10.0",
+          "umap_learn": "not_installed"
+        },
+        "new_status": "pending",
+        "note": "Reset demo decisions (audited undo)",
+        "previous_note": "Confirmed during Demo Mode walkthrough",
+        "previous_status": "approved",
+        "reverted_audit_id": 27,
+        "thresholds": {
+          "confidence_threshold": 0.42,
+          "split_used": "val_only",
+          "target_precision": 0.9
+        },
+        "timestamp": "2026-12-12T05:04:52.060675+00:00"
+      },
+      "prev_hash": "13503d6372d478cd1dfc88a9d82c51098327c8f564c6e4a7fecc8dc8093fc72c",
+      "entry_hash": "ea5bd9e7772ab877cbc83c6bf04e47e5796407d722f0eb64156c1b83109ce63b"
+    },
+    {
+      "id": 27,
+      "created_at": "2026-12-12T05:04:09.973Z",
+      "event_type": "review.decision",
+      "actor": "analyst",
+      "entity_type": "change_candidate",
+      "entity_id": "cand_002",
+      "decision": "confirm",
+      "note": "Confirmed during Demo Mode walkthrough",
+      "previous_status": "pending",
+      "new_status": "approved",
+      "payload": {
+        "change_type": "clearance",
+        "confidence": 0.8003,
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "decision": "confirm",
+        "model_versions": {
+          "embedder_dim": 64,
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "embedder_tier": "tier_c_handcrafted",
+          "faiss_cpu": "1.16.1",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "python": "3.12.10",
+          "rasterio": "1.5.2",
+          "scikit_image": "0.26.0",
+          "scikit_learn": "1.10.0",
+          "umap_learn": "not_installed"
+        },
+        "new_status": "approved",
+        "note": "Confirmed during Demo Mode walkthrough",
+        "previous_note": null,
+        "previous_status": "pending",
+        "reverted_audit_id": null,
+        "thresholds": {
+          "confidence_threshold": 0.42,
+          "split_used": "val_only",
+          "target_precision": 0.9
+        },
+        "timestamp": "2026-12-12T05:04:09.973126+00:00"
+      },
+      "prev_hash": "e73187895f40dedd902cf06d76bec736a8297798d6900d8788fa8dd7965ad386",
+      "entry_hash": "13503d6372d478cd1dfc88a9d82c51098327c8f564c6e4a7fecc8dc8093fc72c"
+    },
+    {
+      "id": 26,
+      "created_at": "2026-12-12T04:59:08.259Z",
+      "event_type": "review.undo",
+      "actor": "analyst",
+      "entity_type": "change_candidate",
+      "entity_id": "cand_002",
+      "decision": "undo",
+      "note": "Undo previous decision",
+      "previous_status": "approved",
+      "new_status": "pending",
+      "payload": {
+        "change_type": "clearance",
+        "confidence": 0.8003,
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "decision": "undo",
+        "model_versions": {
+          "embedder_dim": 64,
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "embedder_tier": "tier_c_handcrafted",
+          "faiss_cpu": "1.16.1",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "python": "3.12.10",
+          "rasterio": "1.5.2",
+          "scikit_image": "0.26.0",
+          "scikit_learn": "1.10.0",
+          "umap_learn": "not_installed"
+        },
+        "new_status": "pending",
+        "note": "Undo previous decision",
+        "previous_note": null,
+        "previous_status": "approved",
+        "reverted_audit_id": 25,
+        "thresholds": {
+          "confidence_threshold": 0.42,
+          "split_used": "val_only",
+          "target_precision": 0.9
+        },
+        "timestamp": "2026-12-12T04:59:08.259503+00:00"
+      },
+      "prev_hash": "a713e0f3d9de9128b3c1917d44e29e9e0af9b683ba2b1e67cd5d4d3a80adf98a",
+      "entry_hash": "e73187895f40dedd902cf06d76bec736a8297798d6900d8788fa8dd7965ad386"
+    },
+    {
+      "id": 25,
+      "created_at": "2026-12-12T04:58:28.556Z",
+      "event_type": "review.decision",
+      "actor": "analyst",
+      "entity_type": "change_candidate",
+      "entity_id": "cand_002",
+      "decision": "confirm",
+      "note": null,
+      "previous_status": "pending",
+      "new_status": "approved",
+      "payload": {
+        "change_type": "clearance",
+        "confidence": 0.8003,
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "decision": "confirm",
+        "model_versions": {
+          "embedder_dim": 64,
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "embedder_tier": "tier_c_handcrafted",
+          "faiss_cpu": "1.16.1",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "python": "3.12.10",
+          "rasterio": "1.5.2",
+          "scikit_image": "0.26.0",
+          "scikit_learn": "1.10.0",
+          "umap_learn": "not_installed"
+        },
+        "new_status": "approved",
+        "note": null,
+        "previous_note": null,
+        "previous_status": "pending",
+        "reverted_audit_id": null,
+        "thresholds": {
+          "confidence_threshold": 0.42,
+          "split_used": "val_only",
+          "target_precision": 0.9
+        },
+        "timestamp": "2026-12-12T04:58:28.554721+00:00"
+      },
+      "prev_hash": "GENESIS",
+      "entry_hash": "a713e0f3d9de9128b3c1917d44e29e9e0af9b683ba2b1e67cd5d4d3a80adf98a"
+    },
+    {
+      "id": 24,
+      "created_at": "2026-12-12T04:50:41.936Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 23,
+      "created_at": "2026-12-12T04:32:13.132Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 22,
+      "created_at": "2026-12-12T04:14:06.751Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 21,
+      "created_at": "2026-12-12T04:09:41.502Z",
+      "event_type": "review.undo",
+      "actor": "analyst",
+      "entity_type": "change_candidate",
+      "entity_id": "cand_002",
+      "decision": "undo",
+      "note": "Undo previous decision",
+      "previous_status": "rejected",
+      "new_status": "pending",
+      "payload": {
+        "change_type": "clearance",
+        "confidence": 0.8003,
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "decision": "undo",
+        "model_versions": {
+          "embedder_dim": 64,
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "embedder_tier": "tier_c_handcrafted",
+          "faiss_cpu": "1.16.1",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "python": "3.12.10",
+          "rasterio": "1.5.2",
+          "scikit_image": "0.26.0",
+          "scikit_learn": "1.10.0",
+          "umap_learn": "not_installed"
+        },
+        "new_status": "pending",
+        "note": "Undo previous decision",
+        "previous_note": "Verification test reject note",
+        "previous_status": "rejected",
+        "reverted_audit_id": 20,
+        "thresholds": {
+          "confidence_threshold": 0.42,
+          "split_used": "val_only",
+          "target_precision": 0.9
+        },
+        "timestamp": "2026-12-12T04:09:41.502612+00:00"
+      },
+      "prev_hash": "52be6580af6bb2e1901bf362efc6e8a04f6ede755c2503187c1b313fe9bbb41a",
+      "entry_hash": "4b65454f3e0e807824e00a6e07167f38d1fadf65483db8efd1a4f41e324a03f0"
+    },
+    {
+      "id": 20,
+      "created_at": "2026-12-12T04:09:27.424Z",
+      "event_type": "review.decision",
+      "actor": "analyst",
+      "entity_type": "change_candidate",
+      "entity_id": "cand_002",
+      "decision": "reject",
+      "note": "Verification test reject note",
+      "previous_status": "pending",
+      "new_status": "rejected",
+      "payload": {
+        "change_type": "clearance",
+        "confidence": 0.8003,
+        "config_hash": "66e3656203efd577645fec32906d83d3f7047eeeb78592d15a3363d6199dd23e",
+        "decision": "reject",
+        "model_versions": {
+          "embedder_dim": 64,
+          "embedder_model": "handcrafted-spectral-texture-v1",
+          "embedder_tier": "tier_c_handcrafted",
+          "faiss_cpu": "1.16.1",
+          "fastapi": "0.167.0",
+          "numpy": "2.5.5",
+          "python": "3.12.10",
+          "rasterio": "1.5.2",
+          "scikit_image": "0.26.0",
+          "scikit_learn": "1.10.0",
+          "umap_learn": "not_installed"
+        },
+        "new_status": "rejected",
+        "note": "Verification test reject note",
+        "previous_note": null,
+        "previous_status": "pending",
+        "reverted_audit_id": null,
+        "thresholds": {
+          "confidence_threshold": 0.42,
+          "split_used": "val_only",
+          "target_precision": 0.9
+        },
+        "timestamp": "2026-12-12T04:09:27.422710+00:00"
+      },
+      "prev_hash": "GENESIS",
+      "entry_hash": "52be6580af6bb2e1901bf362efc6e8a04f6ede755c2503187c1b313fe9bbb41a"
+    },
+    {
+      "id": 19,
+      "created_at": "2026-12-12T03:59:52.910Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 18,
+      "created_at": "2026-12-12T03:44:17.469Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 17,
+      "created_at": "2026-12-12T03:41:00.866Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 16,
+      "created_at": "2026-12-12T03:38:39.326Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 15,
+      "created_at": "2026-12-11T19:04:51.181Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 14,
+      "created_at": "2026-12-11T19:02:49.878Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 9,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.42
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 13,
+      "created_at": "2026-12-11T18:46:18.145Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 6,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 12,
+      "created_at": "2026-12-11T18:44:43.767Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 6,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 11,
+      "created_at": "2026-12-11T18:42:49.773Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 6,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 10,
+      "created_at": "2026-12-11T18:40:31.162Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 9,
+      "created_at": "2026-12-11T18:37:23.632Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 8,
+      "created_at": "2026-12-11T18:35:00.257Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 7,
+      "created_at": "2026-12-11T18:30:52.512Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 6,
+        "suppressed_count": 7,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 6,
+      "created_at": "2026-12-11T18:26:53.258Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 5,
+      "created_at": "2026-12-11T18:23:20.537Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 8,
+        "suppressed_count": 5,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 4,
+      "created_at": "2026-12-11T18:20:34.132Z",
+      "event_type": "change.analyze",
+      "actor": "backend.change",
+      "entity_type": "change_candidates",
+      "entity_id": "batch",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "analyzed_scenes": 8,
+        "reported_count": 6,
+        "suppressed_count": 6,
+        "config": {
+          "enable_registration": true,
+          "enable_normalization": true,
+          "enable_quality_masks": true,
+          "enable_seasonal_suppression": true,
+          "enable_persistence": true,
+          "min_blob_area_px": 450,
+          "min_later_observations": 2,
+          "min_valid_cell_fraction": 0.55,
+          "confidence_threshold": 0.37
+        }
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 3,
+      "created_at": "2026-12-11T17:54:18.922Z",
+      "event_type": "ingest.full",
+      "actor": "scripts.ingest",
+      "entity_type": "index",
+      "entity_id": "tier_c_handcrafted",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "ingested_scenes": [
+          "scene_001",
+          "scene_002",
+          "scene_003",
+          "scene_004",
+          "scene_005",
+          "scene_006",
+          "scene_007",
+          "scene_008"
+        ],
+        "skipped_scenes": [],
+        "added_tiles": 200,
+        "total_tiles": 200,
+        "index_rebuilt": true
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 2,
+      "created_at": "2026-12-11T17:52:51.170Z",
+      "event_type": "ingest.incremental",
+      "actor": "scripts.ingest",
+      "entity_type": "index",
+      "entity_id": "tier_c_handcrafted",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "ingested_scenes": [],
+        "skipped_scenes": [
+          "scene_001",
+          "scene_002",
+          "scene_003",
+          "scene_004",
+          "scene_005",
+          "scene_006",
+          "scene_007",
+          "scene_008"
+        ],
+        "added_tiles": 0,
+        "total_tiles": 200,
+        "index_rebuilt": false
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    },
+    {
+      "id": 1,
+      "created_at": "2026-12-11T17:51:39.017Z",
+      "event_type": "ingest.full",
+      "actor": "scripts.ingest",
+      "entity_type": "index",
+      "entity_id": "tier_c_handcrafted",
+      "decision": null,
+      "note": null,
+      "previous_status": null,
+      "new_status": null,
+      "payload": {
+        "ingested_scenes": [
+          "scene_001",
+          "scene_002",
+          "scene_003",
+          "scene_004",
+          "scene_005",
+          "scene_006",
+          "scene_007",
+          "scene_008"
+        ],
+        "skipped_scenes": [],
+        "added_tiles": 200,
+        "total_tiles": 200,
+        "index_rebuilt": true
+      },
+      "prev_hash": null,
+      "entry_hash": null
+    }
+  ]
+}

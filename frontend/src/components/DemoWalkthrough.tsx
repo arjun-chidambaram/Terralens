@@ -22,6 +22,7 @@ import { fetchEvaluationReport } from '../api/evaluation'
 import { fetchReviewQueue, submitReviewDecision } from '../api/review'
 import { searchByText } from '../api/search'
 import { Badge, useToast } from './index'
+import { IS_PREVIEW_MODE } from '../config/preview'
 import type { AuditLogEntry } from '../types/audit'
 import type { ChangeCandidate } from '../types/change'
 import type { EvaluationReportResponse } from '../types/evaluation'
@@ -451,18 +452,34 @@ export function DemoWalkthrough({
               <div className="space-y-2 rounded-xl border border-white/10 bg-[#0B1020]/70 p-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-slate-200">
-                    Confirm the top candidate in the queue:
+                    {IS_PREVIEW_MODE
+                      ? 'Confirm is disabled in read-only online preview:'
+                      : 'Confirm the top candidate in the queue:'}
                   </span>
                   <button
                     type="button"
-                    disabled={busyAction}
+                    disabled={IS_PREVIEW_MODE || busyAction}
+                    title={
+                      IS_PREVIEW_MODE
+                        ? 'Disabled in read-only online preview; run TerraLens locally to submit audited decisions.'
+                        : undefined
+                    }
                     onClick={() => void handleConfirmOneCandidate()}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#2DD4BF] px-3 py-1.5 text-xs font-semibold text-[#0B1020] hover:bg-[#5EEAD4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#2DD4BF] px-3 py-1.5 text-xs font-semibold text-[#0B1020] hover:bg-[#5EEAD4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    {busyAction ? 'Saving...' : 'Confirm top candidate'}
+                    {IS_PREVIEW_MODE
+                      ? 'Confirm (disabled)'
+                      : busyAction
+                        ? 'Saving...'
+                        : 'Confirm top candidate'}
                   </button>
                 </div>
+                {IS_PREVIEW_MODE && (
+                  <p className="text-[11px] text-amber-200/90">
+                    Static preview mode never writes to SQLite. Click Next to inspect the saved offline audit log.
+                  </p>
+                )}
                 {lastConfirmed && (
                   <p className="text-[11px] text-[#2DD4BF]">
                     Confirmed {formatChangeType(lastConfirmed.changeType)} ({lastConfirmed.id},{' '}
@@ -530,15 +547,24 @@ export function DemoWalkthrough({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {demoDecidedIds.length > 0 && (
+              {(IS_PREVIEW_MODE || demoDecidedIds.length > 0) && (
                 <button
                   type="button"
-                  disabled={busyAction}
+                  disabled={IS_PREVIEW_MODE || busyAction}
+                  title={
+                    IS_PREVIEW_MODE
+                      ? 'Reset demo decisions is disabled in read-only preview because no mutations occur.'
+                      : undefined
+                  }
                   onClick={() => void handleResetDemoDecisions()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-medium text-[#FBBF24] hover:bg-[#F59E0B]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-medium text-[#FBBF24] hover:bg-[#F59E0B]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Reset demo decisions ({demoDecidedIds.length})</span>
+                  <span>
+                    {IS_PREVIEW_MODE
+                      ? 'Reset demo decisions (disabled)'
+                      : `Reset demo decisions (${demoDecidedIds.length})`}
+                  </span>
                 </button>
               )}
 
