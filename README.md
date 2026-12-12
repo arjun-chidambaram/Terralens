@@ -178,3 +178,15 @@ Start the server (`.\.venv\Scripts\python.exe scripts/tasks.py run --skip-build`
   .\.venv\Scripts\python.exe scripts/tasks.py eval
   .\.venv\Scripts\python.exe scripts/export_preview.py
   ```
+
+---
+
+## Live hosted demo (Render)
+
+> [!IMPORTANT]
+> The Render deployment (`Dockerfile` + `render.yaml`) is an optional demo copy of the real full-stack app. The real TerraLens product runs locally and fully offline.
+
+- **Multi-stage Docker image ([Dockerfile](Dockerfile)):**
+  - **Stage 1 (`node:22-alpine`):** runs `npm ci && npm run build` (the normal offline build into `frontend/dist`, never `build:preview`).
+  - **Stage 2 (`python:3.12-slim`):** installs `requirements.txt` (with automatic NumPy cosine fallback if `faiss-cpu` fails; no `torch` or `open_clip`), generates the `Synthetic demo archive`, SQLite DB, thumbnails, vector index, initial change candidates, and `reports/evaluation.json` at image build time, and starts single-worker `uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1`.
+- **Blueprint ([render.yaml](render.yaml)) & ignore rules ([.dockerignore](.dockerignore)):** Configures a Docker web service with `healthCheckPath: /health`, `TERRALENS_HOSTED_DEMO=1` (shows the banner `"Hosted demo on a Synthetic demo archive. The real TerraLens runs fully offline."` while `/system/info` reports real network status `ONLINE`), and single-thread BLAS/OMP variables (`OMP_NUM_THREADS=1`, etc.) to limit runtime memory.

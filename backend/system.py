@@ -84,6 +84,15 @@ def get_ram_info() -> dict[str, Any]:
     }
 
 
+def is_hosted_demo() -> bool:
+    """Return True only when running inside a hosted live demo container."""
+    return os.environ.get("TERRALENS_HOSTED_DEMO", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+    }
+
+
 def build_system_info(
     *,
     db_path: Path,
@@ -108,4 +117,5 @@ def build_system_info(
         "network_status": network_check.get("status", "OFFLINE"),
         "network_check": network_check,
         "db_ready": check_db_ready(db_path),
+        "hosted_demo": is_hosted_demo(),
     }

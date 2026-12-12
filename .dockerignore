@@ -1,0 +1,44 @@
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Git & editor
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node & prebuilt frontend outputs (rebuilt cleanly inside Docker stage 1)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-preview/
+frontend/public/preview-data/
+frontend/.vite/
+
+# Local weights excluded (keep only calibrated threshold json + registry doc)
+models/*
+!models/change_threshold.json
+!models/MODELS.md
+
+# Generated runtime archive & reports (generated inside Docker build)
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
+*.sqlite
+*.db
+*.db-shm
+*.db-wal
+*.local
+.env
+.env.*

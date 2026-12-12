@@ -51,4 +51,5 @@ export interface SystemInfoResponse {
   network_status: NetworkStatus
   network_check: NetworkCheckDetail
   db_ready: boolean
+  hosted_demo?: boolean
 }

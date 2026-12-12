@@ -327,7 +327,7 @@ export function AppShell({
           </div>
         </header>
 
-        {IS_PREVIEW_MODE && (
+        {IS_PREVIEW_MODE ? (
           <div
             role="region"
             aria-label="Static online preview notice"
@@ -338,6 +338,19 @@ export function AppShell({
               <span>{PREVIEW_BANNER_TEXT}</span>
             </div>
           </div>
+        ) : (
+          systemInfo?.hosted_demo && (
+            <div
+              role="region"
+              aria-label="Hosted live demo notice"
+              className="border-b border-[#2DD4BF]/35 bg-[#2DD4BF]/10 px-4 py-2.5 text-xs font-medium text-teal-100 sm:px-6"
+            >
+              <div className="mx-auto flex max-w-7xl items-center gap-2.5">
+                <Wifi className="h-4 w-4 shrink-0 text-[#2DD4BF]" aria-hidden="true" />
+                <span>Hosted demo on a Synthetic demo archive. The real TerraLens runs fully offline.</span>
+              </div>
+            </div>
+          )
         )}
 
         <main id="main-content" className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
