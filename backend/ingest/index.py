@@ -154,6 +154,37 @@ class VectorIndex:
         order = np.argsort(-sims)[:top_k]
         return [(int(self._np_ids[i]), float(sims[i])) for i in order]
 
+    def get_vectors_by_ids(self, ids: list[int]) -> tuple[np.ndarray, np.ndarray]:
+        """Reconstruct L2-normalized vectors for the requested faiss_ids."""
+        if not ids or self.ntotal == 0:
+            return np.empty((0,), dtype=np.int64), np.empty((0, self.dim), dtype=np.float32)
+
+        valid_ids: list[int] = []
+        vectors: list[np.ndarray] = []
+
+        if self.backend == "faiss_hnsw":
+            for fid in ids:
+                try:
+                    vec = np.asarray(self._faiss_index.reconstruct(int(fid)), dtype=np.float32)
+                except RuntimeError:
+                    continue
+                valid_ids.append(int(fid))
+                vectors.append(vec)
+        else:
+            pos_by_id = {int(fid): idx for idx, fid in enumerate(self._np_ids.tolist())}
+            for fid in ids:
+                idx = pos_by_id.get(int(fid))
+                if idx is not None:
+                    valid_ids.append(int(fid))
+                    vectors.append(self._np_vectors[idx])
+
+        if not valid_ids:
+            return np.empty((0,), dtype=np.int64), np.empty((0, self.dim), dtype=np.float32)
+        return (
+            np.asarray(valid_ids, dtype=np.int64),
+            self._normalize(np.vstack(vectors)),
+        )
+
     def save(self) -> dict[str, Any]:
         """Persist index and metadata to index_dir and return size stats."""
         self.index_dir.mkdir(parents=True, exist_ok=True)

@@ -135,6 +135,41 @@ def clear_analyze_cache() -> None:
         _LAST_PERSISTED_KEY.clear()
 
 
+def sync_decision_in_cache(
+    candidate_id: str,
+    *,
+    status: str,
+    notes: str | None = None,
+) -> None:
+    """Keep cached /change/analyze entries synchronized with analyst review decisions."""
+    with _CACHE_LOCK:
+        for entry in _ANALYZE_CACHE.values():
+            resp = entry.get("response")
+            if isinstance(resp, dict):
+                cands = resp.get("candidates")
+                if isinstance(cands, list):
+                    for cand in cands:
+                        if cand.get("id") == candidate_id:
+                            cand["status"] = status
+                            cand["notes"] = notes
+                    resp["reported_count"] = sum(
+                        1 for c in cands if c.get("status") != "suppressed"
+                    )
+                    resp["suppressed_count"] = sum(
+                        1 for c in cands if c.get("status") == "suppressed"
+                    )
+            updated_rows = []
+            for row in entry.get("db_rows", []):
+                if row and row[0] == candidate_id:
+                    row_list = list(row)
+                    # index 9 in _INSERT_CANDIDATE_SQL is status
+                    row_list[9] = status
+                    updated_rows.append(tuple(row_list))
+                else:
+                    updated_rows.append(row)
+            entry["db_rows"] = updated_rows
+
+
 def _scene_rows_for_window(
     db_path: Path,
     *,

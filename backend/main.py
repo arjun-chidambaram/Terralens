@@ -12,6 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from backend.audit import audit_router
 from backend.change import change_router
 from backend.config import (
     CHANGE_MEDIA_DIR,
@@ -23,8 +24,10 @@ from backend.config import (
     get_db_path,
 )
 from backend.db import check_db_ready, init_db
+from backend.discovery import discovery_router
 from backend.ingest.embedder import select_embedder
 from backend.retrieval import retrieval_router
+from backend.review import review_router
 from backend.system import build_system_info, check_network_status
 
 
@@ -115,6 +118,9 @@ def create_app(
 
     app.include_router(retrieval_router)
     app.include_router(change_router)
+    app.include_router(discovery_router)
+    app.include_router(review_router)
+    app.include_router(audit_router)
 
     resolved_thumbnails_dir.mkdir(parents=True, exist_ok=True)
     app.mount(

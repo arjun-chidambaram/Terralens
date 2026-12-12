@@ -682,7 +682,7 @@ export function ChangeExplorerPage() {
                     Suppressed false alarms ({suppressedCandidates.length})
                   </h2>
                   <Badge tone="amber" icon={<EyeOff className="h-3 w-3" />}>
-                    Rejected
+                    Auto-suppressed
                   </Badge>
                 </div>
 
