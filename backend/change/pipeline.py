@@ -6,8 +6,9 @@ import copy
 import json
 import threading
 import time
+import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -111,6 +112,8 @@ def _save_candidate_media(
 _CACHE_LOCK = threading.Lock()
 _ANALYZE_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
 _LAST_PERSISTED_KEY: dict[str, tuple[Any, ...]] = {}
+_JOBS_LOCK = threading.Lock()
+_JOBS: dict[str, dict[str, Any]] = {}
 
 _INSERT_CANDIDATE_SQL = """
 INSERT INTO change_candidates (
@@ -217,6 +220,69 @@ def _make_analyze_cache_key(
     )
 
 
+def list_change_scenes_from_db(db_path: Path) -> dict[str, Any]:
+    """Return ordered scene acquisitions with mean tile cloud fraction for the timeline."""
+    init_db(db_path)
+    conn = get_connection(db_path)
+    try:
+        rows = conn.execute(
+            """
+            SELECT
+                s.id AS scene_id,
+                s.captured_at AS captured_at,
+                s.sensor AS sensor,
+                s.bounds_json AS bounds_json,
+                s.is_synthetic AS is_synthetic,
+                s.source_label AS source_label,
+                COALESCE(AVG(t.cloud_fraction), 0.0) AS cloud_fraction,
+                COUNT(t.id) AS tile_count
+            FROM scenes s
+            LEFT JOIN tiles t ON t.scene_id = s.id
+            GROUP BY s.id
+            ORDER BY s.captured_at ASC
+            """
+        ).fetchall()
+    finally:
+        conn.close()
+
+    scenes_out: list[dict[str, Any]] = []
+    for r in rows:
+        bounds = None
+        if r["bounds_json"]:
+            try:
+                parsed = json.loads(r["bounds_json"])
+                if isinstance(parsed, list) and len(parsed) == 4:
+                    bounds = [float(v) for v in parsed]
+            except Exception:
+                bounds = None
+        scenes_out.append(
+            {
+                "scene_id": str(r["scene_id"]),
+                "date": str(r["captured_at"]),
+                "sensor": r["sensor"],
+                "cloud_fraction": round(float(r["cloud_fraction"]), 4),
+                "tile_count": int(r["tile_count"]),
+                "bounds": bounds,
+                "is_synthetic": bool(r["is_synthetic"]),
+                "source_label": str(r["source_label"] or "Local archive"),
+            }
+        )
+    return {
+        "count": len(scenes_out),
+        "scenes": scenes_out,
+    }
+
+
+def _emit_progress(
+    progress_callback: Callable[[int, str, str], None] | None,
+    percent: int,
+    stage: str,
+    stage_label: str,
+) -> None:
+    if progress_callback is not None:
+        progress_callback(max(0, min(100, int(percent))), stage, stage_label)
+
+
 def run_change_analysis(
     *,
     db_path: Path,
@@ -227,9 +293,11 @@ def run_change_analysis(
     date_from: str | None = None,
     date_to: str | None = None,
     persist: bool = True,
+    progress_callback: Callable[[int, str, str], None] | None = None,
 ) -> dict[str, Any]:
     """Execute end-to-end change analysis on ingested scenes and optionally persist to SQLite."""
     t0 = time.perf_counter()
+    _emit_progress(progress_callback, 3, "loading", "Checking archive scenes & cache")
     scene_rows = _scene_rows_for_window(db_path, date_from=date_from, date_to=date_to)
     if len(scene_rows) < 2:
         raise ValueError("At least 2 scenes are required in the selected window for change analysis.")
@@ -270,6 +338,7 @@ def run_change_analysis(
                             _LAST_PERSISTED_KEY[db_key] = cache_key
                 finally:
                     conn.close()
+            _emit_progress(progress_callback, 100, "cached", "Loaded cached change analysis")
             resp_copy = copy.deepcopy(cached_entry["response"])
             resp_copy["cached"] = True
             resp_copy["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
@@ -304,17 +373,25 @@ def run_change_analysis(
                 "db_rows": [],
                 "media_paths": [],
             }
+        _emit_progress(progress_callback, 100, "completed", "No cells overlapped selection")
         return empty_resp
 
-    preprocessed = preprocess_scenes(scenes, config)
+    preprocessed = preprocess_scenes(
+        scenes, config, progress_callback=progress_callback
+    )
     by_id = {sc.scene_id: sc for sc in preprocessed}
     candidates = analyze_timeseries(
-        preprocessed, embedder, config, cells_filter=cells_filter
+        preprocessed,
+        embedder,
+        config,
+        cells_filter=cells_filter,
+        progress_callback=progress_callback,
     )
 
     db_rows: list[tuple[Any, ...]] = []
     media_paths: list[str] = []
     if persist:
+        _emit_progress(progress_callback, 90, "rendering", "Rendering imagery overlays & saving candidates")
         init_db(db_path)
         media_dir.mkdir(parents=True, exist_ok=True)
         conn = get_connection(db_path)
@@ -415,7 +492,107 @@ def run_change_analysis(
         }
         if persist:
             _LAST_PERSISTED_KEY[str(db_path.resolve())] = cache_key
+    _emit_progress(progress_callback, 100, "completed", "Change analysis completed")
     return response
+
+
+def start_change_analysis_job(
+    *,
+    db_path: Path,
+    media_dir: Path,
+    embedder: EmbedderProtocol,
+    config: ChangeAnalysisConfig,
+    bbox: list[float] | None = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> dict[str, Any]:
+    """Validate scene availability and launch background change analysis with progress."""
+    scene_rows = _scene_rows_for_window(db_path, date_from=date_from, date_to=date_to)
+    if len(scene_rows) < 2:
+        raise ValueError("At least 2 scenes are required in the selected window for change analysis.")
+
+    job_id = uuid.uuid4().hex[:16]
+    job_record: dict[str, Any] = {
+        "job_id": job_id,
+        "status": "running",
+        "percent": 2,
+        "stage": "queued",
+        "stage_label": "Starting multi-temporal analysis",
+        "cached": False,
+        "error": None,
+        "result": None,
+    }
+    with _JOBS_LOCK:
+        if len(_JOBS) >= 50:
+            oldest_done = [
+                k for k, v in _JOBS.items() if v["status"] in ("completed", "failed")
+            ]
+            for old_key in oldest_done[: max(0, len(_JOBS) - 40)]:
+                _JOBS.pop(old_key, None)
+        _JOBS[job_id] = job_record
+
+    def _on_progress(percent: int, stage: str, stage_label: str) -> None:
+        with _JOBS_LOCK:
+            rec = _JOBS.get(job_id)
+            if rec is None or rec["status"] in ("completed", "failed"):
+                return
+            rec["percent"] = percent
+            rec["stage"] = stage
+            rec["stage_label"] = stage_label
+
+    def _worker() -> None:
+        try:
+            res = run_change_analysis(
+                db_path=db_path,
+                media_dir=media_dir,
+                embedder=embedder,
+                config=config,
+                bbox=bbox,
+                date_from=date_from,
+                date_to=date_to,
+                persist=True,
+                progress_callback=_on_progress,
+            )
+            with _JOBS_LOCK:
+                rec = _JOBS.get(job_id)
+                if rec is not None:
+                    rec["status"] = "completed"
+                    rec["percent"] = 100
+                    rec["cached"] = bool(res.get("cached", False))
+                    rec["stage"] = "cached" if rec["cached"] else "completed"
+                    rec["stage_label"] = (
+                        "Loaded cached analysis" if rec["cached"] else "Analysis completed"
+                    )
+                    rec["result"] = res
+        except Exception as exc:
+            with _JOBS_LOCK:
+                rec = _JOBS.get(job_id)
+                if rec is not None:
+                    rec["status"] = "failed"
+                    rec["stage"] = "failed"
+                    rec["stage_label"] = str(exc)
+                    rec["error"] = str(exc)
+
+    thread = threading.Thread(
+        target=_worker, name=f"terralens-change-{job_id}", daemon=True
+    )
+    thread.start()
+    return {
+        "job_id": job_id,
+        "status": "running",
+        "percent": 2,
+        "stage": "queued",
+        "stage_label": "Starting multi-temporal analysis",
+    }
+
+
+def get_change_job(job_id: str) -> dict[str, Any] | None:
+    """Fetch a deep snapshot of an async change analysis job."""
+    with _JOBS_LOCK:
+        rec = _JOBS.get(job_id)
+        if rec is None:
+            return None
+        return copy.deepcopy(rec)
 
 
 def format_candidate_summary(cand: DetectedCandidate) -> dict[str, Any]:

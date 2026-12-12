@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 from scipy.ndimage import binary_dilation, gaussian_filter, shift as ndi_shift
@@ -97,12 +97,15 @@ def _match_band_clear_pixels(
 def preprocess_scenes(
     scenes: list[SceneData],
     config: ChangeAnalysisConfig,
+    *,
+    progress_callback: Callable[[int, str, str], None] | None = None,
 ) -> list[ScenePreprocessed]:
     """Run co-registration, radiometric normalization, and quality masking."""
     if not scenes:
         return []
 
     ordered = sorted(scenes, key=lambda s: _parse_dt(s.captured_at))
+    ordered_count = len(ordered)
     ref_scene = ordered[0]
     ref_01 = np.clip(ref_scene.array[:4].astype(np.float32) / 10000.0, 0.0, 1.0)
     ref_lum = ref_01[:3].mean(axis=0)
@@ -114,6 +117,14 @@ def preprocess_scenes(
         arr_01 = np.clip(scene.array[:4].astype(np.float32) / 10000.0, 0.0, 1.0)
         mov_lum = arr_01[:3].mean(axis=0)
         mov_clear_init = ~_initial_bright_mask(arr_01)
+
+        if progress_callback is not None:
+            pct = 8 + int((idx / max(1, ordered_count)) * 14)
+            progress_callback(
+                pct,
+                "co_registration",
+                f"Co-registering {scene.scene_id} ({idx + 1}/{ordered_count})",
+            )
 
         # 1. Co-registration (phase cross-correlation)
         shift_applied = (0.0, 0.0)
@@ -150,6 +161,13 @@ def preprocess_scenes(
             residual_px = 0.0
 
         # 2. Radiometric normalization per sensor (histogram matching on clear pixels)
+        if progress_callback is not None:
+            pct = 22 + int((idx / max(1, ordered_count)) * 12)
+            progress_callback(
+                pct,
+                "normalisation",
+                f"Normalising radiometry for {scene.scene_id} ({idx + 1}/{ordered_count})",
+            )
         mov_clear_post = ~_initial_bright_mask(arr_01)
         if config.enable_normalization and idx > 0 and scene.sensor != ref_scene.sensor:
             norm_arr = np.zeros_like(arr_01)
@@ -160,6 +178,13 @@ def preprocess_scenes(
             arr_01 = norm_arr
 
         # 3. Quality masks (cloud, shadow, snow-like bright patch, haze)
+        if progress_callback is not None:
+            pct = 34 + int((idx / max(1, ordered_count)) * 12)
+            progress_callback(
+                pct,
+                "masks",
+                f"Computing quality masks for {scene.scene_id} ({idx + 1}/{ordered_count})",
+            )
         h, w = scene.height, scene.width
         if config.enable_quality_masks:
             r, g, b, nir = arr_01[0], arr_01[1], arr_01[2], arr_01[3]

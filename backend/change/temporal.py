@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 
@@ -132,11 +132,14 @@ def analyze_timeseries(
     config: ChangeAnalysisConfig,
     *,
     cells_filter: list[tuple[int, int]] | None = None,
+    progress_callback: Callable[[int, str, str], None] | None = None,
 ) -> list[DetectedCandidate]:
     """Run multi-temporal change analysis across preprocessed scenes."""
     if len(scenes) < 2:
         return []
 
+    if progress_callback is not None:
+        progress_callback(48, "evidence", "Computing spectral indices & embeddings")
     indices_per_scene: list[SpectralIndices] = [
         compute_indices(sc.array_norm) for sc in scenes
     ]
@@ -153,7 +156,15 @@ def analyze_timeseries(
     for r, c in cells_list:
         obs_matrix[f"r{r}c{c}"] = []
 
+    total_pairs = max(1, len(scenes) - 1)
     for t_idx in range(1, len(scenes)):
+        if progress_callback is not None:
+            pct = 50 + int(((t_idx - 1) / total_pairs) * 28)
+            progress_callback(
+                pct,
+                "evidence",
+                f"Evaluating change evidence ({scenes[t_idx].scene_id}, {t_idx}/{total_pairs})",
+            )
         pair_obs = compute_pair_evidence(
             ref_scene,
             scenes[t_idx],
@@ -166,6 +177,9 @@ def analyze_timeseries(
         )
         for cid, obs in pair_obs.items():
             obs_matrix[cid].append(obs)
+
+    if progress_callback is not None:
+        progress_callback(80, "persistence", "Checking seasonal cycles & temporal persistence")
 
     # Archive-wide typical seasonal NDVI delta per time step (for seasonal fallback)
     archive_seasonal_ndvi = []

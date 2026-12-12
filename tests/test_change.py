@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -561,3 +562,117 @@ def test_water_classification_small_brightness_delta(tmp_path: Path) -> None:
     assert len(cands) == 1
     assert cands[0].status == "pending"
     assert cands[0].change_type == "water_extent_variation"
+
+
+def test_change_scenes_and_async_job_progress(tmp_path: Path) -> None:
+    """Verify GET /change/scenes and async POST /change/analyze?async=true + GET /change/jobs/{id}."""
+    scenes_dir = tmp_path / "scenes"
+    db_path = tmp_path / "terralens.db"
+    thumbs_dir = tmp_path / "thumbs"
+    index_dir = tmp_path / "index"
+    models_dir = tmp_path / "models"
+    reports_dir = tmp_path / "reports"
+    media_dir = tmp_path / "change_media"
+    thr_path = models_dir / "change_threshold.json"
+    models_dir.mkdir()
+    thr_path.write_text(json.dumps({"confidence_threshold": 0.35}), encoding="utf-8")
+
+    dts = [
+        "2023-01-15T05:30:00Z",
+        "2023-04-15T05:30:00Z",
+        "2023-07-15T05:30:00Z",
+        "2023-10-15T05:30:00Z",
+        "2024-01-15T05:30:00Z",
+    ]
+    for i, dt in enumerate(dts):
+        _write_mini_tif(
+            scenes_dir / f"s{i}.tif",
+            _make_scene_array(
+                seed=60 + i,
+                sensor="SensorA" if i % 2 == 0 else "SensorB",
+                month=[1, 4, 7, 10, 1][i],
+                add_construction=(i >= 1),
+                add_cloud_on_construction=(i == 1),
+            ),
+            scene_id=f"s{i}",
+            sensor="SensorA" if i % 2 == 0 else "SensorB",
+            dt=dt,
+        )
+
+    run_ingestion(
+        scenes_dir=scenes_dir,
+        db_path=db_path,
+        thumbnails_dir=thumbs_dir,
+        index_dir=index_dir,
+        models_dir=models_dir,
+        reports_dir=reports_dir,
+        rebuild=True,
+    )
+
+    app = create_app(
+        db_path=db_path,
+        frontend_dist_dir=tmp_path / "no_dist",
+        models_dir=models_dir,
+        index_dir=index_dir,
+        thumbnails_dir=thumbs_dir,
+        change_media_dir=media_dir,
+        change_threshold_path=thr_path,
+        network_checker=lambda: {"status": "OFFLINE"},
+    )
+    with TestClient(app) as client:
+        scenes_resp = client.get("/change/scenes")
+        assert scenes_resp.status_code == 200
+        sdata = scenes_resp.json()
+        assert sdata["count"] == 5
+        assert [s["scene_id"] for s in sdata["scenes"]] == ["s0", "s1", "s2", "s3", "s4"]
+        assert [s["date"] for s in sdata["scenes"]] == dts
+        assert sdata["scenes"][1]["cloud_fraction"] > 0.05
+
+        start_resp = client.post(
+            "/change/analyze?async=true",
+            json={"bbox": [500000.0, 2998464.0, 501536.0, 3000000.0]},
+        )
+        assert start_resp.status_code == 202
+        job_id = start_resp.json()["job_id"]
+
+        seen_stages: list[str] = []
+        final_job = None
+        for _ in range(80):
+            jr = client.get(f"/change/jobs/{job_id}")
+            assert jr.status_code == 200
+            jdata = jr.json()
+            seen_stages.append(jdata["stage"])
+            if jdata["status"] in ("completed", "failed"):
+                final_job = jdata
+                break
+            time.sleep(0.05)
+
+        assert final_job is not None
+        assert final_job["status"] == "completed"
+        assert final_job["percent"] == 100
+        assert final_job["result"]["reported_count"] == 1
+        assert final_job["result"]["cached"] is False
+        assert any(
+            st in ("queued", "loading", "co_registration", "normalisation", "masks", "evidence", "persistence", "rendering", "completed")
+            for st in seen_stages
+        )
+
+        # Second async call for same parameters completes via cache
+        cached_job_resp = client.post(
+            "/change/analyze?async=true",
+            json={"bbox": [500000.0, 2998464.0, 501536.0, 3000000.0]},
+        )
+        assert cached_job_resp.status_code == 202
+        cid2 = cached_job_resp.json()["job_id"]
+        done2 = None
+        for _ in range(40):
+            jr2 = client.get(f"/change/jobs/{cid2}").json()
+            if jr2["status"] == "completed":
+                done2 = jr2
+                break
+            time.sleep(0.02)
+        assert done2 is not None
+        assert done2["cached"] is True
+        assert done2["result"]["cached"] is True
+
+        assert client.get("/change/jobs/nonexistent-job").status_code == 404

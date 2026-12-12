@@ -1,0 +1,126 @@
+import type {
+  ChangeAnalyzeResponse,
+  ChangeCandidate,
+  ChangeJobStatusResponse,
+  ChangeScenesResponse,
+} from '../types/change'
+
+async function extractErrorDetail(response: Response): Promise<string> {
+  try {
+    const data = (await response.json()) as { detail?: unknown }
+    if (typeof data?.detail === 'string') return data.detail
+    if (Array.isArray(data?.detail) && data.detail.length > 0) {
+      const first = data.detail[0] as { msg?: string }
+      if (first?.msg) return first.msg
+    }
+  } catch {
+    // Fallback to HTTP status
+  }
+  return `Request failed with status ${response.status}`
+}
+
+export async function fetchChangeScenes(
+  signal?: AbortSignal,
+): Promise<ChangeScenesResponse> {
+  const response = await fetch('/change/scenes', {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (!response.ok) {
+    throw new Error(await extractErrorDetail(response))
+  }
+  return (await response.json()) as ChangeScenesResponse
+}
+
+export interface AnalyzeParams {
+  bbox: [number, number, number, number] | null
+  date_from: string | null
+  date_to: string | null
+}
+
+export async function startChangeAnalysisJob(
+  params: AnalyzeParams,
+  signal?: AbortSignal,
+): Promise<ChangeJobStatusResponse> {
+  const response = await fetch('/change/analyze?async=true', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      bbox: params.bbox,
+      date_from: params.date_from || null,
+      date_to: params.date_to || null,
+    }),
+    signal,
+  })
+  if (!response.ok) {
+    throw new Error(await extractErrorDetail(response))
+  }
+  return (await response.json()) as ChangeJobStatusResponse
+}
+
+export async function fetchChangeJobStatus(
+  jobId: string,
+  signal?: AbortSignal,
+): Promise<ChangeJobStatusResponse> {
+  const response = await fetch(`/change/jobs/${encodeURIComponent(jobId)}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (!response.ok) {
+    throw new Error(await extractErrorDetail(response))
+  }
+  return (await response.json()) as ChangeJobStatusResponse
+}
+
+export async function fetchChangeCandidates(
+  includeSuppressed = true,
+  signal?: AbortSignal,
+): Promise<{
+  count: number
+  reported_count: number
+  suppressed_count: number
+  candidates: ChangeCandidate[]
+}> {
+  const response = await fetch(
+    `/change/candidates?include_suppressed=${includeSuppressed ? 'true' : 'false'}`,
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal,
+    },
+  )
+  if (!response.ok) {
+    throw new Error(await extractErrorDetail(response))
+  }
+  return (await response.json()) as {
+    count: number
+    reported_count: number
+    suppressed_count: number
+    candidates: ChangeCandidate[]
+  }
+}
+
+export async function fetchChangeCandidateDetail(
+  candidateId: string,
+  signal?: AbortSignal,
+): Promise<ChangeCandidate> {
+  const response = await fetch(
+    `/change/candidates/${encodeURIComponent(candidateId)}`,
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal,
+    },
+  )
+  if (!response.ok) {
+    throw new Error(await extractErrorDetail(response))
+  }
+  return (await response.json()) as ChangeCandidate
+}
+
+export type { ChangeAnalyzeResponse }

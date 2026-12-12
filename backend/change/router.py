@@ -5,14 +5,18 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
 from backend.config import CHANGE_THRESHOLD_PATH
 from backend.change.config import ChangeAnalysisConfig
 from backend.change.pipeline import (
     get_candidate_from_db,
+    get_change_job,
     list_candidates_from_db,
+    list_change_scenes_from_db,
     run_change_analysis,
+    start_change_analysis_job,
 )
 from backend.retrieval.service import SearchFilters, validate_date_range
 
@@ -42,11 +46,17 @@ class ChangeAnalyzeRequest(BaseModel):
         return SearchFilters.validate_date_str(v)
 
 
+@router.get("/scenes")
+def get_change_scenes(request: Request) -> dict[str, Any]:
+    return list_change_scenes_from_db(request.app.state.db_path)
+
+
 @router.post("/analyze")
 def post_change_analyze(
     request: Request,
     body: ChangeAnalyzeRequest | None = None,
-) -> dict[str, Any]:
+    async_mode: bool = Query(default=False, alias="async"),
+) -> Any:
     req = body or ChangeAnalyzeRequest()
     if req.date_from or req.date_to:
         try:
@@ -70,6 +80,17 @@ def post_change_analyze(
     )
 
     try:
+        if async_mode:
+            job = start_change_analysis_job(
+                db_path=request.app.state.db_path,
+                media_dir=request.app.state.change_media_dir,
+                embedder=request.app.state.embedder,
+                config=config,
+                bbox=req.bbox,
+                date_from=req.date_from,
+                date_to=req.date_to,
+            )
+            return JSONResponse(status_code=202, content=job)
         return run_change_analysis(
             db_path=request.app.state.db_path,
             media_dir=request.app.state.change_media_dir,
@@ -82,6 +103,14 @@ def post_change_analyze(
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/jobs/{job_id}")
+def get_change_job_status(job_id: str) -> dict[str, Any]:
+    job = get_change_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail=f"Change job not found: {job_id}")
+    return job
 
 
 @router.get("/candidates")
